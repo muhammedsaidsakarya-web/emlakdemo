@@ -77,8 +77,7 @@
 
   .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
   .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-  @media (max-width: 840px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } }
+  @media (max-width: 840px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
 
   .box { background: rgba(255,255,255,.035); border: 1px solid rgba(255,255,255,.1); border-radius: 14px; padding: 15px 17px; }
   .box.gold { border-color: rgba(236,196,91,.48); background: rgba(236,196,91,.07); }
@@ -89,10 +88,6 @@
   .box.warn h3 { color: #f6a69c; }
   .box p { margin: 0; font-size: 13.2px; color: #ddd5c5; }
   .box ul { margin: 7px 0 0; padding-left: 17px; display: grid; gap: 6px; font-size: 13.2px; color: #e8e0d1; }
-
-  .stat-num { font-size: 26px; font-weight: 900; color: var(--gold-light); line-height: 1.1; }
-  .stat-num.red { color: #f28e82; }
-  .stat-lbl { font-size: 11.8px; color: var(--muted); margin-top: 4px; }
 
   .bar-list { display: grid; gap: 9px; margin-top: 8px; }
   .bar-meta { display: flex; justify-content: space-between; font-size: 12.6px; margin-bottom: 3px; }
@@ -120,8 +115,8 @@
     .stage { padding: 0; display: block; }
     .slide { display: block !important; page-break-after: always; background: #fff !important; color: #111 !important; border: 1px solid #ccc; box-shadow: none; margin-bottom: 12px; }
     .box, .box.gold, .box.good, .box.warn { background: #f8f6f0 !important; color: #111 !important; border-color: #ccc !important; }
-    .box p, .box ul, .subtitle, .stat-lbl, .slide-foot { color: #333 !important; }
-    h1 em, h2 em, .box h3, .stat-num, .slide-top { color: #7a5808 !important; }
+    .box p, .box ul, .subtitle, .slide-foot { color: #333 !important; }
+    h1 em, h2 em, .box h3, .slide-top { color: #7a5808 !important; }
   }
 </style>
 </head>
@@ -228,18 +223,18 @@
     <div class="slide-foot"><span>Ort. satış fiyatı: 6.016.100 ₺ · Hedef: 192 günlük bekleme süresini aşağı çekmek</span><span>İYS Ahi Group · Plan</span></div>
   </section>
 
-  <!-- SLIDE 4: NEW LUXURY SITE -->
+  <!-- SLIDE 4: NEW LUXURY SITE (V3 BENCHMARK UPGRADE) -->
   <section class="slide" aria-label="Yeni Web Sitesi">
-    <div class="slide-top"><span>Bölüm 3 · Adım 1 — Amiral Gemisi Web Sitesi</span><span class="slide-num">4 / 8</span></div>
-    <h2>Sıradan Değil, <em>En İyi Emlak Siteleri</em> Standardında Vitrin</h2>
-    <p class="subtitle">Hazırladığımız yeni siyah-altın örnek sitede yalnızca ilan listesi değil, yatırımcının karar vermesini hızlandıran araçlar var:</p>
+    <div class="slide-top"><span>Bölüm 3 · Adım 1 — Dünya Standardında Yeni Nesil Vitrin</span><span class="slide-num">4 / 8</span></div>
+    <h2>Sıradan Değil, <em>En İyi Emlak Platformları</em> Standardında Vitrin</h2>
+    <p class="subtitle">Dünya ve Türkiye'nin önde gelen emlak sitelerindeki en güçlü özellikleri tek bir hızlı siyah-altın vitrinde topladık:</p>
     <div class="grid-3">
-      <div class="box gold"><h3>₺ / $ / € &amp; m² Birim Fiyat</h3><p>İstanbul ve yurt dışındaki yatırımcılar için anlık döviz çevirici ve her ilanda otomatik <strong>₺/m²</strong> birim fiyat rozeti.</p></div>
-      <div class="box"><h3>Favori &amp; Yan Yana Kıyaslama</h3><p>Alıcı beğendiği 2–3 ilanı seçip fiyat, m², bölge bazında yan yana kıyaslar ve tek tıkla WhatsApp'tan <strong>"hangisini önerirsiniz?"</strong> diye yazar.</p></div>
-      <div class="box good"><h3>Amortisman &amp; Kredi Aracı</h3><p>Site içinde kira getirisi, geri dönüş süresi (yıl/ay), aylık konut kredisi taksiti ve <strong>%4 tapu harcı</strong> anında hesaplanır.</p></div>
-      <div class="box"><h3>İnteraktif Bölge Haritası</h3><p>Pendik, Sapanca, Serdivan, Adapazarı ve Hendek pinlerine tıklayınca ilanlar filtrelenir; Cadde 54 C Blok No:303 yol tarifi tek tıkta açılır.</p></div>
-      <div class="box gold"><h3>Doğrudan 0543 404 54 61</h3><p>Her ilanın kendi hazır mesajlı WhatsApp linki vardır; ilan adı, fiyatı ve numarası mesaja otomatik düşer.</p></div>
-      <div class="box"><h3>Hızlı &amp; Şık Mobil Deneyim</h3><p>Telefondan saniyede açılan, aşağı kayarken sadeleşen üst menü ve resmi siyah-altın marka tasarımı.</p></div>
+      <div class="box gold"><h3>✦ Doğal Dil Arama</h3><p><em>“Cadde 54 kiralık ofis”</em>, <em>“15 milyona kadar arsa”</em> ya da <em>“Serdivan 4+1 villa”</em> yazınca bölge, bütçe, oda ve işlem otomatik çözülür.</p></div>
+      <div class="box good"><h3>₺ “Mülküm Ne Kadar Eder?”</h3><p>Satıcı adayları bölge, tip ve m² seçerek anlık ön değer bandı alır; tek tıkla WhatsApp'tan gerçek emsal raporu ister.</p></div>
+      <div class="box"><h3>◎ Harita–Kart Eşleşmesi &amp; Çevre</h3><p>Sol listedeki kartla harita pini canlı eşleşir; Cadde 54 AVM, üniversite, TEM ve Sapanca Gölü ulaşım süreleri görünür.</p></div>
+      <div class="box gold"><h3>📷 3 Fotoğraflı Galeri &amp; Kıyaslama</h3><p>Her ilanda kaydırmalı/klavyeli <strong>3 fotoğraflı galeri</strong>, favori listesi ve 3 ilanı yan yana kıyaslama ekranı.</p></div>
+      <div class="box"><h3>Amortisman, Kredi &amp; ₺ / $ / €</h3><p>Kira getirisi, geri dönüş süresi, aylık kredi taksiti, <strong>%4 tapu harcı</strong>, ₺/m² rozeti ve anlık döviz çevirici tek panelde.</p></div>
+      <div class="box good"><h3>Doğrudan 0543 404 54 61</h3><p>Her ilanın ve ön değerleme hesabının kendi hazır mesajlı WhatsApp linki vardır; bilgiler doğrudan size düşer.</p></div>
     </div>
     <div class="action-row"><a href="./index.html" class="btn btn-gold">Tüm Özellikleri Canlı Sitede Dene →</a></div>
     <div class="slide-foot"><span>Canlıya alınırken 48+11 ilanın tamamı filigransız orijinal fotoğraflarla yüklenir</span><span>İYS Ahi Group · Plan</span></div>

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>İYS Ahi Group Gayrimenkul · Soner Başer | Cadde 54, Serdivan / Sakarya</title>
-<meta name="description" content="İYS Ahi Group Gayrimenkul İnşaat Tic. Ltd. Şti. — Soner Başer. Cadde 54 C Blok No: 3C/303 Serdivan / Sakarya. Yetki Belgesi: 5401387. Konut, ofis, villa ve yatırım arazileri.">
+<meta name="description" content="İYS Ahi Group Gayrimenkul İnşaat Tic. Ltd. Şti. — Soner Başer. Cadde 54 C Blok No: 3C/303 Serdivan / Sakarya. Yetki Belgesi: 5401387. Akıllı doğal dil arama, anlık ön değerleme, interaktif harita ve çoklu fotoğraflı portföy.">
 <style>
   :root {
     --bg: #f8f5ee;
@@ -74,7 +74,7 @@
   }
   .preview-link:hover { background: var(--gold-light); color: #121414; }
 
-  /* Smart auto-hiding sticky single-row header (Modern Web Guidance) */
+  /* Smart auto-hiding sticky single-row header */
   .site-header {
     position: sticky; top: 0; z-index: 40;
     background: rgba(18,20,20,.96); backdrop-filter: blur(12px);
@@ -210,7 +210,6 @@
   .advisor-meta span { color: #a79f91; }
   .advisor-meta a { color: var(--gold-light); text-decoration: none; font-weight: 700; }
   .advisor-links { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .advisor-links .full { grid-column: 1 / -1; }
 
   /* Trust Strip */
   .trust-strip { background: var(--surface); border-bottom: 1px solid var(--line); padding: 17px 0; }
@@ -243,6 +242,55 @@
     letter-spacing: -.01em; line-height: 1.18;
   }
   .section-head p { margin: 6px 0 0; color: var(--muted); font-size: 14.5px; max-width: 660px; }
+
+  /* Emlakjet-style Natural-Language Smart Search */
+  .nl-box {
+    background: linear-gradient(155deg, #161818 0%, #232626 100%);
+    border: 1px solid rgba(236,196,91,.48);
+    border-radius: 18px;
+    padding: 18px 20px;
+    margin-bottom: 18px;
+    color: #fff;
+    box-shadow: 0 12px 28px rgba(18,20,20,.14);
+  }
+  .nl-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    flex-wrap: wrap; margin-bottom: 10px;
+  }
+  .nl-head strong { font-size: 14.5px; color: var(--gold-light); letter-spacing: .01em; }
+  .nl-head span { font-size: 12px; color: #cbc3b4; }
+  .nl-form { display: grid; grid-template-columns: 1fr auto; gap: 10px; }
+  @media (max-width: 560px) { .nl-form { grid-template-columns: 1fr; } }
+  .nl-form input {
+    width: 100%; padding: 12px 15px; border-radius: 12px;
+    border: 1px solid rgba(236,196,91,.45); background: #0f1111; color: #fff;
+    font-size: 14.5px; font-family: inherit;
+  }
+  .nl-form input::placeholder { color: #9c9588; }
+  .nl-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 11px; align-items: center; }
+  .nl-chips-lbl { font-size: 11.5px; color: #b7afa0; margin-right: 2px; }
+  .nl-chip {
+    border: 1px solid rgba(236,196,91,.36); background: rgba(236,196,91,.09);
+    color: #f4ead2; padding: 5px 11px; border-radius: 999px;
+    font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit; transition: .15s;
+  }
+  .nl-chip:hover { background: var(--gold-light); color: #121414; border-color: var(--gold-light); }
+  .nl-pills {
+    display: flex; flex-wrap: wrap; gap: 7px; align-items: center;
+    margin-top: 12px; padding-top: 11px; border-top: 1px solid rgba(255,255,255,.11);
+  }
+  .nl-pills[hidden] { display: none; }
+  .nl-token {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: var(--gold-light); color: #121414; font-weight: 800;
+    font-size: 11.5px; padding: 4px 10px; border-radius: 999px;
+  }
+  .nl-clear {
+    background: transparent; border: 1px solid rgba(255,255,255,.32);
+    color: #f3ecdd; border-radius: 999px; padding: 4px 10px;
+    font-size: 11.5px; font-weight: 700; cursor: pointer; font-family: inherit;
+  }
+  .nl-clear:hover { border-color: var(--gold-light); color: var(--gold-light); }
 
   /* Discovery Toolbar */
   .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
@@ -277,7 +325,7 @@
     display: flex; flex-direction: column; transition: transform .18s ease, box-shadow .18s ease;
   }
   .card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
-  .card-media { position: relative; aspect-ratio: 3/2; background: #1e2020; overflow: hidden; }
+  .card-media { position: relative; aspect-ratio: 3/2; background: #1e2020; overflow: hidden; cursor: pointer; }
   .card-media img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
   .card:hover .card-media img { transform: scale(1.03); }
   .card-badges { position: absolute; top: 10px; left: 10px; display: flex; gap: 5px; flex-wrap: wrap; max-width: 72%; }
@@ -288,6 +336,12 @@
   .pill-sale { background: rgba(18,20,20,.88); color: var(--gold-light); border: 1px solid rgba(236,196,91,.5); }
   .pill-rent { background: rgba(28,133,78,.93); color: #fff; }
   .pill-cat { background: rgba(255,255,255,.94); color: #141616; }
+  .photo-count {
+    position: absolute; right: 10px; bottom: 10px;
+    background: rgba(12,14,14,.82); color: #fff;
+    border: 1px solid rgba(255,255,255,.28); backdrop-filter: blur(6px);
+    padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700;
+  }
   .card-tools { position: absolute; top: 10px; right: 10px; display: flex; flex-direction: column; gap: 6px; }
   .icon-tool {
     width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255,255,255,.45);
@@ -321,31 +375,93 @@
   .more-banner strong { font-size: 16.5px; color: var(--gold-light); display: block; margin-bottom: 2px; }
   .more-banner span { font-size: 13px; color: #dcd5c6; }
 
-  /* Interactive Regional Map + Office Location */
+  /* Airbnb Split-View Map + Card Sync & Rightmove Proximity Strip */
   .map-section { background: var(--dark); color: #fff; border-top: 2px solid var(--gold); border-bottom: 2px solid var(--gold); }
   .map-section .kicker { color: var(--gold-light); }
   .map-section .section-head p { color: #c7bfb0; }
-  .map-grid { display: grid; grid-template-columns: 1.25fr .85fr; gap: 22px; align-items: stretch; }
-  @media (max-width: 900px) { .map-grid { grid-template-columns: 1fr; } }
+  .map-split { display: grid; grid-template-columns: .92fr 1.18fr; gap: 20px; align-items: start; margin-bottom: 20px; }
+  @media (max-width: 960px) { .map-split { grid-template-columns: 1fr; } }
+  .map-list-pane {
+    background: linear-gradient(165deg, #191c1c, #131515);
+    border: 1px solid rgba(236,196,91,.34); border-radius: var(--radius);
+    overflow: hidden; display: flex; flex-direction: column;
+  }
+  .map-pane-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 12px 14px; background: rgba(255,255,255,.04);
+    border-bottom: 1px solid rgba(255,255,255,.09);
+  }
+  .map-pane-head strong { font-size: 13.5px; color: var(--gold-light); }
+  .map-list {
+    max-height: 330px; overflow-y: auto; padding: 10px; display: grid; gap: 8px;
+    scrollbar-color: rgba(236,196,91,.45) #171a1a;
+  }
+  .map-mini {
+    display: grid; grid-template-columns: 72px 1fr; gap: 10px; align-items: center;
+    padding: 8px; border-radius: 11px; text-align: left; width: 100%;
+    background: rgba(255,255,255,.035); border: 1px solid rgba(255,255,255,.09);
+    color: #fff; cursor: pointer; font-family: inherit; transition: .15s;
+  }
+  .map-mini:hover, .map-mini:focus-visible {
+    border-color: var(--gold-light); background: rgba(236,196,91,.11); outline: none;
+  }
+  .map-mini img { width: 72px; height: 54px; border-radius: 8px; object-fit: cover; }
+  .map-mini-title { font-size: 12.5px; font-weight: 700; line-height: 1.25; color: #f6eedb; margin-bottom: 2px; }
+  .map-mini-loc { font-size: 11px; color: #b7afa0; margin-bottom: 3px; }
+  .map-mini-price { font-size: 12.8px; font-weight: 800; color: var(--gold-light); }
+
+  .map-right { display: grid; gap: 14px; }
   .map-canvas {
     background: linear-gradient(160deg, #171d1f 0%, #101415 100%);
     border: 1px solid rgba(236,196,91,.35); border-radius: var(--radius);
-    padding: 16px; position: relative; overflow: hidden;
+    padding: 14px; position: relative; overflow: hidden;
   }
   .map-canvas svg { width: 100%; height: auto; display: block; }
-  .map-pin { cursor: pointer; transition: transform .18s ease; }
-  .map-pin:hover circle.pin-dot { fill: #f5d87e; }
+  .map-pin { cursor: pointer; }
+  .map-pin circle.pin-halo { transition: r .18s ease, fill .18s ease, stroke .18s ease; }
+  .map-pin circle.pin-dot { transition: fill .18s ease, stroke .18s ease; }
+  .map-pin:hover circle.pin-dot { fill: #f7de89; }
+  .map-pin.is-active circle.pin-halo {
+    fill: rgba(236,196,91,.34); stroke: #ecc45b; stroke-width: 2.2;
+  }
+  .map-pin.is-active circle.pin-dot {
+    fill: #fff2b2; stroke: #c99622; stroke-width: 3;
+  }
+
+  .prox-strip {
+    background: rgba(255,255,255,.04); border: 1px solid rgba(236,196,91,.28);
+    border-radius: 14px; padding: 13px 15px;
+  }
+  .prox-title {
+    font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .07em;
+    color: var(--gold-light); margin: 0 0 9px;
+  }
+  .prox-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  @media (max-width: 600px) { .prox-grid { grid-template-columns: repeat(2, 1fr); } }
+  .prox-item {
+    background: rgba(0,0,0,.28); border: 1px solid rgba(255,255,255,.08);
+    border-radius: 10px; padding: 8px 10px;
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    font-size: 12px;
+  }
+  .prox-item span { color: #e6dfd0; font-weight: 600; }
+  .prox-item strong { color: var(--gold-light); font-size: 11.5px; white-space: nowrap; }
+
   .office-card {
     background: linear-gradient(170deg, #1d2020, #141616);
     border: 1px solid rgba(236,196,91,.38); border-radius: var(--radius);
-    padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+    padding: 22px 24px;
+    display: grid; grid-template-columns: 1.35fr .65fr; gap: 20px; align-items: center;
   }
-  .office-card h3 { margin: 0 0 6px; font-family: var(--serif); font-size: 22px; color: var(--gold-light); }
-  .office-detail { display: grid; gap: 9px; font-size: 13.5px; color: #e6dfd0; }
+  @media (max-width: 820px) { .office-card { grid-template-columns: 1fr; } }
+  .office-card h3 { margin: 0 0 4px; font-family: var(--serif); font-size: 22px; color: var(--gold-light); }
+  .office-detail { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 18px; font-size: 13px; color: #e6dfd0; margin-top: 10px; }
+  @media (max-width: 620px) { .office-detail { grid-template-columns: 1fr; } }
   .office-detail strong { color: #fff; }
   .office-detail a { color: var(--gold-light); text-decoration: none; font-weight: 700; }
+  .office-actions { display: grid; gap: 9px; }
 
-  /* Investor Suite (ROI + Mortgage/Tapu) */
+  /* Investor Suite (ROI + Mortgage/Tapu + Preliminary Valuation) */
   .calc-card {
     background: var(--surface); border: 1px solid var(--line);
     border-radius: 20px; box-shadow: var(--shadow); overflow: hidden;
@@ -354,8 +470,8 @@
     display: flex; background: var(--dark); padding: 6px; gap: 6px; flex-wrap: wrap;
   }
   .calc-tab {
-    flex: 1; min-width: 190px; padding: 11px 16px; border-radius: 11px; border: 0;
-    background: transparent; color: #d4ccbd; font-weight: 800; font-size: 13.5px;
+    flex: 1; min-width: 170px; padding: 11px 14px; border-radius: 11px; border: 0;
+    background: transparent; color: #d4ccbd; font-weight: 800; font-size: 13.2px;
     cursor: pointer; font-family: inherit; transition: .16s;
   }
   .calc-tab.active { background: linear-gradient(135deg, #f0cd6e, #c5911d); color: #121414; }
@@ -367,13 +483,11 @@
   .field { display: flex; flex-direction: column; gap: 4px; }
   .field.full { grid-column: 1 / -1; }
   .field label { font-size: 12.5px; font-weight: 700; color: var(--ink-soft); }
-  .field .hint { font-size: 11.2px; color: var(--muted); }
   .field input, .field select, .field textarea {
     padding: 10px 12px; border-radius: 10px; border: 1px solid #d5cbb8;
     background: #fffdf9; font-size: 14px; font-family: inherit; color: var(--ink);
   }
   .field textarea { min-height: 76px; resize: vertical; }
-  /* Validate after interaction (Modern Web Guidance) */
   :is(input, select, textarea):user-invalid { border-color: var(--danger); background: #fef3f2; }
   :is(input, select, textarea):user-valid { border-color: #1c854e; }
   .err-msg { display: none; font-size: 11.8px; color: var(--danger); font-weight: 600; margin-top: 2px; }
@@ -389,7 +503,7 @@
   .res-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .res-item { background: rgba(255,255,255,.05); border-radius: 10px; padding: 10px 12px; }
   .res-item span { display: block; font-size: 11px; color: #bdb5a6; }
-  .res-item strong { font-size: 16px; color: #fff; }
+  .res-item strong { font-size: 15.5px; color: #fff; }
   .calc-note { font-size: 11.5px; color: #aba394; margin: 0; }
 
   /* Lead Form */
@@ -434,7 +548,7 @@
   th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
   th { background: #f7f3ea; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
 
-  /* FAQ (<details> noise reduction) */
+  /* FAQ */
   .faq-list { display: grid; gap: 10px; max-width: 860px; }
   .faq-list details {
     background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
@@ -460,7 +574,7 @@
     font-size: 12px; color: #9f9789;
   }
 
-  /* Dialogs (Modern Web Guidance light-dismiss + scroll lock) */
+  /* Dialogs + Airbnb/Compass 3-Photo Gallery */
   dialog {
     width: min(820px, 100% - 20px); border: 1px solid rgba(236,196,91,.5);
     border-radius: 18px; padding: 0; background: var(--surface); color: var(--ink);
@@ -471,14 +585,42 @@
   .modal-head {
     display: flex; align-items: center; justify-content: space-between; gap: 12px;
     padding: 13px 18px; background: var(--dark); color: #fff;
-    border-bottom: 1px solid rgba(236,196,91,.35); position: sticky; top: 0; z-index: 2;
+    border-bottom: 1px solid rgba(236,196,91,.35); position: sticky; top: 0; z-index: 4;
   }
   .modal-head h3 { margin: 0; font-size: 16px; color: var(--gold-light); }
   .modal-close {
     width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255,255,255,.28);
     background: transparent; color: #fff; font-size: 20px; cursor: pointer; flex-shrink: 0;
   }
-  .modal-img { width: 100%; aspect-ratio: 16/9; object-fit: cover; background: #1e2020; }
+  .modal-gallery { position: relative; background: #0f1111; user-select: none; }
+  .modal-img { width: 100%; aspect-ratio: 16/9; object-fit: cover; background: #1e2020; display: block; }
+  .gal-nav {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    width: 40px; height: 40px; border-radius: 50%;
+    border: 1px solid rgba(236,196,91,.55); background: rgba(12,14,14,.74);
+    color: #fff; font-size: 26px; line-height: 1; cursor: pointer;
+    display: grid; place-items: center; backdrop-filter: blur(6px); transition: .15s;
+  }
+  .gal-nav:hover { background: var(--gold-light); color: #121414; }
+  .gal-nav.prev { left: 12px; }
+  .gal-nav.next { right: 12px; }
+  .gal-counter {
+    position: absolute; right: 12px; bottom: 12px;
+    background: rgba(12,14,14,.84); color: #fff;
+    border: 1px solid rgba(255,255,255,.28); border-radius: 999px;
+    padding: 3px 10px; font-size: 12px; font-weight: 700;
+  }
+  .gal-thumbs {
+    display: flex; gap: 8px; padding: 10px 18px; background: #141616;
+    border-bottom: 1px solid rgba(236,196,91,.22); overflow-x: auto;
+  }
+  .gal-thumb {
+    width: 68px; height: 46px; padding: 0; border-radius: 8px; overflow: hidden;
+    border: 2px solid transparent; cursor: pointer; opacity: .65; background: #000;
+    flex-shrink: 0; transition: .15s;
+  }
+  .gal-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .gal-thumb.active { border-color: var(--gold-light); opacity: 1; }
   .modal-body { padding: 18px 20px 22px; }
   .modal-price { font-size: 25px; font-weight: 900; }
   .modal-specs { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 18px; }
@@ -532,8 +674,8 @@
     </a>
     <nav class="nav-links" aria-label="Ana menü">
       <a href="#portfoy">Portföy</a>
-      <a href="#harita">Konum &amp; Bölgeler</a>
-      <a href="#hesaplayici">Yatırım &amp; Kredi</a>
+      <a href="#harita">Harita &amp; Çevre</a>
+      <a href="#hesaplayici">Değerleme &amp; Getiri</a>
       <a href="#degerleme">Randevu</a>
       <a href="#sss">SSS</a>
       <a href="./sunum.html">Yol Haritası</a>
@@ -551,9 +693,9 @@
 </header>
 
 <nav id="mobileNav" popover class="mobile-pop" aria-label="Mobil menü">
-  <a href="#portfoy">Öne Çıkan Portföy</a>
-  <a href="#harita">Cadde 54 &amp; Bölge Haritası</a>
-  <a href="#hesaplayici">Amortisman &amp; Kredi Hesapla</a>
+  <a href="#portfoy">Akıllı Arama &amp; Portföy</a>
+  <a href="#harita">Harita, Kartlar &amp; Yakın Çevre</a>
+  <a href="#hesaplayici">Değerleme, Amortisman &amp; Kredi</a>
   <a href="#degerleme">Ücretsiz Değerleme / Randevu</a>
   <a href="#sss">Sıkça Sorulan Sorular</a>
   <a href="./sunum.html">Dijital Yol Haritası Sunumu →</a>
@@ -570,17 +712,17 @@
           <span class="badge">✓ Cadde 54 · C Blok No: 3C/303</span>
         </div>
         <h1>Sakarya'da <em>doğru mülke,</em> net rakamlar ve güvenle ulaşın.</h1>
-        <p class="lead">İYS Ahi Group Gayrimenkul bünyesinde Cadde 54 ofis ve rezidanslarından Serdivan müstakil villalarına, Sapanca göl manzaralı ve Hendek / Pendik yatırım arazilerine kadar uçtan uca gayrimenkul danışmanlığı.</p>
+        <p class="lead">İYS Ahi Group Gayrimenkul bünyesinde doğal dil ile akıllı arama, anlık ön değerleme, harita–kart eşleşmesi ve çoklu fotoğraflı inceleme ile Cadde 54 ofislerinden Sapanca, Hendek ve Pendik yatırımlarına uçtan uca danışmanlık.</p>
         <div class="hero-actions">
           <a href="#portfoy" class="btn btn-gold">Portföyü Keşfet</a>
-          <a href="#hesaplayici" class="btn btn-outline-light">Getiri &amp; Kredi Hesapla</a>
+          <a href="#hesaplayici" class="btn btn-outline-light" id="heroValLink">Mülküm Ne Kadar Eder?</a>
           <a href="https://wa.me/905434045461?text=Merhaba%20Soner%20Bey%2C%20yeni%20web%20sitenizden%20ula%C5%9F%C4%B1yorum." target="_blank" rel="noopener" class="btn btn-wa">WhatsApp</a>
         </div>
         <div class="hero-kpis">
           <div class="kpi"><strong>48</strong><span>Emlakjet Aktif İlan</span></div>
           <div class="kpi"><strong>11</strong><span>Sahibinden İlan</span></div>
           <div class="kpi"><strong>5401387</strong><span>Yetki Belgesi</span></div>
-          <div class="kpi"><strong>2. Yıl</strong><span>Kurumsal Ofis</span></div>
+          <div class="kpi"><strong>36 Foto</strong><span>Çoklu İlan Galerisi</span></div>
         </div>
       </div>
 
@@ -607,10 +749,10 @@
   <!-- TRUST STRIP -->
   <div class="trust-strip">
     <div class="container trust-grid">
-      <div class="trust-item"><div class="trust-dot">✓</div><div><strong>Resmi Yetki Belgeli Ofis</strong><span>İYS Ahi Group · Belge No: 5401387</span></div></div>
-      <div class="trust-item"><div class="trust-dot">★</div><div><strong>ASRİAD Sakarya Üyesi</strong><span>Güvenilir iş dünyası ve yatırımcı ağı</span></div></div>
-      <div class="trust-item"><div class="trust-dot">₺</div><div><strong>Canlı Yatırımcı Araçları</strong><span>₺/$/€ çevirici, ₺/m², amortisman &amp; kredi</span></div></div>
-      <div class="trust-item"><div class="trust-dot">⚖</div><div><strong>Yan Yana Karşılaştırma</strong><span>En fazla 3 ilanı tek ekranda kıyaslayın</span></div></div>
+      <div class="trust-item"><div class="trust-dot">✦</div><div><strong>Doğal Dil Arama</strong><span>“Cadde 54 kiralık ofis” yazın, anında süzülsün</span></div></div>
+      <div class="trust-item"><div class="trust-dot">₺</div><div><strong>Anlık Ön Değerleme</strong><span>Bölge ve m² bazlı tahmini fiyat bandı</span></div></div>
+      <div class="trust-item"><div class="trust-dot">◎</div><div><strong>Harita–Kart Eşleşmesi</strong><span>Pin ve mini kartlar canlı eşzamanlı çalışır</span></div></div>
+      <div class="trust-item"><div class="trust-dot">⚖</div><div><strong>3 Fotoğraf &amp; Kıyaslama</strong><span>Galerili inceleme ve yan yana karşılaştırma</span></div></div>
     </div>
   </div>
 
@@ -621,9 +763,30 @@
         <div>
           <span class="kicker">Seçkin Portföy · 21 Aralık 2026 Güncel</span>
           <h2>Soner Başer Portföyünden Öne Çıkanlar</h2>
-          <p>Emlakjet'teki 48 aktif ilandan seçilmiş gerçek kayıtlar. Kartlarda <strong>₺/m² birim fiyatını</strong> görün, favoriye alın (♥) veya en fazla 3 ilanı yan yana karşılaştırın (⚖).</p>
+          <p>Emlakjet'teki 48 aktif ilandan seçilmiş gerçek kayıtlar. Kartlarda <strong>₺/m² birim fiyatını</strong> görün, <strong>3 fotoğraflı galeriyi</strong> açın, favoriye alın (♥) veya 3 ilanı yan yana kıyaslayın (⚖).</p>
         </div>
         <span id="resultCount" style="font-weight:800;font-size:13.5px;color:var(--gold-dark);">12 ilan gösteriliyor</span>
+      </div>
+
+      <!-- Emlakjet "Sen Ne Dilersen" Natural-Language Turkish Search -->
+      <div class="nl-box" aria-label="Akıllı doğal dil arama">
+        <div class="nl-head">
+          <strong>✦ Sen Ne Dilersen — Akıllı Doğal Dil Arama</strong>
+          <span>Bölge, bütçe, oda sayısı ve işlem türünü günlük konuşma gibi yazın</span>
+        </div>
+        <form id="nlForm" class="nl-form">
+          <input type="search" id="nlInput" placeholder="Örn: Cadde 54 kiralık ofis, 15 milyona kadar arsa, Serdivan 4+1 villa..." aria-label="Doğal dil ile emlak ara">
+          <button type="submit" class="btn btn-gold">Akıllı Ara</button>
+        </form>
+        <div class="nl-chips">
+          <span class="nl-chips-lbl">Hızlı dene:</span>
+          <button type="button" class="nl-chip" data-nl="Cadde 54 kiralık ofis">Cadde 54 kiralık ofis</button>
+          <button type="button" class="nl-chip" data-nl="15 milyona kadar arsa">15 milyona kadar arsa</button>
+          <button type="button" class="nl-chip" data-nl="Serdivan 4+1 villa">Serdivan 4+1 villa</button>
+          <button type="button" class="nl-chip" data-nl="50 bin altı kiralık">50 bin altı kiralık</button>
+          <button type="button" class="nl-chip" data-nl="Sapanca göl manzaralı">Sapanca göl manzaralı</button>
+        </div>
+        <div id="nlActivePills" class="nl-pills" hidden></div>
       </div>
 
       <div class="tabs" role="tablist" aria-label="Kategori filtreleri">
@@ -677,106 +840,131 @@
     </div>
   </section>
 
-  <!-- INTERACTIVE REGION MAP & OFFICE -->
+  <!-- INTERACTIVE SPLIT-VIEW MAP + PROXIMITY LAYER & OFFICE -->
   <section id="harita" class="map-section">
     <div class="container">
       <div class="section-head">
         <div>
-          <span class="kicker">Bölgesel Uzmanlık &amp; Ofis Konumu</span>
-          <h2>Sakarya'dan İstanbul Pendik'e <em>Aktif Portföy Haritası</em></h2>
-          <p>Haritadaki bölge noktalarına tıklayarak aşağıdaki ilanları doğrudan o ilçeye göre filtreleyebilirsiniz.</p>
+          <span class="kicker">Bölgesel Uzmanlık &amp; Canlı Harita–Kart Eşleşmesi</span>
+          <h2>Sakarya'dan İstanbul Pendik'e <em>Eşzamanlı Portföy Haritası</em></h2>
+          <p>Sol listedeki bir kartın üzerine geldiğinizde haritadaki bölge pini parlar; pine tıkladığınızda hem mini liste hem aşağıdaki portföy o ilçeye göre anında süzülür.</p>
         </div>
+        <a href="#portfoy" class="btn btn-outline-light btn-sm">Aşağıda Portföyde Gör ↓</a>
       </div>
-      <div class="map-grid">
-        <div class="map-canvas">
-          <svg viewBox="0 0 640 310" role="img" aria-label="Pendik, Sapanca, Serdivan, Adapazarı ve Hendek portföy haritası">
-            <defs>
-              <linearGradient id="lakeG" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#194a59"/><stop offset="100%" stop-color="#0f2c36"/>
-              </linearGradient>
-            </defs>
-            <!-- Grid lines -->
-            <g stroke="rgba(236,196,91,.09)" stroke-width="1">
-              <line x1="0" y1="75" x2="640" y2="75"/><line x1="0" y1="155" x2="640" y2="155"/>
-              <line x1="0" y1="235" x2="640" y2="235"/><line x1="160" y1="0" x2="160" y2="310"/>
-              <line x1="320" y1="0" x2="320" y2="310"/><line x1="480" y1="0" x2="480" y2="310"/>
-            </g>
-            <!-- TEM/E80 Highway stylized path -->
-            <path d="M 55 155 Q 190 190 250 185 T 370 150 T 555 110" fill="none" stroke="rgba(236,196,91,.36)" stroke-width="3" stroke-dasharray="8 6"/>
-            <text x="150" y="210" fill="#8d877a" font-size="11" font-family="sans-serif">TEM Otoyolu / Yatırımcı Aksı</text>
-            <!-- Sapanca Lake -->
-            <ellipse cx="235" cy="176" rx="46" ry="18" fill="url(#lakeG)" stroke="rgba(120,200,220,.4)" stroke-width="1.5"/>
-            <text x="206" y="180" fill="#9fd6e3" font-size="10" font-family="sans-serif">Sapanca Gölü</text>
 
-            <!-- Pins -->
-            <g class="map-pin" data-district="Pendik" transform="translate(88,150)">
-              <circle r="24" fill="rgba(236,196,91,.16)"/>
-              <circle class="pin-dot" r="10" fill="#ecc45b" stroke="#121414" stroke-width="2.5"/>
-              <text y="-28" text-anchor="middle" fill="#fff" font-size="12" font-weight="700" font-family="sans-serif">İstanbul · Pendik</text>
-              <text y="34" text-anchor="middle" fill="#ecc45b" font-size="10.5" font-weight="700" font-family="sans-serif">İmarlı Arsa (15M ₺)</text>
-            </g>
-            <g class="map-pin" data-district="Sapanca" transform="translate(238,142)">
-              <circle r="22" fill="rgba(236,196,91,.16)"/>
-              <circle class="pin-dot" r="9.5" fill="#ecc45b" stroke="#121414" stroke-width="2.5"/>
-              <text y="-26" text-anchor="middle" fill="#fff" font-size="12" font-weight="700" font-family="sans-serif">Sapanca</text>
-              <text y="-13" text-anchor="middle" fill="#ecc45b" font-size="10" font-weight="700" font-family="sans-serif">Göl Manzaralı</text>
-            </g>
-            <g class="map-pin" data-district="Serdivan" transform="translate(362,150)">
-              <circle r="30" fill="rgba(236,196,91,.22)"/>
-              <circle class="pin-dot" r="13" fill="#c99622" stroke="#fff" stroke-width="2.5"/>
-              <text y="-34" text-anchor="middle" fill="#ecc45b" font-size="13" font-weight="800" font-family="sans-serif">★ Serdivan / Cadde 54</text>
-              <text y="34" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700" font-family="sans-serif">Merkez Ofis · 11+ İlan</text>
-            </g>
-            <g class="map-pin" data-district="Adapazarı" transform="translate(425,112)">
-              <circle r="20" fill="rgba(236,196,91,.14)"/>
-              <circle class="pin-dot" r="8.5" fill="#ecc45b" stroke="#121414" stroke-width="2"/>
-              <text y="-22" text-anchor="middle" fill="#fff" font-size="12" font-weight="700" font-family="sans-serif">Adapazarı</text>
-              <text y="26" text-anchor="middle" fill="#d0c8b8" font-size="10" font-family="sans-serif">Çarşı &amp; Merkez</text>
-            </g>
-            <g class="map-pin" data-district="Hendek" transform="translate(540,108)">
-              <circle r="26" fill="rgba(236,196,91,.18)"/>
-              <circle class="pin-dot" r="11" fill="#ecc45b" stroke="#121414" stroke-width="2.5"/>
-              <text y="-29" text-anchor="middle" fill="#fff" font-size="12" font-weight="700" font-family="sans-serif">Hendek</text>
-              <text y="32" text-anchor="middle" fill="#ecc45b" font-size="10.5" font-weight="700" font-family="sans-serif">15+ Arazi &amp; Arsa</text>
-            </g>
-          </svg>
+      <div class="map-split">
+        <!-- Left scrollable mini-card list -->
+        <div class="map-list-pane">
+          <div class="map-pane-head">
+            <strong id="mapPaneTitle">Bölge Portföyü (12)</strong>
+            <button type="button" class="btn btn-outline-light btn-xs" id="mapShowAll">Tümü</button>
+          </div>
+          <div class="map-list" id="mapList"></div>
         </div>
 
-        <aside class="office-card">
-          <div>
-            <h3>Merkez Ofis — Cadde 54</h3>
-            <p style="font-size:13px;color:#c7bfb0;margin:0 0 14px;">İYS Ahi Group Gayrimenkul İnşaat Ticaret ve Limited Şirketi</p>
-            <div class="office-detail">
-              <div><strong>Adres:</strong> Arabacıalanı Mah. 54. Cad. C Blok No: 3C İç Kapı No: 303, Serdivan / Sakarya</div>
-              <div><strong>Koordinat:</strong> 40.77403, 30.36455 (Cadde 54 AVM / Hampton by Hilton yanı)</div>
-              <div><strong>Soner Başer:</strong> <a href="tel:+905434045461">0543 404 54 61</a></div>
-              <div><strong>E-posta:</strong> <a href="mailto:sonerbaserr89@gmail.com">sonerbaserr89@gmail.com</a></div>
-              <div><strong>Yetki Belgesi:</strong> 5401387</div>
+        <!-- Right interactive map + proximity strip -->
+        <div class="map-right">
+          <div class="map-canvas">
+            <svg viewBox="0 0 640 310" role="img" aria-label="Pendik, Sapanca, Serdivan, Adapazarı ve Hendek portföy haritası">
+              <defs>
+                <linearGradient id="lakeG" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#194a59"/><stop offset="100%" stop-color="#0f2c36"/>
+                </linearGradient>
+              </defs>
+              <g stroke="rgba(236,196,91,.09)" stroke-width="1">
+                <line x1="0" y1="75" x2="640" y2="75"/><line x1="0" y1="155" x2="640" y2="155"/>
+                <line x1="0" y1="235" x2="640" y2="235"/><line x1="160" y1="0" x2="160" y2="310"/>
+                <line x1="320" y1="0" x2="320" y2="310"/><line x1="480" y1="0" x2="480" y2="310"/>
+              </g>
+              <path d="M 55 155 Q 190 190 250 185 T 370 150 T 555 110" fill="none" stroke="rgba(236,196,91,.36)" stroke-width="3" stroke-dasharray="8 6"/>
+              <text x="150" y="210" fill="#8d877a" font-size="11" font-family="sans-serif">TEM Otoyolu / Yatırımcı Aksı</text>
+              <ellipse cx="235" cy="176" rx="46" ry="18" fill="url(#lakeG)" stroke="rgba(120,200,220,.4)" stroke-width="1.5"/>
+              <text x="206" y="180" fill="#9fd6e3" font-size="10" font-family="sans-serif">Sapanca Gölü</text>
+
+              <g class="map-pin" data-district="Pendik" transform="translate(88,150)" tabindex="0" role="button" aria-label="İstanbul Pendik ilanlarını filtrele">
+                <circle class="pin-halo" r="24" fill="rgba(236,196,91,.16)"/>
+                <circle class="pin-dot" r="10" fill="#ecc45b" stroke="#121414" stroke-width="2.5"/>
+                <text y="-28" text-anchor="middle" fill="#fff" font-size="12" font-weight="700" font-family="sans-serif">İstanbul · Pendik</text>
+                <text y="34" text-anchor="middle" fill="#ecc45b" font-size="10.5" font-weight="700" font-family="sans-serif">İmarlı Arsa (15M ₺)</text>
+              </g>
+              <g class="map-pin" data-district="Sapanca" transform="translate(238,142)" tabindex="0" role="button" aria-label="Sapanca ilanlarını filtrele">
+                <circle class="pin-halo" r="22" fill="rgba(236,196,91,.16)"/>
+                <circle class="pin-dot" r="9.5" fill="#ecc45b" stroke="#121414" stroke-width="2.5"/>
+                <text y="-26" text-anchor="middle" fill="#fff" font-size="12" font-weight="700" font-family="sans-serif">Sapanca</text>
+                <text y="-13" text-anchor="middle" fill="#ecc45b" font-size="10" font-weight="700" font-family="sans-serif">Göl Manzaralı</text>
+              </g>
+              <g class="map-pin" data-district="Serdivan" transform="translate(362,150)" tabindex="0" role="button" aria-label="Serdivan ve Cadde 54 ilanlarını filtrele">
+                <circle class="pin-halo" r="30" fill="rgba(236,196,91,.22)"/>
+                <circle class="pin-dot" r="13" fill="#c99622" stroke="#fff" stroke-width="2.5"/>
+                <text y="-34" text-anchor="middle" fill="#ecc45b" font-size="13" font-weight="800" font-family="sans-serif">★ Serdivan / Cadde 54</text>
+                <text y="34" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700" font-family="sans-serif">Merkez Ofis · 8 Seçili İlan</text>
+              </g>
+              <g class="map-pin" data-district="Adapazarı" transform="translate(425,112)" tabindex="0" role="button" aria-label="Adapazarı ilanlarını filtrele">
+                <circle class="pin-halo" r="20" fill="rgba(236,196,91,.14)"/>
+                <circle class="pin-dot" r="8.5" fill="#ecc45b" stroke="#121414" stroke-width="2"/>
+                <text y="-22" text-anchor="middle" fill="#fff" font-size="12" font-weight="700" font-family="sans-serif">Adapazarı</text>
+                <text y="26" text-anchor="middle" fill="#d0c8b8" font-size="10" font-family="sans-serif">Çarşı &amp; Merkez</text>
+              </g>
+              <g class="map-pin" data-district="Hendek" transform="translate(540,108)" tabindex="0" role="button" aria-label="Hendek ilanlarını filtrele">
+                <circle class="pin-halo" r="26" fill="rgba(236,196,91,.18)"/>
+                <circle class="pin-dot" r="11" fill="#ecc45b" stroke="#121414" stroke-width="2.5"/>
+                <text y="-29" text-anchor="middle" fill="#fff" font-size="12" font-weight="700" font-family="sans-serif">Hendek</text>
+                <text y="32" text-anchor="middle" fill="#ecc45b" font-size="10.5" font-weight="700" font-family="sans-serif">15+ Arazi &amp; Arsa</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Rightmove/Realtor Neighborhood & Proximity Layer -->
+          <div class="prox-strip" aria-label="Cadde 54 yakın çevre mesafeleri">
+            <div class="prox-title">Cadde 54 Yakın Çevre &amp; Ulaşım Mesafeleri (Araç / Yürüme)</div>
+            <div class="prox-grid">
+              <div class="prox-item"><span>Cadde 54 AVM</span><strong>0 dk</strong></div>
+              <div class="prox-item"><span>Hampton by Hilton</span><strong>1 dk</strong></div>
+              <div class="prox-item"><span>Serdivan AVM</span><strong>5 dk</strong></div>
+              <div class="prox-item"><span>Sakarya Üniversitesi</span><strong>8 dk</strong></div>
+              <div class="prox-item"><span>TEM Gişeler</span><strong>10 dk</strong></div>
+              <div class="prox-item"><span>Sapanca Gölü</span><strong>15 dk</strong></div>
             </div>
           </div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;">
-            <a href="https://www.google.com/maps?q=40.77403,30.36455" target="_blank" rel="noopener" class="btn btn-gold btn-sm">Haritada Yol Tarifi ↗</a>
-            <a href="https://wa.me/905434045461?text=Merhaba%20Soner%20Bey%2C%20Cadde%2054%20ofisinizde%20g%C3%B6r%C3%BC%C5%9Fmek%20i%C3%A7in%20randevu%20alabilir%20miyim%3F" target="_blank" rel="noopener" class="btn btn-wa btn-sm">Ofis Randevusu</a>
-          </div>
-        </aside>
+        </div>
       </div>
+
+      <aside class="office-card">
+        <div>
+          <h3>Merkez Ofis — Cadde 54</h3>
+          <p style="font-size:13px;color:#c7bfb0;margin:0;">İYS Ahi Group Gayrimenkul İnşaat Ticaret ve Limited Şirketi</p>
+          <div class="office-detail">
+            <div><strong>Adres:</strong> Arabacıalanı Mah. 54. Cad. C Blok No: 3C İç Kapı No: 303, Serdivan / Sakarya</div>
+            <div><strong>Koordinat:</strong> 40.77403, 30.36455 (Cadde 54 AVM / Hampton by Hilton yanı)</div>
+            <div><strong>Soner Başer:</strong> <a href="tel:+905434045461">0543 404 54 61</a></div>
+            <div><strong>E-posta:</strong> <a href="mailto:sonerbaserr89@gmail.com">sonerbaserr89@gmail.com</a></div>
+            <div><strong>Yetki Belgesi:</strong> 5401387</div>
+            <div><strong>Kurumsal Üyelik:</strong> ASRİAD Sakarya</div>
+          </div>
+        </div>
+        <div class="office-actions">
+          <a href="https://www.google.com/maps?q=40.77403,30.36455" target="_blank" rel="noopener" class="btn btn-gold btn-sm">Haritada Yol Tarifi ↗</a>
+          <a href="https://wa.me/905434045461?text=Merhaba%20Soner%20Bey%2C%20Cadde%2054%20ofisinizde%20g%C3%B6r%C3%BC%C5%9Fmek%20i%C3%A7in%20randevu%20alabilir%20miyim%3F" target="_blank" rel="noopener" class="btn btn-wa btn-sm">Ofis Randevusu Al</a>
+        </div>
+      </aside>
     </div>
   </section>
 
-  <!-- INVESTOR & FINANCE SUITE -->
+  <!-- INVESTOR & VALUATION SUITE -->
   <section id="hesaplayici">
     <div class="container">
       <div class="section-head">
         <div>
-          <span class="kicker">Türkiye Pazarına Özel Akıllı Araçlar</span>
-          <h2>Yatırım Getirisi (Amortisman) &amp; Kredi Hesaplayıcı</h2>
-          <p>İlanlardan tek tıkla veri çekerek geri dönüş süresini, yıllık brüt kira getirisini, aylık kredi taksitini ve %4 tapu harcını anında görün.</p>
+          <span class="kicker">Türkiye Pazarına Özel Akıllı Yatırım &amp; Değerleme Araçları</span>
+          <h2>Amortisman, Kredi &amp; <em>“Mülküm Ne Kadar Eder?”</em></h2>
+          <p>Geri dönüş süresini, aylık kredi taksitini, %4 tapu harcını veya kendi mülkünüzün yaklaşık değer bandını tek panelde anında hesaplayın.</p>
         </div>
       </div>
       <div class="calc-card">
         <div class="calc-tabs" role="tablist">
           <button type="button" class="calc-tab active" data-ctab="roi">Kira Getirisi &amp; Amortisman</button>
           <button type="button" class="calc-tab" data-ctab="loan">Konut Kredisi &amp; Tapu Harcı</button>
+          <button type="button" class="calc-tab" data-ctab="val">Mülküm Ne Kadar Eder?</button>
         </div>
 
         <!-- Tab 1: ROI -->
@@ -860,6 +1048,71 @@
               <div class="res-item"><span>Toplam Tapu Harcı (%4)</span><strong id="lnTapuTotal">210.000 ₺</strong></div>
             </div>
             <p class="calc-note">* Banka dosya masrafı, sigorta ve güncel BDDK kredi limitleri hariç yaklaşık hesaptır.</p>
+          </div>
+        </div>
+
+        <!-- Tab 3: Instant Preliminary Valuation -->
+        <div class="calc-body" id="ctab-val" hidden>
+          <div>
+            <div class="form-grid">
+              <div class="field">
+                <label for="valRegion">Bölge / İlçe</label>
+                <select id="valRegion">
+                  <option value="cadde54">Cadde 54 · Serdivan</option>
+                  <option value="serdivan">Serdivan Merkez / Villa Bölgesi</option>
+                  <option value="adapazari">Adapazarı Merkez</option>
+                  <option value="sapanca">Sapanca · Göl Hattı</option>
+                  <option value="hendek">Hendek</option>
+                  <option value="pendik">İstanbul · Pendik</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="valType">Mülk Tipi</label>
+                <select id="valType">
+                  <option value="daire">Daire / Rezidans</option>
+                  <option value="ofis">Cadde Ofis / Ticari</option>
+                  <option value="villa">Müstakil Villa</option>
+                  <option value="arsa">İmarlı Arsa</option>
+                  <option value="arazi">Arazi / Tarla</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="valArea">Brüt Alan (m²)</label>
+                <input id="valArea" type="number" min="20" max="50000" step="5" value="100">
+              </div>
+              <div class="field">
+                <label for="valCond">Durum / Donanım</label>
+                <select id="valCond">
+                  <option value="1.00">Bakımlı / Standart</option>
+                  <option value="1.14">Yeni / Lüks</option>
+                  <option value="1.08">Eşyalı &amp; Hazır</option>
+                  <option value="0.88">Tadilat Gerekli</option>
+                </select>
+              </div>
+              <div class="field full">
+                <label for="valFeature">Öne Çıkan Özellik</label>
+                <select id="valFeature">
+                  <option value="1.00">Standart Cephe</option>
+                  <option value="1.12">Cadde / Bulvar Cepheli</option>
+                  <option value="1.18">Göl / Doğa Manzaralı</option>
+                  <option value="1.15">Site İçi / Havuzlu</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="result-panel">
+            <div class="res-main">
+              <span>Tahmini Piyasa Değeri (Orta Nokta)</span>
+              <strong id="valMid">—</strong>
+            </div>
+            <div class="res-grid">
+              <div class="res-item"><span>Alt – Üst Bant (±%10)</span><strong id="valRange">—</strong></div>
+              <div class="res-item"><span>m² Referans Bandı</span><strong id="valUnitBand">—</strong></div>
+              <div class="res-item"><span>Tahmini Aylık Kira</span><strong id="valRentEst">—</strong></div>
+              <div class="res-item"><span>Emsal Bazı</span><strong>Ahi Group Ofis</strong></div>
+            </div>
+            <a id="valWaBtn" href="https://wa.me/905434045461" target="_blank" rel="noopener" class="btn btn-wa btn-sm">Bu Ön Hesapla Gerçek Emsal Raporu İste</a>
+            <p class="calc-note">* Ofis portföy verilerine dayalı yaklaşık ön değerleme bandıdır; kesin değerleme tapu, imar ve yerinde ekspertizle belirlenir.</p>
           </div>
         </div>
       </div>
@@ -995,16 +1248,16 @@
           <p>Ofisimiz Arabacıalanı Mah. 54. Cad. C Blok No: 3C İç Kapı No: 303, Serdivan / Sakarya adresindedir (Cadde 54 AVM / Hampton by Hilton yanı). Gelmeden önce 0543 404 54 61 hattından randevu almanız yeterlidir.</p>
         </details>
         <details>
-          <summary>Tapu harcı ve ekspertiz sürecinde destek veriyor musunuz?</summary>
+          <summary>Ön değerleme aracı kesin satış fiyatını mı gösterir?</summary>
+          <p>Hayır; “Mülküm Ne Kadar Eder?” aracı ofis portföy verilerine göre yaklaşık ön değer bandı sunar. Gerçek emsal raporu ve kesin fiyat, tapu, imar ve yerinde ekspertiz sonrası belirlenir.</p>
+        </details>
+        <details>
+          <summary>Tapu harcı ve kredi sürecinde destek veriyor musunuz?</summary>
           <p>Evet. Alım-satım sürecinde emsal fiyat çalışması, kredi uygunluğu yönlendirmesi ve tapu randevusuna kadar tüm adımlarda şeffaf danışmanlık sunuyoruz. Yukarıdaki hesaplayıcıdan tahmini %4 tapu harcını önceden görebilirsiniz.</p>
         </details>
         <details>
           <summary>Şehir dışından (İstanbul / Kocaeli / Yurt Dışı) yatırım yapabilir miyim?</summary>
           <p>Sapanca, Hendek ve Pendik arazilerimiz ile Cadde 54 kiralık/satılık ofislerimiz için WhatsApp görüntülü tur ve yaklaşık $/€ fiyat gösterimiyle uzaktan ön inceleme yapabilir, karar aşamasında ofiste buluşabilirsiniz.</p>
-        </details>
-        <details>
-          <summary>Kendi mülkümü satmak veya kiralamak için ne yapmalıyım?</summary>
-          <p>Yukarıdaki formdan "Ücretsiz Mülk Değerleme" seçip bölge ve kısa bilgiyi bırakabilir ya da doğrudan 0543 404 54 61 numaralı telefondan / WhatsApp'tan ulaşabilirsiniz.</p>
         </details>
       </div>
     </div>
@@ -1042,18 +1295,24 @@
     </div>
     <div class="footer-bottom">
       <span>İYS Ahi Group Gayrimenkul · Soner Başer — Örnek Canlı Site Tasarımı</span>
-      <span>İlanlar 21 Aralık 2026 tarihli halka açık Emlakjet kayıtlarından; döviz ve finans hesapları yaklaşık bilgilendirme amaçlıdır.</span>
+      <span>İlanlar 21 Aralık 2026 tarihli halka açık Emlakjet kayıtlarından; döviz, ön değerleme ve finans hesapları yaklaşık bilgilendirme amaçlıdır.</span>
     </div>
   </div>
 </footer>
 
-<!-- Property Detail Dialog -->
+<!-- Property Detail Dialog with 3-Photo Carousel -->
 <dialog id="detailModal" closedby="any" aria-labelledby="modalTitle">
   <div class="modal-head">
     <h3 id="modalTitle">İlan Detayı</h3>
     <button type="button" class="modal-close" id="closeModal" aria-label="Pencereyi kapat">&times;</button>
   </div>
-  <img id="modalImg" class="modal-img" src="" alt="" fetchpriority="low">
+  <div class="modal-gallery" id="modalGallery">
+    <img id="modalImg" class="modal-img" src="" alt="" fetchpriority="low">
+    <button type="button" class="gal-nav prev" id="galPrev" aria-label="Önceki fotoğraf">‹</button>
+    <button type="button" class="gal-nav next" id="galNext" aria-label="Sonraki fotoğraf">›</button>
+    <span class="gal-counter" id="galCounter">1 / 1</span>
+  </div>
+  <div class="gal-thumbs" id="galThumbs"></div>
   <div class="modal-body">
     <div class="price-row" style="margin-bottom:4px;">
       <div class="modal-price" id="modalPrice"></div>
@@ -1109,7 +1368,12 @@
     "area": 450,
     "floor": "",
     "url": "https://www.emlakjet.com/ilan/satilik-41-mustakil-villa-serdivan-19923673",
-    "img": "./assets/listings/19923673.jpg"
+    "img": "./assets/listings/19923673.jpg",
+    "imgs": [
+      "./assets/listings/19923673.jpg",
+      "./assets/listings/19923673_2.jpg",
+      "./assets/listings/19923673_3.jpg"
+    ]
   },
   {
     "id": "19841699",
@@ -1128,7 +1392,12 @@
     "area": 158,
     "floor": "2. Kat",
     "url": "https://www.emlakjet.com/ilan/ahi-group-tan-cadde-cepheli-satilik-41-19841699",
-    "img": "./assets/listings/19841699.jpg"
+    "img": "./assets/listings/19841699.jpg",
+    "imgs": [
+      "./assets/listings/19841699.jpg",
+      "./assets/listings/19841699_2.jpg",
+      "./assets/listings/19841699_3.jpg"
+    ]
   },
   {
     "id": "19993843",
@@ -1147,7 +1416,12 @@
     "area": 65,
     "floor": "3. Kat",
     "url": "https://www.emlakjet.com/ilan/ahi-group-tan-cadde54-de-firsat-satilik-11-19993843",
-    "img": "./assets/listings/19993843.jpg"
+    "img": "./assets/listings/19993843.jpg",
+    "imgs": [
+      "./assets/listings/19993843.jpg",
+      "./assets/listings/19993843_2.jpg",
+      "./assets/listings/19993843_3.jpg"
+    ]
   },
   {
     "id": "19895294",
@@ -1166,7 +1440,12 @@
     "area": 53,
     "floor": "3. Kat",
     "url": "https://www.emlakjet.com/ilan/ahi-group-gayrimenkul-den-cadde54-i-blokta-esyali-satilik-ofis-19895294",
-    "img": "./assets/listings/19895294.jpg"
+    "img": "./assets/listings/19895294.jpg",
+    "imgs": [
+      "./assets/listings/19895294.jpg",
+      "./assets/listings/19895294_2.jpg",
+      "./assets/listings/19895294_3.jpg"
+    ]
   },
   {
     "id": "19993855",
@@ -1185,7 +1464,12 @@
     "area": 158,
     "floor": "2. Kat",
     "url": "https://www.emlakjet.com/ilan/cadde54-f-blokta-cadde-cepheli-luks-kiralik-41-ofis-158-m-19993855",
-    "img": "./assets/listings/19993855.jpg"
+    "img": "./assets/listings/19993855.jpg",
+    "imgs": [
+      "./assets/listings/19993855.jpg",
+      "./assets/listings/19993855_2.jpg",
+      "./assets/listings/19993855_3.jpg"
+    ]
   },
   {
     "id": "19929244",
@@ -1204,7 +1488,12 @@
     "area": 112,
     "floor": "3. Kat",
     "url": "https://www.emlakjet.com/ilan/ahi-group-tan-cadde-54-de-kiralik-luks-esyali-11-daire-19929244",
-    "img": "./assets/listings/19929244.jpg"
+    "img": "./assets/listings/19929244.jpg",
+    "imgs": [
+      "./assets/listings/19929244.jpg",
+      "./assets/listings/19929244_2.jpg",
+      "./assets/listings/19929244_3.jpg"
+    ]
   },
   {
     "id": "20073033",
@@ -1223,7 +1512,12 @@
     "area": 58,
     "floor": "3. Kat",
     "url": "https://www.emlakjet.com/ilan/cadde-54-avmde-kiralik-luks-esyali-10-ofis-20073033",
-    "img": "./assets/listings/20073033.jpg"
+    "img": "./assets/listings/20073033.jpg",
+    "imgs": [
+      "./assets/listings/20073033.jpg",
+      "./assets/listings/20073033_2.jpg",
+      "./assets/listings/20073033_3.jpg"
+    ]
   },
   {
     "id": "19934080",
@@ -1242,7 +1536,12 @@
     "area": 450,
     "floor": "",
     "url": "https://www.emlakjet.com/ilan/serdivanda-elit-sitede-41-mustakil-villa-19934080",
-    "img": "./assets/listings/19934080.jpg"
+    "img": "./assets/listings/19934080.jpg",
+    "imgs": [
+      "./assets/listings/19934080.jpg",
+      "./assets/listings/19934080_2.jpg",
+      "./assets/listings/19934080_3.jpg"
+    ]
   },
   {
     "id": "20191465",
@@ -1261,7 +1560,12 @@
     "area": 88,
     "floor": "2. Kat",
     "url": "https://www.emlakjet.com/ilan/adapazari-yahyalar-mahallesinde-kiralik-21-daire-20191465",
-    "img": "./assets/listings/20191465.jpg"
+    "img": "./assets/listings/20191465.jpg",
+    "imgs": [
+      "./assets/listings/20191465.jpg",
+      "./assets/listings/20191465_2.jpg",
+      "./assets/listings/20191465_3.jpg"
+    ]
   },
   {
     "id": "19895361",
@@ -1280,7 +1584,12 @@
     "area": 2399,
     "floor": "",
     "url": "https://www.emlakjet.com/ilan/sapanca-uzunkumda-gol-manzarali-2-399-m-satilik-tarla-19895361",
-    "img": "./assets/listings/19895361.jpg"
+    "img": "./assets/listings/19895361.jpg",
+    "imgs": [
+      "./assets/listings/19895361.jpg",
+      "./assets/listings/19895361_2.jpg",
+      "./assets/listings/19895361_3.jpg"
+    ]
   },
   {
     "id": "20148942",
@@ -1299,7 +1608,12 @@
     "area": 340,
     "floor": "",
     "url": "https://www.emlakjet.com/ilan/ahi-group-tan-pendik-yayalar-da-imarli-yatirimlik-arsa-20148942",
-    "img": "./assets/listings/20148942.jpg"
+    "img": "./assets/listings/20148942.jpg",
+    "imgs": [
+      "./assets/listings/20148942.jpg",
+      "./assets/listings/20148942_2.jpg",
+      "./assets/listings/20148942_3.jpg"
+    ]
   },
   {
     "id": "20035170",
@@ -1318,18 +1632,52 @@
     "area": 4084,
     "floor": "",
     "url": "https://www.emlakjet.com/ilan/ahi-grup-tan-hendek-yesilyurt-ta-4-084-m-satilik-arazi-20035170",
-    "img": "./assets/listings/20035170.jpg"
+    "img": "./assets/listings/20035170.jpg",
+    "imgs": [
+      "./assets/listings/20035170.jpg",
+      "./assets/listings/20035170_2.jpg",
+      "./assets/listings/20035170_3.jpg"
+    ]
   }
 ];
-  const STORAGE_LEADS = 'ahi_v2_talepler';
-  const STORAGE_FAVS = 'ahi_v2_favs';
+  const STORAGE_LEADS = 'ahi_v3_talepler';
+  const STORAGE_FAVS = 'ahi_v3_favs';
   const WA_NUM = '905434045461';
-  const RATES = { TRY: 1, USD: 42, EUR: 45 }; // Yaklaşık referans gösterim kuru
+  const RATES = { TRY: 1, USD: 42, EUR: 45 };
+
+  // Regional reference m2 prices calibrated to Soner Başer's actual office listings
+  const VAL_BASE = {
+    cadde54:   { daire: 82000, ofis: 86000, villa: 62000, arsa: 38000, arazi: 9500 },
+    serdivan:  { daire: 48000, ofis: 56000, villa: 58500, arsa: 22000, arazi: 6500 },
+    adapazari: { daire: 36000, ofis: 44000, villa: 46000, arsa: 16000, arazi: 4500 },
+    sapanca:   { daire: 54000, ofis: 52000, villa: 68000, arsa: 18000, arazi: 4800 },
+    hendek:    { daire: 29000, ofis: 32000, villa: 38000, arsa: 9500,  arazi: 3000 },
+    pendik:    { daire: 64000, ofis: 72000, villa: 82000, arsa: 44000, arazi: 14000 },
+  };
+  const VAL_REGION_LBL = {
+    cadde54: 'Cadde 54 · Serdivan',
+    serdivan: 'Serdivan Merkez',
+    adapazari: 'Adapazarı Merkez',
+    sapanca: 'Sapanca · Göl Hattı',
+    hendek: 'Hendek',
+    pendik: 'İstanbul · Pendik',
+  };
+  const VAL_TYPE_LBL = {
+    daire: 'Daire / Rezidans',
+    ofis: 'Cadde Ofis / Ticari',
+    villa: 'Müstakil Villa',
+    arsa: 'İmarlı Arsa',
+    arazi: 'Arazi / Tarla',
+  };
 
   let activeCurr = 'TRY';
   let activeCat = 'all';
+  let activeMapDistrict = 'all';
+  let nlState = null;
   let favs = new Set();
   let compareIds = [];
+  let galImages = [];
+  let galIdx = 0;
   try { favs = new Set(JSON.parse(window.localStorage.getItem(STORAGE_FAVS) || '[]')); } catch {}
 
   const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
@@ -1342,7 +1690,7 @@
     return Math.round(tryVal).toLocaleString('tr-TR') + ' ₺' + suffix;
   }
 
-  // Fallback for sticky header auto-hide where scroll-state isn't supported
+  // Fallback for sticky header auto-hide
   if (!CSS.supports('container-type', 'scroll-state')) {
     const bar = document.getElementById('siteHeader');
     let lastY = window.scrollY;
@@ -1365,6 +1713,129 @@
       });
     }
   });
+
+  // ===== Emlakjet "Sen Ne Dilersen" Turkish Natural-Language Parser =====
+  function parseTurkishQuery(raw) {
+    const original = String(raw || '').trim();
+    if (!original) return null;
+    let s = original.toLocaleLowerCase('tr-TR').replace(/[.,;:!?()]/g, ' ').replace(/\s+/g, ' ').trim();
+    const out = { raw: original, tx: null, district: null, cat: null, room: null, minPrice: null, maxPrice: null, keywords: [], tokens: [] };
+
+    // Transaction
+    if (/\b(kiralık|kiralik|kira)\b/.test(s)) {
+      out.tx = 'rent';
+      out.tokens.push('İşlem: Kiralık');
+      s = s.replace(/\b(kiralık|kiralik|kira)\b/g, ' ');
+    } else if (/\b(satılık|satilik)\b/.test(s)) {
+      out.tx = 'sale';
+      out.tokens.push('İşlem: Satılık');
+      s = s.replace(/\b(satılık|satilik)\b/g, ' ');
+    }
+
+    // District
+    if (/cadde\s*54/.test(s)) {
+      out.district = 'Serdivan';
+      out.keywords.push('cadde');
+      out.tokens.push('Bölge: Cadde 54 / Serdivan');
+      s = s.replace(/cadde\s*54/g, ' ');
+    } else if (/\b(serdivan|arabacıalanı|arabacialani)\b/.test(s)) {
+      out.district = 'Serdivan';
+      out.tokens.push('Bölge: Serdivan');
+      s = s.replace(/\b(serdivan|arabacıalanı|arabacialani)\b/g, ' ');
+    } else if (/\b(adapazarı|adapazari|yahyalar)\b/.test(s)) {
+      out.district = 'Adapazarı';
+      out.tokens.push('Bölge: Adapazarı');
+      s = s.replace(/\b(adapazarı|adapazari|yahyalar)\b/g, ' ');
+    } else if (/\b(sapanca|uzunkum)\b/.test(s)) {
+      out.district = 'Sapanca';
+      out.tokens.push('Bölge: Sapanca');
+      s = s.replace(/\b(sapanca|uzunkum)\b/g, ' ');
+    } else if (/\b(hendek|yeşilyurt|yesilyurt)\b/.test(s)) {
+      out.district = 'Hendek';
+      out.tokens.push('Bölge: Hendek');
+      s = s.replace(/\b(hendek|yeşilyurt|yesilyurt)\b/g, ' ');
+    } else if (/\b(pendik|istanbul|yayalar)\b/.test(s)) {
+      out.district = 'Pendik';
+      out.tokens.push('Bölge: Pendik');
+      s = s.replace(/\b(pendik|istanbul|yayalar)\b/g, ' ');
+    } else if (/\b(göl|gol)\b/.test(s)) {
+      out.district = 'Sapanca';
+      out.keywords.push('göl');
+      out.tokens.push('Bölge: Sapanca / Göl');
+    }
+
+    // Category (arsa / tarla / arazi)
+    if (/\b(arsa|tarla|arazi)\b/.test(s)) {
+      out.cat = 'arsa';
+      out.tokens.push('Kategori: Arsa & Arazi');
+      s = s.replace(/\b(arsa|tarla|arazi)\b/g, ' ');
+    }
+
+    // Rooms
+    const roomM = s.match(/\b(\d\+\d|stüdyo|studyo)\b/);
+    if (roomM) {
+      out.room = roomM[1] === 'studyo' ? 'stüdyo' : roomM[1];
+      out.tokens.push('Oda: ' + out.room);
+      s = s.replace(roomM[0], ' ');
+    }
+
+    // Budget (Turkish milyon / mn / m / bin / k)
+    const priceRe = /(\d+(?:[.,]\d+)?)\s*(milyona|milyon|mn|m|bine|bin|k)\b/;
+    const pm = original.toLocaleLowerCase('tr-TR').match(priceRe);
+    if (pm) {
+      const val = parseFloat(pm[1].replace(',', '.'));
+      const unit = pm[2];
+      const mult = (unit === 'milyon' || unit === 'milyona' || unit === 'mn' || unit === 'm') ? 1000000 : 1000;
+      const amount = Math.round(val * mult);
+      const isMin = /(üstü|ustü|üzeri|uzeri|fazla|en az|ve üstü)/.test(original.toLocaleLowerCase('tr-TR'));
+      if (isMin) {
+        out.minPrice = amount;
+        out.tokens.push('Alt Bütçe: ' + fmtTry(amount));
+      } else {
+        out.maxPrice = amount;
+        out.tokens.push('Üst Bütçe: ' + fmtTry(amount));
+      }
+      s = s.replace(priceRe, ' ');
+    }
+
+    // Remaining meaningful keywords
+    const stopWords = new Set(['kadar','altı','alti','üstü','ustü','üzeri','uzeri','fazla','en','az','tl','lira','olsun','istiyorum','arıyorum','ariyorum','için','icin','ve','veya','da','de','bir','olan','manzaralı','manzarali','altında','altinda']);
+    const extras = s.split(/\s+/).filter(w => w.length >= 2 && !stopWords.has(w) && !/^\d+$/.test(w));
+    extras.forEach(w => {
+      if (!out.keywords.includes(w)) {
+        out.keywords.push(w);
+        out.tokens.push('Kelime: ' + w);
+      }
+    });
+
+    if (!out.tokens.length) {
+      out.keywords.push(original.toLocaleLowerCase('tr-TR'));
+      out.tokens.push('Kelime: ' + original);
+    }
+    return out;
+  }
+
+  function renderNlPills() {
+    const wrap = document.getElementById('nlActivePills');
+    if (!nlState || !nlState.tokens.length) {
+      wrap.hidden = true;
+      wrap.innerHTML = '';
+      return;
+    }
+    wrap.hidden = false;
+    wrap.innerHTML = nlState.tokens.map(t => `<span class="nl-token">${esc(t)}</span>`).join('') +
+      `<button type="button" class="nl-clear" id="nlClearBtn">Akıllı Aramayı Temizle ×</button>`;
+    document.getElementById('nlClearBtn').addEventListener('click', () => {
+      nlState = null;
+      document.getElementById('nlInput').value = '';
+      renderNlPills();
+      render();
+      showToast('Akıllı arama temizlendi.');
+    });
+  }
+
+  // Expose lightweight smoke-test handle
+  window.__parseTurkishQuery = parseTurkishQuery;
 
   // Tab counts
   function refreshTabCounts() {
@@ -1400,9 +1871,28 @@
       if (bud === '0-6m' && (l.tx !== 'sale' || l.price > 6000000)) return false;
       if (bud === '6-15m' && (l.tx !== 'sale' || l.price <= 6000000 || l.price > 15000000)) return false;
       if (bud === '15m+' && (l.tx !== 'sale' || l.price <= 15000000)) return false;
-      if (q) {
-        const hay = `${l.title} ${l.city} ${l.district} ${l.neighborhood} ${l.rooms} ${l.catLabel} ${l.id}`.toLocaleLowerCase('tr-TR');
-        if (!hay.includes(q)) return false;
+
+      const hay = `${l.title} ${l.city} ${l.district} ${l.neighborhood} ${l.rooms} ${l.catLabel} ${l.id}`.toLocaleLowerCase('tr-TR');
+      if (q && !hay.includes(q)) return false;
+
+      if (nlState) {
+        if (nlState.tx && l.tx !== nlState.tx) return false;
+        if (nlState.district && l.district !== nlState.district) return false;
+        if (nlState.cat && l.cat !== nlState.cat) return false;
+        if (nlState.maxPrice !== null && l.price > nlState.maxPrice) return false;
+        if (nlState.minPrice !== null && l.price < nlState.minPrice) return false;
+        if (nlState.room) {
+          const rHay = `${l.rooms} ${l.title}`.toLocaleLowerCase('tr-TR');
+          const okRoom = rHay.includes(nlState.room) || (nlState.room === '1+0' && rHay.includes('stüdyo')) || (nlState.room === 'stüdyo' && rHay.includes('1+0'));
+          if (!okRoom) return false;
+        }
+        if (nlState.keywords.length) {
+          for (const kw of nlState.keywords) {
+            const normKw = kw.replace('ı', 'i');
+            const normHay = hay.replace(/ı/g, 'i');
+            if (!hay.includes(kw) && !normHay.includes(normKw)) return false;
+          }
+        }
       }
       return true;
     });
@@ -1419,7 +1909,7 @@
     const rows = getFiltered();
     resultCount.textContent = `${rows.length} ilan gösteriliyor` + (activeCurr !== 'TRY' ? ` (${activeCurr} yaklaşık)` : '');
     if (!rows.length) {
-      grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:38px;background:#fff;border:1px solid var(--line);border-radius:14px;color:var(--muted);">Bu filtreye uygun ilan bulunamadı. Filtreleri sıfırlayıp tekrar deneyebilirsiniz.</div>`;
+      grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:38px;background:#fff;border:1px solid var(--line);border-radius:14px;color:var(--muted);">Bu filtreye uygun ilan bulunamadı. Akıllı aramayı veya filtreleri sıfırlayıp tekrar deneyebilirsiniz.</div>`;
       return;
     }
     grid.innerHTML = rows.map(l => {
@@ -1434,9 +1924,10 @@
       const isFav = favs.has(l.id);
       const isCmp = compareIds.includes(l.id);
       const wMsg = `Merhaba Soner Bey, "${l.title}" (${fmtTry(l.price)}${isRent ? ' / ay' : ''} - #${l.id}) hakkında bilgi alabilir miyim?`;
+      const photoCnt = (l.imgs && l.imgs.length > 1) ? `<span class="photo-count">📷 ${l.imgs.length}</span>` : '';
       return `
       <article class="card">
-        <div class="card-media">
+        <div class="card-media" data-open="${esc(l.id)}">
           <img src="${esc(l.img)}" alt="${esc(l.title)}" width="720" height="480" loading="lazy">
           <div class="card-badges">
             <span class="pill ${isRent ? 'pill-rent' : 'pill-sale'}">${esc(l.txLabel)}</span>
@@ -1446,6 +1937,7 @@
             <button type="button" class="icon-tool fav ${isFav ? 'active' : ''}" data-fav="${esc(l.id)}" aria-label="Favoriye ekle" aria-pressed="${isFav}">${isFav ? '♥' : '♡'}</button>
             <button type="button" class="icon-tool ${isCmp ? 'active' : ''}" data-cmp="${esc(l.id)}" aria-label="Karşılaştırmaya ekle" aria-pressed="${isCmp}">⚖</button>
           </div>
+          ${photoCnt}
         </div>
         <div class="card-body">
           <div class="price-row">
@@ -1456,7 +1948,7 @@
           <div class="card-loc">${esc(l.locationText)}</div>
           <div class="card-specs">${specs.join('')}</div>
           <div class="card-actions">
-            <button type="button" class="btn btn-dark btn-sm" data-open="${esc(l.id)}">Detay &amp; Hesapla</button>
+            <button type="button" class="btn btn-dark btn-sm" data-open="${esc(l.id)}">Detay &amp; Galeri</button>
             <a class="btn btn-wa btn-sm" href="${esc(waUrl(wMsg))}" target="_blank" rel="noopener">WhatsApp</a>
             <a class="btn btn-outline btn-sm full" href="${esc(l.url)}" target="_blank" rel="noopener">Emlakjet'te Gör ↗</a>
           </div>
@@ -1464,6 +1956,69 @@
       </article>`;
     }).join('');
   }
+
+  // ===== Airbnb Split-View Map List & Sync =====
+  function renderMapList() {
+    const rows = activeMapDistrict === 'all' ? LISTINGS : LISTINGS.filter(l => l.district === activeMapDistrict);
+    document.getElementById('mapPaneTitle').textContent =
+      activeMapDistrict === 'all' ? `Bölge Portföyü (${rows.length})` : `${activeMapDistrict} (${rows.length} ilan)`;
+    const wrap = document.getElementById('mapList');
+    wrap.innerHTML = rows.map(l => `
+      <button type="button" class="map-mini" data-district="${esc(l.district)}" data-open="${esc(l.id)}">
+        <img src="${esc(l.img)}" alt="${esc(l.title)}" width="72" height="54" loading="lazy">
+        <div>
+          <div class="map-mini-title">${esc(l.title)}</div>
+          <div class="map-mini-loc">${esc(l.district)} / ${esc(l.neighborhood)}</div>
+          <div class="map-mini-price">${esc(fmtMoney(l.price, l.tx === 'rent'))}</div>
+        </div>
+      </button>`).join('');
+    highlightMapPin(activeMapDistrict === 'all' ? null : activeMapDistrict);
+  }
+  function highlightMapPin(dist) {
+    document.querySelectorAll('.map-pin').forEach(p => {
+      p.classList.toggle('is-active', Boolean(dist && p.dataset.district === dist));
+    });
+  }
+  const mapListEl = document.getElementById('mapList');
+  mapListEl.addEventListener('mouseover', e => {
+    const card = e.target.closest('.map-mini');
+    if (card) highlightMapPin(card.dataset.district);
+  });
+  mapListEl.addEventListener('mouseleave', () => {
+    highlightMapPin(activeMapDistrict === 'all' ? null : activeMapDistrict);
+  });
+  mapListEl.addEventListener('focusin', e => {
+    const card = e.target.closest('.map-mini');
+    if (card) highlightMapPin(card.dataset.district);
+  });
+  mapListEl.addEventListener('click', e => {
+    const card = e.target.closest('[data-open]');
+    if (card) openDetailModal(card.dataset.open);
+  });
+  function selectMapDistrict(dist) {
+    activeMapDistrict = (activeMapDistrict === dist) ? 'all' : dist;
+    fDistrict.value = activeMapDistrict;
+    renderMapList();
+    render();
+    if (activeMapDistrict === 'all') {
+      showToast('Tüm bölgeler gösteriliyor.');
+    } else {
+      const cnt = LISTINGS.filter(l => l.district === activeMapDistrict).length;
+      showToast(`${activeMapDistrict} (${cnt} ilan) haritada seçildi.`);
+    }
+  }
+  document.querySelectorAll('.map-pin').forEach(pin => {
+    pin.addEventListener('click', () => selectMapDistrict(pin.dataset.district));
+    pin.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectMapDistrict(pin.dataset.district); }
+    });
+  });
+  document.getElementById('mapShowAll').addEventListener('click', () => {
+    activeMapDistrict = 'all';
+    fDistrict.value = 'all';
+    renderMapList();
+    render();
+  });
 
   // Toast
   const toastEl = document.getElementById('toast');
@@ -1482,7 +2037,39 @@
       btn.classList.add('active');
       activeCurr = btn.dataset.curr;
       render();
+      renderMapList();
       showToast(activeCurr === 'TRY' ? 'Fiyatlar ₺ olarak gösteriliyor.' : `Yaklaşık ${activeCurr} gösterimi aktif.`);
+    });
+  });
+
+  // Natural Language Search Events
+  document.getElementById('nlForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const val = document.getElementById('nlInput').value.trim();
+    nlState = parseTurkishQuery(val);
+    if (nlState) {
+      activeCat = 'all';
+      document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.cat === 'all'));
+      fSearch.value = '';
+      fDistrict.value = nlState.district || 'all';
+      fBudget.value = nlState.tx === 'rent' ? 'rent' : 'all';
+    }
+    renderNlPills();
+    render();
+    showToast(nlState ? 'Akıllı arama uygulandı.' : 'Arama temizlendi.');
+  });
+  document.querySelectorAll('.nl-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      const q = chip.dataset.nl;
+      document.getElementById('nlInput').value = q;
+      nlState = parseTurkishQuery(q);
+      activeCat = 'all';
+      document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.cat === 'all'));
+      fSearch.value = '';
+      fDistrict.value = nlState.district || 'all';
+      fBudget.value = nlState.tx === 'rent' ? 'rent' : 'all';
+      renderNlPills();
+      render();
     });
   });
 
@@ -1496,25 +2083,22 @@
     });
   });
   [fSearch, fDistrict, fBudget, fSort].forEach(el => {
-    el.addEventListener(el === fSearch ? 'input' : 'change', render);
+    el.addEventListener(el === fSearch ? 'input' : 'change', () => {
+      if (el === fDistrict) {
+        activeMapDistrict = fDistrict.value;
+        renderMapList();
+      }
+      render();
+    });
   });
   document.getElementById('fReset').addEventListener('click', () => {
     fSearch.value = ''; fDistrict.value = 'all'; fBudget.value = 'all'; fSort.value = 'default';
-    activeCat = 'all';
+    activeCat = 'all'; activeMapDistrict = 'all'; nlState = null;
+    document.getElementById('nlInput').value = '';
     document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.cat === 'all'));
+    renderNlPills();
+    renderMapList();
     render();
-  });
-
-  // Interactive SVG map click -> filter district
-  document.querySelectorAll('.map-pin').forEach(pin => {
-    pin.addEventListener('click', () => {
-      fDistrict.value = pin.dataset.district;
-      activeCat = 'all';
-      document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.cat === 'all'));
-      render();
-      document.getElementById('portfoy').scrollIntoView({ behavior: 'smooth' });
-      showToast(`${pin.dataset.district} ilanları filtrelendi.`);
-    });
   });
 
   // Compare dock update
@@ -1524,12 +2108,75 @@
     document.getElementById('cmpCount').textContent = `${compareIds.length} / 3 karşılaştırma`;
   }
 
-  // Card clicks (Fav, Compare, Detail Modal)
+  // ===== Detail Modal + 3-Photo Carousel =====
   const detailModal = document.getElementById('detailModal');
   let activeListing = null;
+
+  function setGalleryIndex(idx) {
+    if (!galImages.length) return;
+    galIdx = (idx + galImages.length) % galImages.length;
+    const imgEl = document.getElementById('modalImg');
+    imgEl.src = galImages[galIdx];
+    document.getElementById('galCounter').textContent = `${galIdx + 1} / ${galImages.length}`;
+    document.querySelectorAll('#galThumbs .gal-thumb').forEach((t, i) => t.classList.toggle('active', i === galIdx));
+  }
+
+  function openDetailModal(id) {
+    const item = LISTINGS.find(x => x.id === id);
+    if (!item) return;
+    activeListing = item;
+    const isRent = item.tx === 'rent';
+    galImages = (item.imgs && item.imgs.length) ? item.imgs : [item.img];
+    document.getElementById('modalTitle').textContent = item.title;
+    document.getElementById('modalImg').alt = item.title;
+    const showNav = galImages.length > 1;
+    document.getElementById('galPrev').hidden = !showNav;
+    document.getElementById('galNext').hidden = !showNav;
+    const thumbsWrap = document.getElementById('galThumbs');
+    thumbsWrap.hidden = !showNav;
+    thumbsWrap.innerHTML = galImages.map((src, i) =>
+      `<button type="button" class="gal-thumb ${i === 0 ? 'active' : ''}" data-gidx="${i}" aria-label="Fotoğraf ${i + 1}"><img src="${esc(src)}" alt="" fetchpriority="low"></button>`
+    ).join('');
+    setGalleryIndex(0);
+
+    document.getElementById('modalPrice').textContent = fmtMoney(item.price, isRent);
+    document.getElementById('modalUnit').textContent = item.unitPrice ? `${item.unitPrice.toLocaleString('tr-TR')} ₺/m²` : '';
+    document.getElementById('modalLoc').textContent = `${item.locationText} · İlan #${item.id}`;
+    const sp = [`<span class="spec">${esc(item.txLabel)}</span>`, `<span class="spec">${esc(item.catLabel)}</span>`];
+    if (item.rooms) sp.push(`<span class="spec">${esc(item.rooms)}</span>`);
+    if (item.area) sp.push(`<span class="spec">${item.area.toLocaleString('tr-TR')} m²</span>`);
+    if (item.floor) sp.push(`<span class="spec">${esc(item.floor)}</span>`);
+    document.getElementById('modalSpecs').innerHTML = sp.join('');
+    document.getElementById('modalWa').href = waUrl(`Merhaba Soner Bey, "${item.title}" (${fmtTry(item.price)}${isRent ? '/ay' : ''} - #${item.id}) hakkında bilgi alabilir miyim?`);
+    document.getElementById('modalEj').href = item.url;
+    detailModal.showModal();
+  }
+
+  document.getElementById('galPrev').addEventListener('click', () => setGalleryIndex(galIdx - 1));
+  document.getElementById('galNext').addEventListener('click', () => setGalleryIndex(galIdx + 1));
+  document.getElementById('galThumbs').addEventListener('click', e => {
+    const b = e.target.closest('[data-gidx]');
+    if (b) setGalleryIndex(Number(b.dataset.gidx));
+  });
+  document.addEventListener('keydown', e => {
+    if (!detailModal.open || galImages.length < 2) return;
+    if (e.key === 'ArrowLeft') setGalleryIndex(galIdx - 1);
+    else if (e.key === 'ArrowRight') setGalleryIndex(galIdx + 1);
+  });
+  let gStartX = 0;
+  const modalGalEl = document.getElementById('modalGallery');
+  modalGalEl.addEventListener('touchstart', e => { gStartX = e.changedTouches[0].clientX; }, { passive: true });
+  modalGalEl.addEventListener('touchend', e => {
+    if (galImages.length < 2) return;
+    const dx = e.changedTouches[0].clientX - gStartX;
+    if (Math.abs(dx) > 45) setGalleryIndex(dx < 0 ? galIdx + 1 : galIdx - 1);
+  }, { passive: true });
+
+  // Card clicks (Fav, Compare, Detail Modal)
   grid.addEventListener('click', e => {
     const favBtn = e.target.closest('[data-fav]');
     if (favBtn) {
+      e.stopPropagation();
       const id = favBtn.dataset.fav;
       if (favs.has(id)) { favs.delete(id); showToast('Favorilerden çıkarıldı.'); }
       else { favs.add(id); showToast('Favorilere eklendi.'); }
@@ -1539,6 +2186,7 @@
     }
     const cmpBtn = e.target.closest('[data-cmp]');
     if (cmpBtn) {
+      e.stopPropagation();
       const id = cmpBtn.dataset.cmp;
       if (compareIds.includes(id)) compareIds = compareIds.filter(x => x !== id);
       else if (compareIds.length >= 3) { showToast('En fazla 3 ilan karşılaştırabilirsiniz.'); return; }
@@ -1548,26 +2196,7 @@
       return;
     }
     const openBtn = e.target.closest('[data-open]');
-    if (openBtn) {
-      const item = LISTINGS.find(x => x.id === openBtn.dataset.open);
-      if (!item) return;
-      activeListing = item;
-      const isRent = item.tx === 'rent';
-      document.getElementById('modalTitle').textContent = item.title;
-      document.getElementById('modalImg').src = item.img;
-      document.getElementById('modalImg').alt = item.title;
-      document.getElementById('modalPrice').textContent = fmtMoney(item.price, isRent);
-      document.getElementById('modalUnit').textContent = item.unitPrice ? `${item.unitPrice.toLocaleString('tr-TR')} ₺/m²` : '';
-      document.getElementById('modalLoc').textContent = `${item.locationText} · İlan #${item.id}`;
-      const sp = [`<span class="spec">${esc(item.txLabel)}</span>`, `<span class="spec">${esc(item.catLabel)}</span>`];
-      if (item.rooms) sp.push(`<span class="spec">${esc(item.rooms)}</span>`);
-      if (item.area) sp.push(`<span class="spec">${item.area.toLocaleString('tr-TR')} m²</span>`);
-      if (item.floor) sp.push(`<span class="spec">${esc(item.floor)}</span>`);
-      document.getElementById('modalSpecs').innerHTML = sp.join('');
-      document.getElementById('modalWa').href = waUrl(`Merhaba Soner Bey, "${item.title}" (${fmtTry(item.price)}${isRent ? '/ay' : ''} - #${item.id}) hakkında bilgi alabilir miyim?`);
-      document.getElementById('modalEj').href = item.url;
-      detailModal.showModal();
-    }
+    if (openBtn) openDetailModal(openBtn.dataset.open);
   });
   document.getElementById('closeModal').addEventListener('click', () => detailModal.close());
   document.getElementById('modalToForm').addEventListener('click', () => {
@@ -1590,6 +2219,7 @@
       calcROI(); calcLoan();
     }
     detailModal.close();
+    switchCalcTab('roi');
     document.getElementById('hesaplayici').scrollIntoView({ behavior: 'smooth' });
   });
 
@@ -1623,7 +2253,7 @@
     compareIds = []; updateCompareDock(); render();
   });
 
-  // Investor Calculator
+  // Investor Calculator & Instant Valuation
   const roiPick = document.getElementById('roiPick');
   LISTINGS.filter(l => l.tx === 'sale').forEach(l => {
     const opt = document.createElement('option');
@@ -1671,18 +2301,47 @@
     document.getElementById('lnTapuBuyer').textContent = fmtTry(price * 0.02);
     document.getElementById('lnTapuTotal').textContent = fmtTry(price * 0.04);
   }
+  function calcVal() {
+    const reg = document.getElementById('valRegion').value;
+    const typ = document.getElementById('valType').value;
+    const area = Math.max(20, Number(document.getElementById('valArea').value) || 100);
+    const cond = Number(document.getElementById('valCond').value) || 1;
+    const feat = Number(document.getElementById('valFeature').value) || 1;
+    const base = (VAL_BASE[reg] && VAL_BASE[reg][typ]) || 40000;
+    const mid = Math.max(50000, Math.round((area * base * cond * feat) / 50000) * 50000);
+    const low = Math.max(50000, Math.round((mid * 0.90) / 50000) * 50000);
+    const high = Math.max(50000, Math.round((mid * 1.10) / 50000) * 50000);
+    const unitLow = Math.round(low / area);
+    const unitHigh = Math.round(high / area);
+    const isLand = typ === 'arsa' || typ === 'arazi';
+    const rentEst = isLand ? '—' : fmtTry(Math.round(mid / 170 / 500) * 500) + ' / ay';
+
+    document.getElementById('valMid').textContent = fmtTry(mid);
+    document.getElementById('valRange').textContent = `${fmtTry(low)} – ${fmtTry(high)}`;
+    document.getElementById('valUnitBand').textContent = `${unitLow.toLocaleString('tr-TR')} – ${unitHigh.toLocaleString('tr-TR')} ₺/m²`;
+    document.getElementById('valRentEst').textContent = rentEst;
+
+    const msg = `Merhaba Soner Bey, sitedeki ön değerleme aracından hesapladım:\nBölge: ${VAL_REGION_LBL[reg]}\nMülk: ${VAL_TYPE_LBL[typ]} (${area} m²)\nÖn Değer Bandı: ${fmtTry(low)} – ${fmtTry(high)}\nGerçek emsal raporu alabilir miyim?`;
+    document.getElementById('valWaBtn').href = waUrl(msg);
+  }
+  function switchCalcTab(tab) {
+    document.querySelectorAll('.calc-tab').forEach(b => b.classList.toggle('active', b.dataset.ctab === tab));
+    document.getElementById('ctab-roi').hidden = tab !== 'roi';
+    document.getElementById('ctab-loan').hidden = tab !== 'loan';
+    document.getElementById('ctab-val').hidden = tab !== 'val';
+  }
   ['roiPrice','roiRent','roiArea','roiExpense'].forEach(id => document.getElementById(id).addEventListener('input', calcROI));
   ['lnPrice','lnDown','lnRate','lnTerm'].forEach(id => document.getElementById(id).addEventListener('input', calcLoan));
-  document.querySelectorAll('.calc-tab').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.calc-tab').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      document.getElementById('ctab-roi').hidden = btn.dataset.ctab !== 'roi';
-      document.getElementById('ctab-loan').hidden = btn.dataset.ctab !== 'loan';
-    });
+  ['valRegion','valType','valArea','valCond','valFeature'].forEach(id => {
+    const el = document.getElementById(id);
+    el.addEventListener(id === 'valArea' ? 'input' : 'change', calcVal);
   });
+  document.querySelectorAll('.calc-tab').forEach(btn => {
+    btn.addEventListener('click', () => switchCalcTab(btn.dataset.ctab));
+  });
+  document.getElementById('heroValLink').addEventListener('click', () => switchCalcTab('val'));
 
-  // Consistent ARIA syncing for :user-invalid (Modern Web Guidance)
+  // Consistent ARIA syncing for :user-invalid
   const linkError = (el, shown) => {
     const eid = el.dataset.error;
     if (!eid) return;
@@ -1761,8 +2420,10 @@
   });
 
   render();
+  renderMapList();
   calcROI();
   calcLoan();
+  calcVal();
   renderLeads();
 })();
 </script>
