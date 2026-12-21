@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<title>Cadde 54 Gayrimenkul — Dijital Yol Haritası Sunumu</title>
+<style>
+  :root {
+    --brand: #0f4c5c;
+    --brand-dark: #082f3a;
+    --brand-soft: #e6f2f5;
+    --brand-border: #b5d6df;
+    --gold: #b5832d;
+    --gold-light: #e9c478;
+    --gold-soft: #fbf4e4;
+    --gold-border: #e5cfa0;
+    --ink: #17232e;
+    --ink-soft: #3d4d5d;
+    --muted: #5f6f7f;
+    --bg: #dde6ea;
+    --surface: #ffffff;
+    --surface-alt: #f4f7f8;
+    --line: #d4dee3;
+    --ok: #166534;
+    --ok-soft: #dcfce7;
+    --danger: #991b1b;
+    --danger-soft: #fee2e2;
+    --wa: #1f7a4c;
+    --radius: 16px;
+    --shadow: 0 18px 46px rgba(8, 47, 58, 0.16);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.48;
+    font-size: 15px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Top Control Bar */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(8, 47, 58, 0.96);
+    color: #fff;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    border-bottom: 2px solid var(--gold);
+  }
+  .topbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .demo-pill {
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    background: var(--gold);
+    color: #1f1708;
+    padding: 2px 8px;
+    border-radius: 99px;
+    font-weight: 800;
+  }
+  .topbar-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .ctrl-btn {
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    border-radius: 8px;
+    padding: 6px 12px;
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .ctrl-btn:hover { background: rgba(255, 255, 255, 0.2); }
+  .ctrl-btn:focus-visible { outline: 3px solid var(--gold-light); outline-offset: 2px; }
+  .ctrl-btn.primary { background: var(--gold); color: #1b1407; border-color: var(--gold); }
+  .ctrl-btn.primary:hover { background: #c9963a; }
+
+  .progress-track {
+    height: 4px;
+    background: rgba(255, 255, 255, 0.2);
+    width: 100%;
+    position: sticky;
+    top: 56px;
+    z-index: 29;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--gold-light);
+    width: 12.5%;
+    transition: width 0.25s ease;
+  }
+
+  /* Deck Stage */
+  .stage {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px 96px;
+    gap: 20px;
+  }
+
+  .slide {
+    width: min(1080px, 100%);
+    min-height: 580px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 36px 42px 30px;
+    display: none;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+  }
+  .slide.active { display: flex; }
+  body.show-all .slide { display: flex; }
+  body.show-all .bottom-nav { display: none; }
+
+  .slide-cover {
+    background:
+      radial-gradient(circle at 86% 18%, rgba(233, 196, 120, 0.2), transparent 40%),
+      linear-gradient(135deg, #072933 0%, #0f4c5c 62%, #195e71 100%);
+    color: #fff;
+    border-color: #0f4c5c;
+  }
+
+  .slide-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--gold-dark);
+  }
+  .slide-cover .slide-top { color: var(--gold-light); }
+  .slide-num {
+    background: var(--surface-alt);
+    color: var(--brand-dark);
+    padding: 3px 10px;
+    border-radius: 99px;
+    border: 1px solid var(--line);
+  }
+  .slide-cover .slide-num {
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.25);
+  }
+
+  h1, h2 {
+    margin: 0 0 10px;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+  }
+  .slide-cover h1 {
+    font-size: clamp(30px, 4.4vw, 48px);
+    color: #fff;
+  }
+  .slide-cover h1 em {
+    font-style: normal;
+    color: var(--gold-light);
+  }
+  .slide h2 {
+    font-size: clamp(23px, 3vw, 32px);
+    color: var(--brand-dark);
+  }
+  .subtitle {
+    margin: 0 0 22px;
+    font-size: 15.5px;
+    color: var(--muted);
+    max-width: 780px;
+  }
+  .slide-cover .subtitle { color: rgba(255, 255, 255, 0.88); font-size: 17px; }
+
+  .slide-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .slide-footer {
+    margin-top: 22px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-size: 11.5px;
+    color: var(--muted);
+    flex-wrap: wrap;
+  }
+  .slide-cover .slide-footer {
+    border-top-color: rgba(255, 255, 255, 0.2);
+    color: rgba(255, 255, 255, 0.72);
+  }
+
+  /* Grids & Cards */
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+
+  .box {
+    background: var(--surface-alt);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+  .box.accent { background: var(--brand-soft); border-color: var(--brand-border); }
+  .box.gold { background: var(--gold-soft); border-color: var(--gold-border); }
+  .box.danger { background: var(--danger-soft); border-color: #f3b5b5; }
+  .box.ok { background: var(--ok-soft); border-color: #9ae6b4; }
+  .box h3 {
+    margin: 0 0 6px;
+    font-size: 15.5px;
+    color: var(--brand-dark);
+  }
+  .box.danger h3 { color: var(--danger); }
+  .box.ok h3 { color: var(--ok); }
+  .box p { margin: 0; font-size: 13.5px; color: var(--ink-soft); }
+  .box ul {
+    margin: 8px 0 0;
+    padding-left: 18px;
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    display: grid;
+    gap: 5px;
+  }
+
+  .kpi-num {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--brand-dark);
+    line-height: 1.1;
+    margin-bottom: 4px;
+    letter-spacing: -0.02em;
+  }
+  .kpi-lbl {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+  }
+
+  /* Cover Hero Meta */
+  .cover-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 28px;
+    align-items: center;
+  }
+  .cover-card {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 16px;
+    padding: 20px;
+  }
+  .cover-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .cover-tag {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(233, 196, 120, 0.45);
+    color: #fdf6e3;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 11px;
+    border-radius: 99px;
+  }
+
+  /* Flow Diagram */
+  .flow-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    align-items: stretch;
+  }
+  .flow-step {
+    background: var(--surface);
+    border: 2px solid var(--brand-border);
+    border-radius: 12px;
+    padding: 14px;
+    position: relative;
+  }
+  .flow-step .step-badge {
+    display: inline-block;
+    background: var(--brand);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 99px;
+    margin-bottom: 8px;
+  }
+  .flow-step strong { display: block; font-size: 14.5px; color: var(--brand-dark); margin-bottom: 4px; }
+  .flow-step span { font-size: 12.5px; color: var(--ink-soft); }
+
+  /* Roadmap Columns */
+  .roadmap-col {
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+  }
+  .roadmap-head {
+    padding: 13px 16px;
+    color: #fff;
+    font-weight: 800;
+    font-size: 14.5px;
+  }
+  .rm-1 { background: #0f4c5c; }
+  .rm-2 { background: #8e641c; }
+  .rm-3 { background: #166534; }
+  .roadmap-list {
+    padding: 14px 16px 16px;
+    margin: 0;
+    list-style: none;
+    display: grid;
+    gap: 9px;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .roadmap-list li {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  .chk {
+    width: 17px;
+    height: 17px;
+    border-radius: 4px;
+    background: var(--brand-soft);
+    color: var(--brand);
+    font-weight: 900;
+    font-size: 11px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .wa-quote {
+    background: #dcf8c6;
+    border: 1px solid #b8e39a;
+    color: #162814;
+    border-radius: 12px 12px 2px 12px;
+    padding: 14px 16px;
+    font-size: 13.5px;
+  }
+
+  /* Bottom Navigation */
+  .bottom-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 30;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border-top: 1px solid var(--line);
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+  }
+  .nav-btn {
+    border: 1px solid var(--brand-border);
+    background: #fff;
+    color: var(--brand-dark);
+    border-radius: 9px;
+    padding: 8px 16px;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .nav-btn:hover:not(:disabled) { background: var(--brand-soft); }
+  .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .nav-btn.next { background: var(--brand); color: #fff; border-color: var(--brand); }
+  .nav-btn.next:hover:not(:disabled) { background: var(--brand-dark); }
+  .dots {
+    display: flex;
+    gap: 7px;
+    align-items: center;
+  }
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 0;
+    padding: 0;
+    background: #c5d1d7;
+    cursor: pointer;
+    transition: transform 0.15s, background-color 0.15s;
+  }
+  .dot[aria-current="step"] {
+    background: var(--gold);
+    transform: scale(1.25);
+  }
+  .nav-hint {
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+
+  /* Slide Index Modal */
+  dialog {
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    width: min(520px, calc(100% - 24px));
+    box-shadow: var(--shadow);
+  }
+  dialog::backdrop {
+    background: rgba(8, 47, 58, 0.55);
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
+  dialog:modal { overscroll-behavior: contain; }
+  .idx-head {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .idx-head h2 { margin: 0; font-size: 17px; color: var(--brand-dark); }
+  .idx-list {
+    padding: 12px;
+    display: grid;
+    gap: 6px;
+  }
+  .idx-item {
+    border: 1px solid var(--line);
+    background: #fff;
+    border-radius: 9px;
+    padding: 10px 12px;
+    text-align: left;
+    font: inherit;
+    font-size: 13.5px;
+    color: var(--ink);
+    cursor: pointer;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  .idx-item:hover { background: var(--brand-soft); border-color: var(--brand-border); }
+  .idx-item strong { color: var(--gold-dark); min-width: 24px; }
+
+  .action-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--brand);
+    color: #fff;
+    text-decoration: none;
+    padding: 9px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .action-link:hover { background: var(--brand-dark); }
+
+  @media (max-width: 860px) {
+    .slide { padding: 24px 20px 22px; min-height: auto; }
+    .cover-grid, .grid-2, .grid-3, .grid-4, .flow-row { grid-template-columns: 1fr; }
+    .nav-hint { display: none; }
+    .progress-track { top: 0; }
+  }
+
+  @media print {
+    body { background: #fff; display: block; }
+    .topbar, .progress-track, .bottom-nav, dialog { display: none !important; }
+    .stage { display: block; padding: 0; }
+    .slide {
+      display: flex !important;
+      width: 100%;
+      min-height: 185mm;
+      border: 1px solid #d4dee3;
+      border-radius: 8px;
+      box-shadow: none;
+      margin: 0 0 8mm;
+      padding: 14mm 16mm;
+      break-after: page;
+      page-break-after: always;
+    }
+    .slide:last-child { break-after: auto; page-break-after: auto; }
+    @page { size: A4 landscape; margin: 8mm; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-brand">
+    <span class="demo-pill">Demo Sunum</span>
+    <span>Cadde 54 Gayrimenkul · Dijital Dönüşüm Yol Haritası</span>
+  </div>
+  <div class="topbar-controls">
+    <button type="button" class="ctrl-btn" id="btnIndex">Slayt Listesi</button>
+    <button type="button" class="ctrl-btn" id="btnToggleAll">Tüm Slaytlar</button>
+    <button type="button" class="ctrl-btn" id="btnPrint">PDF / Yazdır</button>
+    <a href="./index.html" class="ctrl-btn primary">Demo Siteyi Aç</a>
+  </div>
+</header>
+<div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+
+<main class="stage" id="deck">
+
+  <!-- SLIDE 1: COVER -->
+  <section class="slide slide-cover active" aria-label="Slayt 1: Kapak">
+    <div class="slide-top">
+      <span>Cadde 54 Gayrimenkul · Dijital Yol Haritası</span>
+      <span class="slide-num">1 / 8</span>
+    </div>
+    <div class="slide-body">
+      <div class="cover-grid">
+        <div>
+          <h1>Cadde 54 Gayrimenkul<br><em>Dijital Müşteri Akışı</em> Planı</h1>
+          <p class="subtitle">Serdivan, Adapazarı ve Sapanca pazarında ilan portallarına bağımlılığı azaltan; düzenli alıcı, satıcı ve yatırımcı randevusu üreten 90 günlük dönüşüm yol haritası.</p>
+          <div class="cover-tags">
+            <span class="cover-tag">Demo Web Vitrini</span>
+            <span class="cover-tag">Meta / Instagram Reklamları</span>
+            <span class="cover-tag">WhatsApp Ön Eleme</span>
+            <span class="cover-tag">30-60-90 Gün Ölçüm</span>
+          </div>
+        </div>
+        <div class="cover-card">
+          <svg viewBox="0 0 360 220" width="100%" role="img" aria-label="Web sitesi, reklam, WhatsApp ve randevu bağlantısını gösteren sade diyagram">
+            <rect width="360" height="220" rx="12" fill="rgba(7,41,51,.55)"/>
+            <rect x="20" y="26" width="136" height="58" rx="10" fill="#175a6b" stroke="#e9c478" stroke-width="1.5"/>
+            <text x="88" y="51" text-anchor="middle" fill="#e9c478" font-family="sans-serif" font-size="11" font-weight="800">1. REKLAM / REELS</text>
+            <text x="88" y="69" text-anchor="middle" fill="#fff" font-family="sans-serif" font-size="11">İlk 3 sn kanca + Lead Form</text>
+
+            <rect x="204" y="26" width="136" height="58" rx="10" fill="#175a6b" stroke="#b5d6df" stroke-width="1.5"/>
+            <text x="272" y="51" text-anchor="middle" fill="#fff" font-family="sans-serif" font-size="11" font-weight="800">2. WEB VİTRİNİ</text>
+            <text x="272" y="69" text-anchor="middle" fill="#d8edf2" font-family="sans-serif" font-size="11">Portföy + Değerleme Formu</text>
+
+            <rect x="20" y="130" width="136" height="58" rx="10" fill="#1f7a4c" stroke="#9ae6b4" stroke-width="1.5"/>
+            <text x="88" y="155" text-anchor="middle" fill="#dcfce7" font-family="sans-serif" font-size="11" font-weight="800">3. WHATSAPP</text>
+            <text x="88" y="173" text-anchor="middle" fill="#fff" font-family="sans-serif" font-size="11">5–15 dk ön eleme</text>
+
+            <rect x="204" y="130" width="136" height="58" rx="10" fill="#b5832d" stroke="#fdf6e3" stroke-width="1.5"/>
+            <text x="272" y="155" text-anchor="middle" fill="#1e1708" font-family="sans-serif" font-size="11" font-weight="800">4. RANDEVU / SATIŞ</text>
+            <text x="272" y="173" text-anchor="middle" fill="#fff" font-family="sans-serif" font-size="11">Yer gösterme &amp; değerleme</text>
+
+            <path d="M156 55 H200" stroke="#e9c478" stroke-width="2.2"/>
+            <path d="M272 84 V126" stroke="#e9c478" stroke-width="2.2"/>
+            <path d="M204 159 H160" stroke="#e9c478" stroke-width="2.2"/>
+            <path d="M156 159 L200 159" stroke="#fff" stroke-width="1.5" stroke-dasharray="4 4"/>
+            <circle cx="180" cy="55" r="4" fill="#e9c478"/>
+            <circle cx="272" cy="106" r="4" fill="#e9c478"/>
+            <circle cx="180" cy="159" r="4" fill="#e9c478"/>
+          </svg>
+          <p style="margin:12px 0 0;font-size:12.5px;color:rgba(255,255,255,.85);">
+            <strong>Not:</strong> Sunum tamamen çevrimdışı çalışır. Tüm rakam ve KPI bantları <em>örnek hedef çerçevesidir</em>, kesin ciro/satış garantisi içermez.
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Hazırlanan Ofis: Cadde 54 Gayrimenkul (Serdivan / Sakarya)</span>
+      <span>Geçiş için ok tuşları (← →) veya alttaki butonları kullanın</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: CURRENT STATE / DIAGNOSIS -->
+  <section class="slide" aria-label="Slayt 2: Mevcut Durum">
+    <div class="slide-top">
+      <span>Bölüm 1 · Mevcut Durum (Teşhis)</span>
+      <span class="slide-num">2 / 8</span>
+    </div>
+    <h2>Geleneksel Emlak Akışında Nerede Müşteri Kaçıyor?</h2>
+    <p class="subtitle">Sadece ilan portalına yükleyip telefon beklemek artık yeterli değil. Çoğu yerel ofis, aynı 4 görünmez darboğaz yüzünden hem alıcı hem mülk sahibi kaybediyor.</p>
+    <div class="slide-body">
+      <div class="grid-2">
+        <div class="box danger">
+          <h3>1. Portal Bağımlılığı &amp; Fiyat Savaşı</h3>
+          <p>İlan portalında alıcı, Cadde 54 portföyünün hemen altında 20 rakip ofisi görüyor. Marka farkı kayboluyor; tek kriter fiyata iniyor.</p>
+        </div>
+        <div class="box danger">
+          <h3>2. Dağınık Mesaj &amp; Geç Yanıt</h3>
+          <p>DM, arama ve WhatsApp'tan gelen sorular kayıt altına alınmıyor. İlk 15–30 dakikada dönüş alamayan aday başka ofisle randevulaşıyor.</p>
+        </div>
+        <div class="box danger">
+          <h3>3. Ön Elemesiz Zaman Kaybı</h3>
+          <p>Bütçesi, kredi durumu veya zaman çizelgesi sorulmadan çıkılan yer göstermeler ofisin enerjisini ve vaktini tüketiyor.</p>
+        </div>
+        <div class="box danger">
+          <h3>4. Ölçülemeyen Reklam &amp; Satıcı Eksikliği</h3>
+          <p>Hangi gönderinin gerçek randevu getirdiği bilinmiyor. Mülk sahibi (satıcı) kazanımına özel düzenli dijital kanal genelde hiç yok.</p>
+        </div>
+      </div>
+      <div class="box accent">
+        <strong>Teşhis Özeti:</strong> Sorun portföy kalitesi veya yerel güven eksikliği değil; <strong>"ilgi → ön eleme → randevu → ölçüm"</strong> zincirinin dijitalde kopuk olması.
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>6P Teşhis Çerçevesi: Problem · Process · Performance</span>
+      <span>Cadde 54 Pilot Sunum</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: OPPORTUNITY -->
+  <section class="slide" aria-label="Slayt 3: Fırsat">
+    <div class="slide-top">
+      <span>Bölüm 2 · Bölgesel Fırsat</span>
+      <span class="slide-num">3 / 8</span>
+    </div>
+    <h2>Neden Sakarya / Serdivan / Sapanca Çok Uygun Bir Pazar?</h2>
+    <p class="subtitle">Yerel güven ve esnaf samimiyeti dijital hızla birleştiğinde, emlak ofislerinde tek bir doğru satış bile tüm sistemin yatırımını taşıma potansiyeline sahiptir.</p>
+    <div class="slide-body">
+      <div class="grid-3">
+        <div class="box gold">
+          <h3>Serdivan &amp; Adapazarı</h3>
+          <ul>
+            <li>Sürekli aile / konut hareketliliği (İstiklal, Arabacıalanı, Bahçelievler).</li>
+            <li>Üniversite &amp; çalışan kiralık sirkülasyonu (Köprübaşı aksı).</li>
+            <li>Cadde üstü ticari dükkan / ofis talebi.</li>
+          </ul>
+        </div>
+        <div class="box accent">
+          <h3>Sapanca &amp; Dış Yatırımcı</h3>
+          <ul>
+            <li>İstanbul ve Kocaeli'den TEM ile ~1–1,5 saat erişim avantajı.</li>
+            <li>Villa ve imarlı arsa araştırmasında <strong>uzaktan güvenilir ofis</strong> arayışı.</li>
+            <li>Görüntülü ön brifing ile şehir dışı ciddi alıcı yakalama.</li>
+          </ul>
+        </div>
+        <div class="box ok">
+          <h3>Mülk Sahibi (Altın Madeni)</h3>
+          <ul>
+            <li>Her ofis alıcı ararken, kazanan ofis <strong>doğru fiyatlı satılık portföyü</strong> toplar.</li>
+            <li>"Ücretsiz Emsal Değerleme" teklifi rakiplerin çoğundan farklılaşır.</li>
+            <li>Düzenli satıcı akışı = sürdürülebilir komisyon geliri.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="box">
+        <strong>Ekonomik Mantık (Örnek Çerçeve):</strong> Gayrimenkul <em>yüksek biletli</em> bir sektördür. Aylık 7.500–15.000 TL gibi kontrollü bir reklam testiyle toplanan 1 nitelikli satıcı portföyü veya kapanan 1 işlem, dijital kurulum ve test maliyetini fazlasıyla karşılama potansiyeli taşır. <em>(Garanti değil, sektör bilet mantığıdır.)</em>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Hedef: Herkese hitap etmek yerine 4 net segment (Alıcı · Kiracı · Satıcı · Yatırımcı)</span>
+      <span>Cadde 54 Pilot Sunum</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: WEBSITE & BOOKING -->
+  <section class="slide" aria-label="Slayt 4: Web Sitesi ve Randevu">
+    <div class="slide-top">
+      <span>Bölüm 3 · Çözüm 1 — Kendi Vitrinimiz</span>
+      <span class="slide-num">4 / 8</span>
+    </div>
+    <h2>Web Sitesi + Filtreli Portföy + Randevu Formu</h2>
+    <p class="subtitle">Hazırladığımız offline çalışan demo taslak, telefon veya bilgisayardan anında açılır; ziyaretçiyi rakibe kaptırmadan doğrudan randevuya taşır.</p>
+    <div class="slide-body">
+      <div class="grid-2">
+        <div class="box accent">
+          <h3>Vitrin Özellikleri (Demo'da Hazır!)</h3>
+          <ul>
+            <li><strong>4 Kategori Sekmesi:</strong> Satılık, Kiralık, Arsa/Yatırım, Dükkan/Ticari.</li>
+            <li><strong>Mahalle &amp; Fiyat Filtresi:</strong> Serdivan, Adapazarı, Sapanca hızlı arama.</li>
+            <li><strong>Detay Penceresi:</strong> Mobil uyumlu temiz ilan kartları &amp; tapu/alan özeti.</li>
+            <li><strong>Hızlı Aksiyon:</strong> Tek tıkla WhatsApp mesajı veya ofis randevu formu.</li>
+          </ul>
+        </div>
+        <div class="box gold">
+          <h3>Arka Plandaki Görünmez Güç</h3>
+          <ul>
+            <li><strong>Talep Kayıt &amp; Excel Çıktı:</strong> Form dolduran kişi kaybolmaz; Excel uyumlu indirilir.</li>
+            <li><strong>Instagram / Facebook Reklam Ölçümü:</strong> Sitede ilan inceleyen, form dolduran veya WhatsApp'a tıklayan ziyaretçiler otomatik ölçülür.</li>
+            <li><strong>Ücretsiz Değerleme Formu:</strong> Mülk sahiplerini düzenli toplar.</li>
+            <li><strong>Sıfır Karmaşa:</strong> Yavaş açılan ağır şablonlar yerine hızlı, sade arayüz.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="box" style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;">
+        <div>
+          <strong>Canlı İnceleme:</strong> Örnek siteyi açıp ilan filtrelerini, randevu formunu ve WhatsApp iletişim akışını telefonunuzdan hemen deneyebilirsiniz.
+        </div>
+        <a href="./index.html" class="action-link">Cadde 54 Demo Siteyi Aç →</a>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Canlı Örnek Site Önizlemesi</span>
+      <span>Cadde 54 Pilot Sunum</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: META / INSTAGRAM ADS -->
+  <section class="slide" aria-label="Slayt 5: Meta Reklamları">
+    <div class="slide-top">
+      <span>Bölüm 4 · Çözüm 2 — Reklam &amp; İçerik Motoru</span>
+      <span class="slide-num">5 / 8</span>
+    </div>
+    <h2>Meta / Instagram Reklamları: Doğru Kitleye Akıllı Test</h2>
+    <p class="subtitle">Rastgele "Gönderiyi Öne Çıkar" yerine; ilk 3 saniyesi güçlü kısa videolar ve bütçe/bölge filtreli Lead Formlarla kontrollü test yapılır.</p>
+    <div class="slide-body">
+      <div class="grid-3">
+        <div class="box">
+          <div class="kpi-lbl">Başlangıç Bütçesi</div>
+          <div class="kpi-num">250–500 TL</div>
+          <p>Günlük düşük riskli test bütçesi (aylık ~7.500–15.000 TL). Reklam kartı doğrudan ofise aittir.</p>
+        </div>
+        <div class="box">
+          <div class="kpi-lbl">Kreatif Stratejisi</div>
+          <div class="kpi-num">10 Reels Kancası</div>
+          <p>Telefondan çekilebilir senaryolar: Serdivan hataları, Sapanca arsa kontrolü, ücretsiz değerleme.</p>
+        </div>
+        <div class="box">
+          <div class="kpi-lbl">Ön Eleme Formu</div>
+          <div class="kpi-num">6 Lead Metni</div>
+          <p>Bölge, bütçe bandı, zaman ve ödeme planı soruları ile boş talepleri baştan eler.</p>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="box accent">
+          <h3>Meta `Housing` (Konut) Kuralına Uyum</h3>
+          <p>Emlak reklamlarında yaş/cinsiyet/posta kodu daraltması yapılamaz (~24 km yarıçap). Bu nedenle elemeyi <strong>video açılış cümlesi + form soruları</strong> ile doğru kurarız.</p>
+        </div>
+        <div class="box ok">
+          <h3>3 Paralel Kampanya Mimarisi</h3>
+          <p><strong>K1:</strong> Satılık konut/arsa testi · <strong>K2:</strong> Satmak isteyen mülk sahibi (Ücretsiz Değerleme) · <strong>K3:</strong> Retargeting &amp; İstanbul/Kocaeli yatırımcı.</p>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Detaylı Senaryo &amp; Takvim: Emlak_Meta_Reklam_ve_Icerik_Plani.md</span>
+      <span>Cadde 54 Pilot Sunum</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 6: WHATSAPP PRE-QUALIFICATION -->
+  <section class="slide" aria-label="Slayt 6: WhatsApp Ön Eleme">
+    <div class="slide-top">
+      <span>Bölüm 5 · Çözüm 3 — Hız &amp; Ön Eleme</span>
+      <span class="slide-num">6 / 8</span>
+    </div>
+    <h2>WhatsApp Ön Eleme &amp; "İlk 5–15 Dakika" Kuralı</h2>
+    <p class="subtitle">Reklamdan gelen talep soğumadan karşılanır; 3 kısa soruyla ciddi alıcı/satıcı ayrıştırılır ve randevu takvimine taşınır.</p>
+    <div class="slide-body">
+      <div class="flow-row">
+        <div class="flow-step">
+          <span class="step-badge">Adım 1</span>
+          <strong>Talep Düşer</strong>
+          <span>Meta Lead Form veya web sitesinden isim, telefon ve bölge bilgisi gelir.</span>
+        </div>
+        <div class="flow-step">
+          <span class="step-badge">Adım 2</span>
+          <strong>5–15 Dk Yanıt</strong>
+          <span>Hazır şablonla sıcak, samimi ve profesyonel ilk mesaj gönderilir.</span>
+        </div>
+        <div class="flow-step">
+          <span class="step-badge">Adım 3</span>
+          <strong>3 Soruluk Eleme</strong>
+          <span>Bölge · Bütçe bandı · Görüşme/taşınma zamanı netleştirilir.</span>
+        </div>
+        <div class="flow-step">
+          <span class="step-badge">Adım 4</span>
+          <strong>Randevu &amp; Etiket</strong>
+          <span>Ofis/yer gösterme ayarlanır. Sonuç düzenli müşteri takip listesine işlenir.</span>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <p style="margin:0 0 6px;font-size:12px;font-weight:800;text-transform:uppercase;color:var(--muted);">Örnek WhatsApp İlk Yanıt Şablonu</p>
+          <div class="wa-quote">
+            "Merhaba [Ad], Cadde 54 Gayrimenkul'den [Danışman]. Bıraktığınız [Konut / Değerleme] talebiniz ulaştı. Size boşa vakit kaybettirmeden en uygun seçenekleri hazırlamak için 3 kısa bilgi rica edebilir miyim?<br>
+            1) Öncelikli mahalle,<br>
+            2) Yaklaşık bütçe bandınız,<br>
+            3) Bu hafta ne zaman görüşme uygun olur?"
+          </div>
+        </div>
+        <div class="box accent">
+          <h3>Haftalık Kayıp Sebebi Takibi (5 Dakika)</h3>
+          <p>Görüşme sonrası her kayıt 1 etiket alır:</p>
+          <ul>
+            <li><strong>Randevu Alındı</strong> → Reklam kazanan set olarak işaretlenir.</li>
+            <li><strong>Bütçe / Bölge Uymadı</strong> → Form sorusu sıkılaştırılır.</li>
+            <li><strong>Ulaşılamadı</strong> → 24s / 48s hatırlatma mesajı atılır.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Amaç: Daha az boş telefon, daha çok ciddi yer gösterme randevusu</span>
+      <span>Cadde 54 Pilot Sunum</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 7: 30-60-90 DAY ROADMAP -->
+  <section class="slide" aria-label="Slayt 7: 30-60-90 Gün Yol Haritası">
+    <div class="slide-top">
+      <span>Bölüm 6 · Uygulama Takvimi</span>
+      <span class="slide-num">7 / 8</span>
+    </div>
+    <h2>30 / 60 / 90 Gün Yol Haritası</h2>
+    <p class="subtitle">Her şeyi aynı günde değiştirmek yerine; önce sağlam temel atıp test eder, çalışanı büyütür, sonra kalıcı sisteme çeviririz.</p>
+    <div class="slide-body">
+      <div class="grid-3">
+        <div class="roadmap-col">
+          <div class="roadmap-head rm-1">GÜN 1–30 · Altyapı &amp; İlk Test</div>
+          <ul class="roadmap-list">
+            <li><span class="chk">✓</span><span>Gerçek bilgilerle web sitesini yayına alma (Yetki Belge No, telefon, KVKK).</span></li>
+            <li><span class="chk">✓</span><span>Instagram/Facebook reklam altyapısı, ölçüm bağlantıları ve WhatsApp Business hazır yanıt kurulumu.</span></li>
+            <li><span class="chk">✓</span><span>İlk 5–6 kısa Reels çekimi (telefondan) ve 14 günlük düşük bütçe testi.</span></li>
+            <li><span class="chk">✓</span><span>Haftalık ilk değerlendirme ve "kaybedilen sebep" etiketlemesi.</span></li>
+          </ul>
+        </div>
+        <div class="roadmap-col">
+          <div class="roadmap-head rm-2">GÜN 31–60 · Optimizasyon</div>
+          <ul class="roadmap-list">
+            <li><span class="chk">✓</span><span>Kazanan video kancalarının yeni versiyonları; zayıf reklamların kapatılması.</span></li>
+            <li><span class="chk">✓</span><span><strong>Retargeting:</strong> Video izleyen &amp; siteye giren kişilere özel hatırlatma reklamları.</span></li>
+            <li><span class="chk">✓</span><span>Satıcı "Ücretsiz Değerleme" kampanyasının güçlendirilmesi.</span></li>
+            <li><span class="chk">✓</span><span>Lead Form kalitesine göre soru filtrelerinin ince ayarı.</span></li>
+          </ul>
+        </div>
+        <div class="roadmap-col">
+          <div class="roadmap-head rm-3">GÜN 61–90 · Ölçekleme &amp; Devir</div>
+          <ul class="roadmap-list">
+            <li><span class="chk">✓</span><span>İyi performans gösteren setlerde kademeli bütçe artışı (+%20–30).</span></li>
+            <li><span class="chk">✓</span><span>İstanbul / Kocaeli yatırımcı aksında hedefli Sapanca / arsa / ticari kampanya.</span></li>
+            <li><span class="chk">✓</span><span>90 günlük şeffaf performans özeti ve tekrar kullanılabilir rapor tablosu.</span></li>
+            <li><span class="chk">✓</span><span>Ofis ekibiyle kalıcı haftalık rutin devri veya sürekli yönetim kararı.</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="box gold" style="font-size:13px;">
+        <strong>Kapsam Şeffaflığı:</strong> Danışmanlık/kurulum emeği ile Meta reklam harcaması ayrı kalemdir. Profesyonel drone/prodüksiyon çekimi opsiyoneldir; ilk 30 gün telefonla başlayıp hız kazanabiliriz.
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Adım adım ilerleme = Düşük risk, hızlı öğrenme</span>
+      <span>Cadde 54 Pilot Sunum</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 8: KPI & NEXT STEPS -->
+  <section class="slide" aria-label="Slayt 8: Örnek KPI Hedefleri ve İlk Adımlar">
+    <div class="slide-top">
+      <span>Bölüm 7 · Ölçüm &amp; İlk Adım</span>
+      <span class="slide-num">8 / 8</span>
+    </div>
+    <h2>Örnek KPI Hedef Bandı &amp; Bu Hafta 3 Somut Adım</h2>
+    <p class="subtitle">Aşağıdaki değerler <strong>garanti değil</strong>, ilk 30–90 günde şeffaf biçimde izleyeceğimiz örnek başlangıç hedefleridir (gerçek veriyle güncellenir).</p>
+    <div class="slide-body">
+      <div class="grid-4">
+        <div class="box accent">
+          <div class="kpi-lbl">İlk Yanıt Süresi</div>
+          <div class="kpi-num">&lt; 15 dk</div>
+          <p>Mesai saatleri içinde form/WhatsApp dönüş hedefi</p>
+        </div>
+        <div class="box accent">
+          <div class="kpi-lbl">Nitelikli Talep Oranı</div>
+          <div class="kpi-num">%35–55</div>
+          <p>Bütçe &amp; bölge kriterine uyan form payı (test bandı)</p>
+        </div>
+        <div class="box gold">
+          <div class="kpi-lbl">Randevuya Dönüşüm</div>
+          <div class="kpi-num">%25–40</div>
+          <p>Nitelikli talepten ofis/yer göstermeye geçiş</p>
+        </div>
+        <div class="box ok">
+          <div class="kpi-lbl">Satıcı Değerleme</div>
+          <div class="kpi-num">5–15 / ay</div>
+          <p>Bütçeye bağlı aylık mülk sahibi değerleme talebi</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="box">
+          <h3>Örnek Dönüşüm Hunisi (Mantık Görseli)</h3>
+          <svg viewBox="0 0 420 148" width="100%" role="img" aria-label="Temsili reklamdan randevuya dönüşüm hunisi">
+            <rect x="10" y="10" width="400" height="28" rx="6" fill="#0f4c5c"/>
+            <text x="24" y="29" fill="#fff" font-family="sans-serif" font-size="12" font-weight="700">1. Reels / Reklam Görüntüleme (İlk 3 sn kanca)</text>
+            <rect x="44" y="44" width="332" height="28" rx="6" fill="#1d6a7b"/>
+            <text x="58" y="63" fill="#fff" font-family="sans-serif" font-size="12" font-weight="700">2. Ön Elemeli Form / WhatsApp Mesajı</text>
+            <rect x="86" y="78" width="248" height="28" rx="6" fill="#b5832d"/>
+            <text x="100" y="97" fill="#fff" font-family="sans-serif" font-size="12" font-weight="700">3. Nitelikli Talep (Bütçe &amp; Zaman Uygun)</text>
+            <rect x="130" y="112" width="160" height="28" rx="6" fill="#166534"/>
+            <text x="148" y="131" fill="#fff" font-family="sans-serif" font-size="12" font-weight="700">4. Randevu / Yer Gösterme</text>
+          </svg>
+        </div>
+        <div class="box ok">
+          <h3>Bu Hafta Başlamak İçin 3 Somut Adım</h3>
+          <ul>
+            <li><strong>1. Bilgileri Netleştirme:</strong> Ofisin gerçek telefon, adres, logo ve Yetki Belge No bilgisini demo siteye işlemek.</li>
+            <li><strong>2. İlk Portföy &amp; Kısa Çekim:</strong> En iyi 3–5 gerçek ilan fotoğrafı + telefondan 3 adet 35 sn video senaryosu çekmek.</li>
+            <li><strong>3. 14 Günlük Mini Test:</strong> Günlük 250 TL test bütçesiyle başlatıp ilk gerçek rakamları birlikte okumak.</li>
+          </ul>
+          <div style="margin-top:12px;">
+            <a href="./index.html" class="action-link">Demo Web Sitesine Dön →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Süreç ve ölçüm şeffaflığı taahhüt edilir; kesin satış/getiri garantisi verilmez.</span>
+      <span>Cadde 54 Gayrimenkul · Dijital Yol Haritası</span>
+    </div>
+  </section>
+
+</main>
+
+<nav class="bottom-nav" aria-label="Slayt geçiş kontrolleri">
+  <button type="button" class="nav-btn" id="btnPrev">← Önceki</button>
+  <div class="dots" id="dots" role="group" aria-label="Slayt seçimi"></div>
+  <button type="button" class="nav-btn next" id="btnNext">Sonraki →</button>
+  <span class="nav-hint">Klavye: ← → · Home · End</span>
+</nav>
+
+<dialog id="indexDialog" closedby="any" aria-labelledby="idxTitle">
+  <div class="idx-head">
+    <h2 id="idxTitle">Sunum Slayt Listesi (8 Bölüm)</h2>
+    <button type="button" class="nav-btn" id="closeIdx" style="padding:4px 10px;">Kapat</button>
+  </div>
+  <div class="idx-list" id="idxList"></div>
+</dialog>
+
+<script>
+(() => {
+  'use strict';
+
+  const slides = [...document.querySelectorAll('.slide')];
+  const total = slides.length;
+  const btnPrev = document.getElementById('btnPrev');
+  const btnNext = document.getElementById('btnNext');
+  const btnToggleAll = document.getElementById('btnToggleAll');
+  const dotsEl = document.getElementById('dots');
+  const progressFill = document.getElementById('progressFill');
+  const idxDialog = document.getElementById('indexDialog');
+  const idxList = document.getElementById('idxList');
+
+  const titles = [
+    'Kapak — Cadde 54 Dijital Dönüşüm',
+    'Mevcut Durum (Teşhis)',
+    'Fırsat — Sakarya / Serdivan / Sapanca',
+    'Çözüm 1 — Web Sitesi & Randevu',
+    'Çözüm 2 — Meta / Instagram Reklamları',
+    'Çözüm 3 — WhatsApp Ön Eleme',
+    '30 / 60 / 90 Gün Yol Haritası',
+    'Örnek KPI Hedefleri & İlk 3 Adım'
+  ];
+
+  let current = 0;
+  let showAll = false;
+
+  // Build dots & index items
+  titles.forEach((title, i) => {
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = 'dot';
+    dot.setAttribute('aria-label', `Slayt ${i + 1}: ${title}`);
+    dot.addEventListener('click', () => go(i));
+    dotsEl.appendChild(dot);
+
+    const item = document.createElement('button');
+    item.type = 'button';
+    item.className = 'idx-item';
+    item.innerHTML = `<strong>${i + 1}.</strong><span>${title}</span>`;
+    item.addEventListener('click', () => {
+      idxDialog.close();
+      if (showAll) setShowAll(false);
+      go(i);
+    });
+    idxList.appendChild(item);
+  });
+
+  const dots = [...dotsEl.querySelectorAll('.dot')];
+
+  function updateUI() {
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    dots.forEach((d, i) => {
+      if (i === current) d.setAttribute('aria-current', 'step');
+      else d.removeAttribute('aria-current');
+    });
+    btnPrev.disabled = current === 0;
+    btnNext.disabled = current === total - 1;
+    progressFill.style.width = `${((current + 1) / total) * 100}%`;
+  }
+
+  function go(index) {
+    current = Math.max(0, Math.min(total - 1, index));
+    updateUI();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function setShowAll(next) {
+    showAll = next;
+    document.body.classList.toggle('show-all', showAll);
+    btnToggleAll.textContent = showAll ? 'Slayt Modu' : 'Tüm Slaytlar';
+    if (!showAll) updateUI();
+  }
+
+  btnPrev.addEventListener('click', () => go(current - 1));
+  btnNext.addEventListener('click', () => go(current + 1));
+  btnToggleAll.addEventListener('click', () => setShowAll(!showAll));
+  document.getElementById('btnPrint').addEventListener('click', () => window.print());
+  document.getElementById('btnIndex').addEventListener('click', () => idxDialog.showModal());
+  document.getElementById('closeIdx').addEventListener('click', () => idxDialog.close());
+
+  // Fallback light-dismiss for dialog
+  if (!('closedBy' in HTMLDialogElement.prototype)) {
+    let pressedOutside = false;
+    const isOutside = (e) => {
+      const r = idxDialog.getBoundingClientRect();
+      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    };
+    idxDialog.addEventListener('pointerdown', (e) => { pressedOutside = isOutside(e); });
+    idxDialog.addEventListener('pointerup', (e) => { if (pressedOutside && isOutside(e)) idxDialog.close(); });
+  }
+
+  // Keyboard navigation
+  document.addEventListener('keydown', (e) => {
+    if (showAll || idxDialog.open) return;
+    if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); go(current + 1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(current - 1); }
+    else if (e.key === 'Home') { e.preventDefault(); go(0); }
+    else if (e.key === 'End') { e.preventDefault(); go(total - 1); }
+  });
+
+  // Touch swipe navigation on mobile
+  let touchStartX = 0;
+  let touchStartY = 0;
+  const deck = document.getElementById('deck');
+  deck.addEventListener('touchstart', (e) => {
+    if (showAll || !e.changedTouches.length) return;
+    touchStartX = e.changedTouches[0].clientX;
+    touchStartY = e.changedTouches[0].clientY;
+  }, { passive: true });
+  deck.addEventListener('touchend', (e) => {
+    if (showAll || !e.changedTouches.length) return;
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    const dy = e.changedTouches[0].clientY - touchStartY;
+    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      if (dx < 0) go(current + 1);
+      else go(current - 1);
+    }
+  }, { passive: true });
+
+  updateUI();
+})();
+</script>
+</body>
+</html>
