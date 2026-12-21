@@ -3,33 +3,40 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ahi Group Gayrimenkul · Soner Başer | Serdivan / Sakarya</title>
-<meta name="description" content="Ahi Group Gayrimenkul / Ahi Yatırım — Soner Başer. Serdivan Cadde 54, Adapazarı, Sapanca, Hendek ve Pendik portföyü. Taşınmaz Ticareti Yetki Belgesi: 5401387.">
+<title>İYS Ahi Group Gayrimenkul · Soner Başer | Cadde 54, Serdivan / Sakarya</title>
+<meta name="description" content="İYS Ahi Group Gayrimenkul İnşaat Tic. Ltd. Şti. — Soner Başer. Cadde 54 C Blok No: 3C/303 Serdivan / Sakarya. Yetki Belgesi: 5401387. Konut, ofis, villa ve yatırım arazileri.">
 <style>
   :root {
-    --bg: #faf7f0;
+    --bg: #f8f5ee;
+    --bg-alt: #f0eadc;
     --surface: #ffffff;
-    --ink: #171919;
-    --ink-soft: #232626;
-    --muted: #60635d;
-    --line: #e4ddcf;
-    --gold: #d4a12a;
+    --ink: #141616;
+    --ink-soft: #262929;
+    --muted: #5d605a;
+    --line: #e2dac9;
+    --gold: #c99622;
     --gold-light: #ecc45b;
-    --gold-dark: #9c7212;
-    --gold-pale: #fbf3dc;
-    --dark: #151717;
-    --dark-2: #202323;
-    --wa: #1f8a52;
-    --wa-dark: #166a3e;
+    --gold-dark: #8e6710;
+    --gold-pale: #faf1d6;
+    --dark: #121414;
+    --dark-2: #1c1f1f;
+    --dark-3: #252828;
+    --wa: #1c854e;
+    --wa-dark: #14663b;
+    --danger: #b42318;
     --radius: 16px;
-    --shadow: 0 10px 30px rgba(21,23,23,.08);
-    --shadow-lg: 0 18px 46px rgba(21,23,23,.14);
+    --radius-sm: 10px;
+    --shadow: 0 10px 28px rgba(18,20,20,.07);
+    --shadow-lg: 0 22px 54px rgba(18,20,20,.16);
+    --serif: Georgia, "Times New Roman", "Palatino Linotype", serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; container-type: scroll-state; }
+  :target { scroll-margin-top: 5.2rem; }
   body {
     margin: 0;
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-family: var(--sans);
     background: var(--bg);
     color: var(--ink);
     line-height: 1.55;
@@ -37,199 +44,231 @@
   }
   img { max-width: 100%; display: block; }
   a { color: inherit; }
-  .container { width: min(1180px, 100% - 32px); margin: 0 auto; }
+  .container { width: min(1220px, 100% - 32px); margin: 0 auto; }
+  .visually-hidden:where(:not(:focus-within, :active)) {
+    position: absolute !important; clip-path: inset(50%) !important; overflow: hidden !important;
+    width: 1px !important; height: 1px !important; margin: -1px !important; padding: 0 !important;
+    border: 0 !important; white-space: nowrap !important;
+  }
 
+  /* Compact single-row preview notice (scrolls away naturally) */
   .preview-bar {
-    background: #0d0e0e;
-    color: #e9e2d2;
-    border-bottom: 1px solid rgba(212,161,42,.35);
-    font-size: 13px;
+    background: #0b0c0c; color: #e8e0cf; font-size: 12.5px;
+    border-bottom: 1px solid rgba(201,150,34,.35);
   }
   .preview-bar .inner {
     display: flex; align-items: center; justify-content: space-between;
-    gap: 12px; padding: 9px 0; flex-wrap: wrap;
+    gap: 10px; padding: 7px 0; flex-wrap: wrap;
   }
   .preview-tag {
-    display: inline-block; background: var(--gold); color: #151717;
-    font-weight: 800; font-size: 11px; letter-spacing: .04em;
-    text-transform: uppercase; padding: 3px 9px; border-radius: 999px; margin-right: 8px;
+    display: inline-block; background: var(--gold); color: #121414;
+    font-weight: 800; font-size: 10.5px; letter-spacing: .05em;
+    text-transform: uppercase; padding: 2px 8px; border-radius: 999px; margin-right: 7px;
   }
   .preview-link {
     display: inline-flex; align-items: center; gap: 6px;
-    background: rgba(212,161,42,.15); color: var(--gold-light);
-    border: 1px solid rgba(212,161,42,.5);
-    padding: 6px 12px; border-radius: 999px; font-weight: 700;
-    text-decoration: none; font-size: 12.5px; transition: .18s ease;
+    background: rgba(236,196,91,.13); color: var(--gold-light);
+    border: 1px solid rgba(236,196,91,.45);
+    padding: 4px 11px; border-radius: 999px; font-weight: 700;
+    text-decoration: none; font-size: 12px; transition: .16s;
   }
-  .preview-link:hover { background: var(--gold); color: #151717; }
+  .preview-link:hover { background: var(--gold-light); color: #121414; }
 
+  /* Smart auto-hiding sticky single-row header (Modern Web Guidance) */
   .site-header {
     position: sticky; top: 0; z-index: 40;
-    background: rgba(21,23,23,.96); backdrop-filter: blur(10px);
-    border-bottom: 1px solid rgba(212,161,42,.22);
-    color: #fff;
+    background: rgba(18,20,20,.96); backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,150,34,.28); color: #fff;
+    transition: transform .24s ease;
   }
+  @container scroll-state((scrolled: bottom) and (scrollable: top)) {
+    .site-header { transform: translateY(-100%); }
+  }
+  .site-header.is-hidden:not(:focus-within) { transform: translateY(-100%); }
+  .site-header:focus-within { transform: none; }
   .header-inner {
     display: flex; align-items: center; justify-content: space-between;
-    gap: 16px; padding: 10px 0;
+    gap: 14px; padding: 9px 0; min-height: 60px;
   }
-  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; min-width: 0; }
   .brand img {
-    width: 48px; height: 48px; border-radius: 10px;
-    object-fit: cover; border: 1px solid rgba(212,161,42,.45);
-    background: #171919; flex-shrink: 0;
+    width: 42px; height: 42px; border-radius: 9px; object-fit: cover;
+    border: 1px solid rgba(236,196,91,.45); background: #141616; flex-shrink: 0;
   }
-  .brand-name { font-weight: 800; font-size: 15.5px; letter-spacing: .01em; color: #fff; line-height: 1.2; }
-  .brand-sub { font-size: 11.5px; color: var(--gold-light); font-weight: 600; }
-  .nav-links { display: flex; align-items: center; gap: 18px; }
+  .brand-name { font-weight: 800; font-size: 14px; letter-spacing: .04em; color: #fff; line-height: 1.15; white-space: nowrap; }
+  .brand-sub { font-size: 11px; color: var(--gold-light); font-weight: 600; white-space: nowrap; }
+  .nav-links { display: flex; align-items: center; gap: 16px; }
   .nav-links a {
-    text-decoration: none; font-size: 13.5px; font-weight: 600;
-    color: #e6dfd1; transition: .16s;
+    text-decoration: none; font-size: 13px; font-weight: 600; color: #e8e1d2;
+    white-space: nowrap; transition: .15s;
   }
   .nav-links a:hover { color: var(--gold-light); }
-  @media (max-width: 820px) { .nav-links { display: none; } }
-  .header-cta { display: flex; gap: 8px; align-items: center; }
+  @media (max-width: 980px) { .nav-links { display: none; } }
+  .header-right { display: flex; align-items: center; gap: 8px; }
+  .curr-switch {
+    display: inline-flex; background: #222626; border: 1px solid rgba(236,196,91,.3);
+    border-radius: 999px; padding: 2px;
+  }
+  .curr-btn {
+    border: 0; background: transparent; color: #cfc7b7; font-weight: 800;
+    font-size: 11.5px; padding: 4px 8px; border-radius: 999px; cursor: pointer;
+    font-family: inherit; transition: .15s;
+  }
+  .curr-btn.active { background: var(--gold-light); color: #121414; }
+  .mobile-menu-btn {
+    display: none; border: 1px solid rgba(236,196,91,.4); background: #1f2222;
+    color: var(--gold-light); border-radius: 9px; padding: 6px 10px; font-weight: 800;
+    font-size: 12.5px; cursor: pointer; font-family: inherit;
+  }
+  @media (max-width: 980px) { .mobile-menu-btn { display: inline-flex; } }
+  .mobile-pop {
+    background: #171919; color: #fff; border: 1px solid rgba(236,196,91,.45);
+    border-radius: 14px; padding: 14px; width: min(300px, 90vw);
+    box-shadow: 0 24px 60px rgba(0,0,0,.55);
+  }
+  .mobile-pop a {
+    display: block; padding: 10px 12px; border-radius: 9px; text-decoration: none;
+    color: #f3ecdd; font-weight: 700; font-size: 14px;
+  }
+  .mobile-pop a:hover { background: rgba(236,196,91,.14); color: var(--gold-light); }
 
+  /* Buttons */
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-    border-radius: 11px; padding: 11px 18px; font-weight: 700; font-size: 14px;
+    border-radius: 10px; padding: 11px 18px; font-weight: 700; font-size: 13.5px;
     border: 1px solid transparent; cursor: pointer; text-decoration: none;
-    transition: .18s ease; font-family: inherit;
+    transition: .16s ease; font-family: inherit; line-height: 1.1;
   }
-  .btn-gold { background: linear-gradient(135deg, #ecc45b, #c8941f); color: #151717; box-shadow: 0 6px 18px rgba(212,161,42,.25); }
+  .btn-gold { background: linear-gradient(135deg, #f0cd6e, #c5911d); color: #121414; box-shadow: 0 6px 18px rgba(201,150,34,.28); }
   .btn-gold:hover { filter: brightness(1.06); transform: translateY(-1px); }
   .btn-dark { background: var(--dark); color: #fff; border-color: #2f3333; }
-  .btn-dark:hover { background: #262929; }
+  .btn-dark:hover { background: #262a2a; }
   .btn-wa { background: var(--wa); color: #fff; }
   .btn-wa:hover { background: var(--wa-dark); }
-  .btn-outline-light { background: transparent; color: #f6eedc; border-color: rgba(236,196,91,.5); }
-  .btn-outline-light:hover { background: rgba(236,196,91,.12); }
+  .btn-outline-light { background: transparent; color: #f6eedc; border-color: rgba(236,196,91,.48); }
+  .btn-outline-light:hover { background: rgba(236,196,91,.12); border-color: var(--gold-light); }
   .btn-outline { background: transparent; color: var(--ink); border-color: #cfc6b2; }
   .btn-outline:hover { border-color: var(--gold-dark); background: var(--gold-pale); }
-  .btn-sm { padding: 8px 13px; font-size: 12.5px; border-radius: 9px; }
+  .btn-sm { padding: 8px 12px; font-size: 12.2px; border-radius: 9px; }
+  .btn-xs { padding: 6px 10px; font-size: 11.5px; border-radius: 8px; }
 
+  /* Editorial Hero */
   .hero {
     background:
-      radial-gradient(900px 420px at 88% 12%, rgba(212,161,42,.18), transparent 62%),
-      radial-gradient(700px 380px at 10% 95%, rgba(212,161,42,.12), transparent 60%),
-      linear-gradient(160deg, #121414 0%, #1d2020 55%, #161818 100%);
-    color: #fff; padding: 54px 0 46px;
+      radial-gradient(920px 460px at 88% 8%, rgba(236,196,91,.2), transparent 62%),
+      radial-gradient(640px 420px at 8% 96%, rgba(201,150,34,.13), transparent 58%),
+      linear-gradient(160deg, #101212 0%, #1c1f1f 55%, #141616 100%);
+    color: #fff; padding: 52px 0 44px;
     border-bottom: 3px solid var(--gold);
   }
-  .hero-grid {
-    display: grid; grid-template-columns: 1.25fr .85fr; gap: 36px; align-items: center;
-  }
-  @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; padding-top: 4px; } }
-  .hero-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .hero-grid { display: grid; grid-template-columns: 1.24fr .84fr; gap: 38px; align-items: center; }
+  @media (max-width: 920px) { .hero-grid { grid-template-columns: 1fr; gap: 26px; } }
+  .eyebrow-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
   .badge {
-    display: inline-flex; align-items: center; gap: 6px;
-    padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 700;
-    background: rgba(212,161,42,.14); color: var(--gold-light);
-    border: 1px solid rgba(212,161,42,.4);
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 5px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+    background: rgba(236,196,91,.13); color: var(--gold-light);
+    border: 1px solid rgba(236,196,91,.38); letter-spacing: .01em;
   }
   .hero h1 {
-    margin: 0 0 14px; font-size: clamp(28px, 4.3vw, 44px);
-    line-height: 1.15; letter-spacing: -.015em;
+    font-family: var(--serif); font-weight: 700;
+    margin: 0 0 14px; font-size: clamp(30px, 4.5vw, 48px);
+    line-height: 1.12; letter-spacing: -.01em;
   }
-  .hero h1 em { font-style: normal; color: var(--gold-light); }
-  .hero p.lead {
-    margin: 0 0 24px; color: #ddd6c7; font-size: 16px; max-width: 580px;
-  }
+  .hero h1 em { font-style: italic; color: var(--gold-light); }
+  .hero p.lead { margin: 0 0 22px; color: #dcd5c6; font-size: 15.5px; max-width: 590px; }
   .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
-  .hero-kpis {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
-    max-width: 540px;
-  }
+  .hero-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; max-width: 600px; }
+  @media (max-width: 600px) { .hero-kpis { grid-template-columns: 1fr 1fr; } }
   .kpi {
-    background: rgba(255,255,255,.05); border: 1px solid rgba(212,161,42,.26);
-    border-radius: 12px; padding: 12px 14px;
+    background: rgba(255,255,255,.045); border: 1px solid rgba(236,196,91,.24);
+    border-radius: 12px; padding: 11px 12px;
   }
-  .kpi strong { display: block; font-size: 21px; color: var(--gold-light); line-height: 1.15; }
-  .kpi span { font-size: 11.5px; color: #ccc4b4; }
-  @media (max-width: 520px) { .hero-kpis { grid-template-columns: 1fr 1fr; } }
+  .kpi strong { display: block; font-size: 19px; color: var(--gold-light); line-height: 1.15; }
+  .kpi span { font-size: 11px; color: #c7bfb0; }
 
+  /* Advisor Card */
   .advisor-card {
-    background: linear-gradient(170deg, #1b1d1d 0%, #111313 100%);
-    border: 1px solid rgba(212,161,42,.42);
-    border-radius: 20px; padding: 26px; box-shadow: 0 22px 50px rgba(0,0,0,.4);
-    text-align: center;
+    background: linear-gradient(175deg, #1b1e1e 0%, #111313 100%);
+    border: 1px solid rgba(236,196,91,.42); border-radius: 20px;
+    padding: 24px; box-shadow: 0 26px 56px rgba(0,0,0,.44); text-align: center;
   }
   .advisor-logo {
-    width: 158px; height: 158px; margin: 0 auto 14px;
-    border-radius: 18px; object-fit: cover;
-    border: 1px solid rgba(212,161,42,.35);
-    box-shadow: 0 12px 28px rgba(0,0,0,.45);
+    width: 146px; height: 146px; margin: 0 auto 12px; border-radius: 18px;
+    object-fit: cover; border: 1px solid rgba(236,196,91,.35);
+    box-shadow: 0 12px 28px rgba(0,0,0,.42);
   }
-  .advisor-card h2 { margin: 0; font-size: 22px; color: #fff; }
-  .advisor-card .role { color: var(--gold-light); font-size: 13px; font-weight: 700; margin: 4px 0 14px; }
+  .advisor-card h2 { margin: 0; font-family: var(--serif); font-size: 24px; color: #fff; }
+  .advisor-card .role { color: var(--gold-light); font-size: 12.5px; font-weight: 700; margin: 4px 0 14px; }
   .advisor-meta {
     text-align: left; background: rgba(255,255,255,.04);
     border: 1px solid rgba(255,255,255,.09); border-radius: 12px;
-    padding: 12px 14px; font-size: 13px; color: #e8e0cf;
-    display: grid; gap: 7px; margin-bottom: 16px;
+    padding: 12px 13px; font-size: 12.5px; color: #e8e0cf;
+    display: grid; gap: 7px; margin-bottom: 14px;
   }
   .advisor-meta div { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-  .advisor-meta span { color: #aba394; }
+  .advisor-meta span { color: #a79f91; }
   .advisor-meta a { color: var(--gold-light); text-decoration: none; font-weight: 700; }
   .advisor-links { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .advisor-links .full { grid-column: 1 / -1; }
 
-  .trust-strip {
-    background: var(--surface); border-bottom: 1px solid var(--line);
-    padding: 18px 0;
-  }
-  .trust-grid {
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
-  }
-  @media (max-width: 820px) { .trust-grid { grid-template-columns: 1fr 1fr; } }
+  /* Trust Strip */
+  .trust-strip { background: var(--surface); border-bottom: 1px solid var(--line); padding: 17px 0; }
+  .trust-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  @media (max-width: 860px) { .trust-grid { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 480px) { .trust-grid { grid-template-columns: 1fr; } }
   .trust-item { display: flex; gap: 10px; align-items: flex-start; }
   .trust-dot {
     width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0;
     background: var(--gold-pale); color: var(--gold-dark);
     display: grid; place-items: center; font-weight: 900; font-size: 15px;
-    border: 1px solid rgba(212,161,42,.35);
+    border: 1px solid rgba(201,150,34,.35);
   }
   .trust-item strong { display: block; font-size: 13.5px; }
   .trust-item span { font-size: 12px; color: var(--muted); }
 
-  section { padding: 54px 0; }
+  /* Sections */
+  section { padding: 52px 0; }
   .section-head {
     display: flex; align-items: flex-end; justify-content: space-between;
-    gap: 16px; flex-wrap: wrap; margin-bottom: 24px;
+    gap: 16px; flex-wrap: wrap; margin-bottom: 22px;
   }
   .kicker {
-    display: inline-block; font-size: 11.5px; font-weight: 800;
-    text-transform: uppercase; letter-spacing: .08em; color: var(--gold-dark);
+    display: inline-block; font-size: 11px; font-weight: 800;
+    text-transform: uppercase; letter-spacing: .1em; color: var(--gold-dark);
     margin-bottom: 4px;
   }
-  .section-head h2 { margin: 0; font-size: clamp(23px, 3vw, 31px); letter-spacing: -.01em; }
-  .section-head p { margin: 6px 0 0; color: var(--muted); font-size: 14.5px; max-width: 650px; }
+  .section-head h2 {
+    margin: 0; font-family: var(--serif); font-size: clamp(24px, 3.2vw, 33px);
+    letter-spacing: -.01em; line-height: 1.18;
+  }
+  .section-head p { margin: 6px 0 0; color: var(--muted); font-size: 14.5px; max-width: 660px; }
 
-  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  /* Discovery Toolbar */
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
   .tab {
     border: 1px solid #d5cbb8; background: var(--surface); color: var(--ink);
-    padding: 8px 15px; border-radius: 999px; font-weight: 700; font-size: 13px;
-    cursor: pointer; transition: .16s; font-family: inherit;
+    padding: 8px 14px; border-radius: 999px; font-weight: 700; font-size: 12.8px;
+    cursor: pointer; transition: .15s; font-family: inherit;
   }
   .tab:hover { border-color: var(--gold-dark); background: var(--gold-pale); }
   .tab.active { background: var(--dark); color: var(--gold-light); border-color: var(--dark); }
   .filter-bar {
-    display: grid; grid-template-columns: 1.5fr 1fr 1fr auto; gap: 10px;
-    background: var(--surface); padding: 12px; border-radius: 14px;
+    display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr auto; gap: 9px;
+    background: var(--surface); padding: 11px; border-radius: 14px;
     border: 1px solid var(--line); box-shadow: 0 4px 14px rgba(0,0,0,.04);
-    margin-bottom: 22px;
+    margin-bottom: 20px;
   }
-  @media (max-width: 820px) { .filter-bar { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 960px) { .filter-bar { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 520px) { .filter-bar { grid-template-columns: 1fr; } }
   .filter-bar input, .filter-bar select {
-    width: 100%; padding: 10px 12px; border-radius: 10px;
+    width: 100%; padding: 9px 11px; border-radius: 9px;
     border: 1px solid #d5cbb8; background: #fffdf8; color: var(--ink);
-    font-size: 13.5px; font-family: inherit;
+    font-size: 13.2px; font-family: inherit;
   }
 
-  .grid {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
-  }
+  /* Listing Cards */
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
   @media (max-width: 980px) { .grid { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 620px) { .grid { grid-template-columns: 1fr; } }
   .card {
@@ -241,54 +280,136 @@
   .card-media { position: relative; aspect-ratio: 3/2; background: #1e2020; overflow: hidden; }
   .card-media img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
   .card:hover .card-media img { transform: scale(1.03); }
-  .card-badges {
-    position: absolute; top: 10px; left: 10px; display: flex; gap: 6px; flex-wrap: wrap;
-  }
+  .card-badges { position: absolute; top: 10px; left: 10px; display: flex; gap: 5px; flex-wrap: wrap; max-width: 72%; }
   .pill {
-    padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 800;
+    padding: 3.5px 9px; border-radius: 999px; font-size: 10.8px; font-weight: 800;
     letter-spacing: .02em; backdrop-filter: blur(6px);
   }
-  .pill-sale { background: rgba(21,23,23,.88); color: var(--gold-light); border: 1px solid rgba(236,196,91,.5); }
-  .pill-rent { background: rgba(31,138,82,.92); color: #fff; }
-  .pill-cat { background: rgba(255,255,255,.92); color: #171919; }
-  .card-body { padding: 15px 16px 16px; display: flex; flex-direction: column; flex: 1; }
+  .pill-sale { background: rgba(18,20,20,.88); color: var(--gold-light); border: 1px solid rgba(236,196,91,.5); }
+  .pill-rent { background: rgba(28,133,78,.93); color: #fff; }
+  .pill-cat { background: rgba(255,255,255,.94); color: #141616; }
+  .card-tools { position: absolute; top: 10px; right: 10px; display: flex; flex-direction: column; gap: 6px; }
+  .icon-tool {
+    width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255,255,255,.45);
+    background: rgba(18,20,20,.72); color: #fff; cursor: pointer; font-size: 15px;
+    display: grid; place-items: center; backdrop-filter: blur(6px); transition: .15s;
+  }
+  .icon-tool:hover { background: var(--gold-light); color: #121414; }
+  .icon-tool.active { background: var(--gold); color: #121414; border-color: var(--gold-light); }
+  .icon-tool.fav.active { background: #dc2626; color: #fff; border-color: #fca5a5; }
+  .card-body { padding: 14px 16px 16px; display: flex; flex-direction: column; flex: 1; }
+  .price-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
   .card-price { font-size: 20px; font-weight: 900; color: var(--ink); letter-spacing: -.01em; }
-  .card-title { margin: 5px 0 7px; font-size: 15px; font-weight: 700; line-height: 1.35; color: var(--ink-soft); }
-  .card-loc { font-size: 12.5px; color: var(--muted); margin-bottom: 10px; }
+  .unit-price { font-size: 11.5px; font-weight: 700; color: var(--gold-dark); background: var(--gold-pale); padding: 2px 7px; border-radius: 6px; }
+  .card-title { margin: 6px 0 6px; font-size: 14.8px; font-weight: 700; line-height: 1.35; color: var(--ink-soft); }
+  .card-loc { font-size: 12.4px; color: var(--muted); margin-bottom: 10px; }
   .card-specs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
   .spec {
-    background: var(--gold-pale); color: #5b430d; border: 1px solid rgba(212,161,42,.25);
-    padding: 3px 9px; border-radius: 7px; font-size: 11.5px; font-weight: 700;
+    background: #f5f1e6; color: #43371a; border: 1px solid #e5dcc6;
+    padding: 3px 8px; border-radius: 7px; font-size: 11.3px; font-weight: 700;
   }
-  .card-actions { margin-top: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .card-actions { margin-top: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
   .card-actions .full { grid-column: 1 / -1; }
-  .more-banner {
-    margin-top: 26px; background: linear-gradient(135deg, #161818, #242626);
-    color: #fff; border-radius: var(--radius); padding: 22px 24px;
-    border: 1px solid rgba(212,161,42,.45);
-    display: flex; align-items: center; justify-content: space-between;
-    gap: 16px; flex-wrap: wrap;
-  }
-  .more-banner strong { font-size: 17px; color: var(--gold-light); display: block; margin-bottom: 3px; }
-  .more-banner span { font-size: 13.5px; color: #ddd6c7; }
 
-  .lead-section { background: #f2ece0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-  .lead-grid { display: grid; grid-template-columns: .9fr 1.15fr; gap: 26px; align-items: start; }
+  .more-banner {
+    margin-top: 24px; background: linear-gradient(135deg, #131515, #232626);
+    color: #fff; border-radius: var(--radius); padding: 20px 22px;
+    border: 1px solid rgba(236,196,91,.42);
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 14px; flex-wrap: wrap;
+  }
+  .more-banner strong { font-size: 16.5px; color: var(--gold-light); display: block; margin-bottom: 2px; }
+  .more-banner span { font-size: 13px; color: #dcd5c6; }
+
+  /* Interactive Regional Map + Office Location */
+  .map-section { background: var(--dark); color: #fff; border-top: 2px solid var(--gold); border-bottom: 2px solid var(--gold); }
+  .map-section .kicker { color: var(--gold-light); }
+  .map-section .section-head p { color: #c7bfb0; }
+  .map-grid { display: grid; grid-template-columns: 1.25fr .85fr; gap: 22px; align-items: stretch; }
+  @media (max-width: 900px) { .map-grid { grid-template-columns: 1fr; } }
+  .map-canvas {
+    background: linear-gradient(160deg, #171d1f 0%, #101415 100%);
+    border: 1px solid rgba(236,196,91,.35); border-radius: var(--radius);
+    padding: 16px; position: relative; overflow: hidden;
+  }
+  .map-canvas svg { width: 100%; height: auto; display: block; }
+  .map-pin { cursor: pointer; transition: transform .18s ease; }
+  .map-pin:hover circle.pin-dot { fill: #f5d87e; }
+  .office-card {
+    background: linear-gradient(170deg, #1d2020, #141616);
+    border: 1px solid rgba(236,196,91,.38); border-radius: var(--radius);
+    padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+  }
+  .office-card h3 { margin: 0 0 6px; font-family: var(--serif); font-size: 22px; color: var(--gold-light); }
+  .office-detail { display: grid; gap: 9px; font-size: 13.5px; color: #e6dfd0; }
+  .office-detail strong { color: #fff; }
+  .office-detail a { color: var(--gold-light); text-decoration: none; font-weight: 700; }
+
+  /* Investor Suite (ROI + Mortgage/Tapu) */
+  .calc-card {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 20px; box-shadow: var(--shadow); overflow: hidden;
+  }
+  .calc-tabs {
+    display: flex; background: var(--dark); padding: 6px; gap: 6px; flex-wrap: wrap;
+  }
+  .calc-tab {
+    flex: 1; min-width: 190px; padding: 11px 16px; border-radius: 11px; border: 0;
+    background: transparent; color: #d4ccbd; font-weight: 800; font-size: 13.5px;
+    cursor: pointer; font-family: inherit; transition: .16s;
+  }
+  .calc-tab.active { background: linear-gradient(135deg, #f0cd6e, #c5911d); color: #121414; }
+  .calc-body { padding: 24px; display: grid; grid-template-columns: 1.05fr .95fr; gap: 24px; }
+  @media (max-width: 860px) { .calc-body { grid-template-columns: 1fr; } }
+  .calc-body[hidden] { display: none; }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 560px) { .form-grid { grid-template-columns: 1fr; } }
+  .field { display: flex; flex-direction: column; gap: 4px; }
+  .field.full { grid-column: 1 / -1; }
+  .field label { font-size: 12.5px; font-weight: 700; color: var(--ink-soft); }
+  .field .hint { font-size: 11.2px; color: var(--muted); }
+  .field input, .field select, .field textarea {
+    padding: 10px 12px; border-radius: 10px; border: 1px solid #d5cbb8;
+    background: #fffdf9; font-size: 14px; font-family: inherit; color: var(--ink);
+  }
+  .field textarea { min-height: 76px; resize: vertical; }
+  /* Validate after interaction (Modern Web Guidance) */
+  :is(input, select, textarea):user-invalid { border-color: var(--danger); background: #fef3f2; }
+  :is(input, select, textarea):user-valid { border-color: #1c854e; }
+  .err-msg { display: none; font-size: 11.8px; color: var(--danger); font-weight: 600; margin-top: 2px; }
+  :is(input, select, textarea):user-invalid + .err-msg { display: block; }
+  .result-panel {
+    background: linear-gradient(165deg, #161818, #222525); color: #fff;
+    border: 1px solid rgba(236,196,91,.36); border-radius: 16px; padding: 20px;
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .res-main { border-bottom: 1px solid rgba(255,255,255,.1); padding-bottom: 12px; }
+  .res-main span { font-size: 12px; color: #c7bfb0; text-transform: uppercase; letter-spacing: .06em; font-weight: 700; }
+  .res-main strong { display: block; font-size: 30px; color: var(--gold-light); line-height: 1.18; }
+  .res-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .res-item { background: rgba(255,255,255,.05); border-radius: 10px; padding: 10px 12px; }
+  .res-item span { display: block; font-size: 11px; color: #bdb5a6; }
+  .res-item strong { font-size: 16px; color: #fff; }
+  .calc-note { font-size: 11.5px; color: #aba394; margin: 0; }
+
+  /* Lead Form */
+  .lead-section { background: var(--bg-alt); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .lead-grid { display: grid; grid-template-columns: .9fr 1.15fr; gap: 24px; align-items: start; }
   @media (max-width: 900px) { .lead-grid { grid-template-columns: 1fr; } }
   .info-panel {
     background: var(--dark); color: #f2ebdc; border-radius: var(--radius);
-    padding: 26px; border: 1px solid rgba(212,161,42,.38);
+    padding: 24px; border: 1px solid rgba(236,196,91,.38);
   }
-  .info-panel h3 { margin: 0 0 10px; font-size: 20px; color: var(--gold-light); }
-  .info-panel p { margin: 0 0 16px; font-size: 14px; color: #d8d0c0; }
-  .step { display: flex; gap: 11px; margin-bottom: 13px; align-items: flex-start; font-size: 13.5px; }
+  .info-panel h3 { margin: 0 0 10px; font-family: var(--serif); font-size: 21px; color: var(--gold-light); }
+  .info-panel p { margin: 0 0 15px; font-size: 13.8px; color: #d8d0c0; }
+  .step { display: flex; gap: 11px; margin-bottom: 12px; font-size: 13.5px; align-items: flex-start; }
   .step-num {
-    width: 26px; height: 26px; border-radius: 50%; background: var(--gold); color: #151717;
-    font-weight: 900; display: grid; place-items: center; flex-shrink: 0; font-size: 12.5px;
+    width: 26px; height: 26px; border-radius: 50%; background: var(--gold-light); color: #121414;
+    font-weight: 900; display: grid; place-items: center; flex-shrink: 0; font-size: 12px;
   }
   .contact-box {
-    margin-top: 16px; padding: 14px; border-radius: 12px;
-    background: rgba(255,255,255,.05); border: 1px solid rgba(212,161,42,.28);
+    margin-top: 14px; padding: 13px; border-radius: 12px;
+    background: rgba(255,255,255,.05); border: 1px solid rgba(236,196,91,.28);
     font-size: 13px; display: grid; gap: 6px;
   }
   .contact-box a { color: var(--gold-light); text-decoration: none; font-weight: 700; }
@@ -296,97 +417,94 @@
     background: var(--surface); border-radius: var(--radius); padding: 24px;
     border: 1px solid var(--line); box-shadow: var(--shadow);
   }
-  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  @media (max-width: 580px) { .form-grid { grid-template-columns: 1fr; } }
-  .field { display: flex; flex-direction: column; gap: 5px; }
-  .field.full { grid-column: 1 / -1; }
-  .field label { font-size: 12.5px; font-weight: 700; color: var(--ink-soft); }
-  .field input, .field select, .field textarea {
-    padding: 10px 12px; border-radius: 10px; border: 1px solid #d5cbb8;
-    background: #fffdf9; font-size: 14px; font-family: inherit; color: var(--ink);
-  }
-  .field textarea { min-height: 76px; resize: vertical; }
-  .consent { display: flex; gap: 8px; align-items: flex-start; font-size: 12.5px; color: var(--muted); margin: 14px 0; }
+  .consent { display: flex; gap: 8px; align-items: flex-start; font-size: 12.2px; color: var(--muted); margin: 12px 0 4px; }
   .feedback {
     display: none; margin-top: 12px; padding: 12px 14px; border-radius: 10px;
     background: #eaf7ef; border: 1px solid #b8e1c8; color: #14532d; font-size: 13.5px; font-weight: 600;
   }
   .feedback.show { display: block; }
-
   .saved-box {
-    margin-top: 26px; background: var(--surface); border-radius: var(--radius);
-    border: 1px solid var(--line); padding: 18px; overflow: hidden;
+    margin-top: 22px; background: var(--surface); border-radius: var(--radius);
+    border: 1px solid var(--line); padding: 16px 18px;
   }
-  .saved-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
-  .saved-head h3 { margin: 0; font-size: 16px; }
+  .saved-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+  .saved-head h3 { margin: 0; font-size: 15.5px; }
   .table-wrap { overflow-x: auto; }
-  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.8px; }
   th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
-  th { background: #f7f3ea; font-size: 11.5px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+  th { background: #f7f3ea; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
 
-  .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-  @media (max-width: 820px) { .why-grid { grid-template-columns: 1fr; } }
-  .why-card {
-    background: var(--surface); border: 1px solid var(--line);
-    border-top: 3px solid var(--gold); border-radius: var(--radius);
-    padding: 20px; box-shadow: 0 6px 18px rgba(0,0,0,.04);
+  /* FAQ (<details> noise reduction) */
+  .faq-list { display: grid; gap: 10px; max-width: 860px; }
+  .faq-list details {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 14px 18px; box-shadow: 0 3px 10px rgba(0,0,0,.03);
   }
-  .why-card .num { font-size: 11px; font-weight: 800; letter-spacing: .08em; color: var(--gold-dark); }
-  .why-card h3 { margin: 6px 0 8px; font-size: 17px; }
-  .why-card p { margin: 0; font-size: 13.5px; color: var(--muted); }
+  .faq-list summary { font-weight: 800; font-size: 14.5px; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .faq-list summary::-webkit-details-marker { display: none; }
+  .faq-list summary::after { content: '+'; color: var(--gold-dark); font-size: 20px; font-weight: 700; }
+  .faq-list details[open] summary::after { content: '−'; }
+  .faq-list details p { margin: 10px 0 0; font-size: 13.8px; color: var(--muted); }
 
-  footer {
-    background: #121414; color: #ddd6c7; padding: 40px 0 24px;
-    border-top: 2px solid var(--gold);
-  }
-  .footer-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 24px; margin-bottom: 24px; }
+  /* Footer */
+  footer { background: #0f1111; color: #ddd6c7; padding: 40px 0 26px; border-top: 2px solid var(--gold); }
+  .footer-grid { display: grid; grid-template-columns: 1.3fr 1fr 1.1fr; gap: 24px; margin-bottom: 22px; }
   @media (max-width: 820px) { .footer-grid { grid-template-columns: 1fr; } }
-  footer h4 { margin: 0 0 10px; color: var(--gold-light); font-size: 14.5px; }
+  footer h4 { margin: 0 0 10px; color: var(--gold-light); font-size: 14px; letter-spacing: .03em; }
   footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 7px; font-size: 13px; }
   footer a { color: #f2e8d0; text-decoration: none; }
   footer a:hover { color: var(--gold-light); }
   .footer-bottom {
-    border-top: 1px solid rgba(255,255,255,.1); padding-top: 16px;
+    border-top: 1px solid rgba(255,255,255,.1); padding-top: 14px;
     display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-    font-size: 12px; color: #a79f90;
+    font-size: 12px; color: #9f9789;
   }
 
+  /* Dialogs (Modern Web Guidance light-dismiss + scroll lock) */
   dialog {
-    width: min(760px, 100% - 24px); border: 1px solid rgba(212,161,42,.5);
+    width: min(820px, 100% - 20px); border: 1px solid rgba(236,196,91,.5);
     border-radius: 18px; padding: 0; background: var(--surface); color: var(--ink);
-    box-shadow: 0 28px 80px rgba(0,0,0,.45); max-height: 92vh; overflow: auto;
+    box-shadow: 0 30px 90px rgba(0,0,0,.5); max-height: 92vh; overflow: auto;
+    overscroll-behavior: contain;
   }
-  dialog::backdrop { background: rgba(10,12,12,.72); backdrop-filter: blur(4px); }
+  dialog::backdrop { background: rgba(8,10,10,.76); backdrop-filter: blur(4px); }
   .modal-head {
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 14px 18px; background: var(--dark); color: #fff;
-    border-bottom: 1px solid rgba(212,161,42,.35); position: sticky; top: 0;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 13px 18px; background: var(--dark); color: #fff;
+    border-bottom: 1px solid rgba(236,196,91,.35); position: sticky; top: 0; z-index: 2;
   }
-  .modal-head h3 { margin: 0; font-size: 16.5px; color: var(--gold-light); }
+  .modal-head h3 { margin: 0; font-size: 16px; color: var(--gold-light); }
   .modal-close {
-    width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255,255,255,.25);
-    background: transparent; color: #fff; font-size: 20px; cursor: pointer;
+    width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255,255,255,.28);
+    background: transparent; color: #fff; font-size: 20px; cursor: pointer; flex-shrink: 0;
   }
   .modal-img { width: 100%; aspect-ratio: 16/9; object-fit: cover; background: #1e2020; }
   .modal-body { padding: 18px 20px 22px; }
-  .modal-price { font-size: 24px; font-weight: 900; margin-bottom: 6px; }
+  .modal-price { font-size: 25px; font-weight: 900; }
   .modal-specs { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 18px; }
-  .modal-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .modal-actions { display: flex; flex-wrap: wrap; gap: 9px; }
 
+  /* Floating Compare Dock & WhatsApp */
+  .compare-dock {
+    position: fixed; left: 18px; bottom: 18px; z-index: 48;
+    background: var(--dark); color: #fff; border: 1px solid var(--gold);
+    border-radius: 999px; padding: 9px 14px; display: none; align-items: center; gap: 10px;
+    box-shadow: 0 14px 34px rgba(0,0,0,.45); font-size: 13px; font-weight: 700;
+  }
+  .compare-dock.show { display: inline-flex; }
   .fab-wa {
     position: fixed; right: 18px; bottom: 18px; z-index: 50;
     background: var(--wa); color: #fff; text-decoration: none;
     padding: 12px 18px; border-radius: 999px; font-weight: 800; font-size: 14px;
-    box-shadow: 0 12px 28px rgba(22,106,62,.42);
-    display: inline-flex; align-items: center; gap: 8px;
-    transition: .18s ease;
+    box-shadow: 0 12px 28px rgba(20,102,59,.45);
+    display: inline-flex; align-items: center; gap: 7px; transition: .18s;
   }
   .fab-wa:hover { background: var(--wa-dark); transform: translateY(-2px); }
   .toast {
-    position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px);
+    position: fixed; left: 50%; bottom: 72px; transform: translateX(-50%) translateY(18px);
     background: var(--dark); color: var(--gold-light); border: 1px solid var(--gold);
-    padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 700;
-    opacity: 0; pointer-events: none; transition: .22s ease; z-index: 70;
+    padding: 9px 17px; border-radius: 999px; font-size: 12.8px; font-weight: 700;
+    opacity: 0; pointer-events: none; transition: .2s; z-index: 80;
   }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 </style>
@@ -397,118 +515,149 @@
   <div class="container inner">
     <div>
       <span class="preview-tag">Canlı Önizleme</span>
-      <span><strong>Soner Başer · Ahi Group Gayrimenkul / Ahi Yatırım</strong> için hazırlandı — ilanlar güncel Emlakjet portföyünden alınmıştır.</span>
+      <span><strong>İYS Ahi Group Gayrimenkul · Soner Başer</strong> için hazırlandı — güncel Emlakjet &amp; kurumsal bilgilerle.</span>
     </div>
-    <a href="./sunum.html" class="preview-link">Dijital Yol Haritası Sunumunu Aç →</a>
+    <a href="./sunum.html" class="preview-link">Dijital Büyüme Yol Haritası →</a>
   </div>
 </div>
 
-<header class="site-header">
+<header class="site-header" id="siteHeader">
   <div class="container header-inner">
     <a href="#top" class="brand">
-      <img src="./assets/ahi-logo.webp" alt="Ahi Yatırım İnşaat Emlak Danışmanlık logosu">
+      <img src="./assets/ahi-logo.webp" alt="Ahi Yatırım İnşaat Emlak Danışmanlık logosu" width="42" height="42" fetchpriority="high">
       <div>
         <div class="brand-name">AHİ GROUP GAYRİMENKUL</div>
-        <div class="brand-sub">Soner Başer · Yetki Belgesi 5401387</div>
+        <div class="brand-sub">Soner Başer · Belge 5401387</div>
       </div>
     </a>
     <nav class="nav-links" aria-label="Ana menü">
-      <a href="#portfoy">Portföy (12)</a>
-      <a href="#degerleme">Değerleme &amp; Randevu</a>
-      <a href="#avantaj">Nasıl Çalışıyoruz?</a>
+      <a href="#portfoy">Portföy</a>
+      <a href="#harita">Konum &amp; Bölgeler</a>
+      <a href="#hesaplayici">Yatırım &amp; Kredi</a>
+      <a href="#degerleme">Randevu</a>
+      <a href="#sss">SSS</a>
       <a href="./sunum.html">Yol Haritası</a>
     </nav>
-    <div class="header-cta">
-      <a class="btn btn-gold btn-sm" href="tel:+905312291987">Ara: 0531 229 19 87</a>
+    <div class="header-right">
+      <div class="curr-switch" role="group" aria-label="Para birimi">
+        <button type="button" class="curr-btn active" data-curr="TRY">₺</button>
+        <button type="button" class="curr-btn" data-curr="USD">$</button>
+        <button type="button" class="curr-btn" data-curr="EUR">€</button>
+      </div>
+      <a class="btn btn-gold btn-sm" href="tel:+905434045461">0543 404 54 61</a>
+      <button type="button" class="mobile-menu-btn" popovertarget="mobileNav" aria-label="Menü">Menü</button>
     </div>
   </div>
 </header>
 
+<nav id="mobileNav" popover class="mobile-pop" aria-label="Mobil menü">
+  <a href="#portfoy">Öne Çıkan Portföy</a>
+  <a href="#harita">Cadde 54 &amp; Bölge Haritası</a>
+  <a href="#hesaplayici">Amortisman &amp; Kredi Hesapla</a>
+  <a href="#degerleme">Ücretsiz Değerleme / Randevu</a>
+  <a href="#sss">Sıkça Sorulan Sorular</a>
+  <a href="./sunum.html">Dijital Yol Haritası Sunumu →</a>
+</nav>
+
 <main>
+  <!-- HERO -->
   <section class="hero">
     <div class="container hero-grid">
       <div>
-        <div class="hero-badges">
+        <div class="eyebrow-row">
           <span class="badge">✓ Yetki Belgesi: 5401387</span>
           <span class="badge">✓ ASRİAD Sakarya Üyesi</span>
-          <span class="badge">✓ Serdivan / Cadde 54</span>
+          <span class="badge">✓ Cadde 54 · C Blok No: 3C/303</span>
         </div>
-        <h1>Sakarya ve çevresinde <em>doğru mülke, doğru fiyata</em> güvenle ulaşın.</h1>
-        <p class="lead">Cadde 54 satılık/kiralık ofis ve rezidanslardan Serdivan müstakil villalarına, Sapanca ve Hendek yatırım arazilerinden İstanbul Pendik imarlı arsalarına kadar tek çatı altında kurumsal gayrimenkul danışmanlığı.</p>
+        <h1>Sakarya'da <em>doğru mülke,</em> net rakamlar ve güvenle ulaşın.</h1>
+        <p class="lead">İYS Ahi Group Gayrimenkul bünyesinde Cadde 54 ofis ve rezidanslarından Serdivan müstakil villalarına, Sapanca göl manzaralı ve Hendek / Pendik yatırım arazilerine kadar uçtan uca gayrimenkul danışmanlığı.</p>
         <div class="hero-actions">
-          <a href="#portfoy" class="btn btn-gold">Güncel Portföyü İncele</a>
-          <a href="#degerleme" class="btn btn-outline-light">Ücretsiz Değerleme / Randevu</a>
-          <a href="https://wa.me/905312291987?text=Merhaba%20Soner%20Bey%2C%20web%20sitenizden%20ula%C5%9F%C4%B1yorum." target="_blank" rel="noopener" class="btn btn-wa">WhatsApp'tan Yaz</a>
+          <a href="#portfoy" class="btn btn-gold">Portföyü Keşfet</a>
+          <a href="#hesaplayici" class="btn btn-outline-light">Getiri &amp; Kredi Hesapla</a>
+          <a href="https://wa.me/905434045461?text=Merhaba%20Soner%20Bey%2C%20yeni%20web%20sitenizden%20ula%C5%9F%C4%B1yorum." target="_blank" rel="noopener" class="btn btn-wa">WhatsApp</a>
         </div>
         <div class="hero-kpis">
-          <div class="kpi"><strong>48</strong><span>Aktif İlan (Emlakjet)</span></div>
-          <div class="kpi"><strong>5401387</strong><span>Taşınmaz Yetki Belgesi</span></div>
-          <div class="kpi"><strong>2. Yıl</strong><span>Emlakjet Kurumsal Ofis</span></div>
+          <div class="kpi"><strong>48</strong><span>Emlakjet Aktif İlan</span></div>
+          <div class="kpi"><strong>11</strong><span>Sahibinden İlan</span></div>
+          <div class="kpi"><strong>5401387</strong><span>Yetki Belgesi</span></div>
+          <div class="kpi"><strong>2. Yıl</strong><span>Kurumsal Ofis</span></div>
         </div>
       </div>
 
-      <aside class="advisor-card" aria-label="Danışman kartı">
-        <img src="./assets/ahi-logo.webp" alt="Ahi Yatırım siyah altın logo" class="advisor-logo">
+      <aside class="advisor-card" aria-label="Soner Başer danışman kartı">
+        <img src="./assets/ahi-logo.webp" alt="Ahi Yatırım siyah altın logo" class="advisor-logo" width="146" height="146" fetchpriority="high">
         <h2>Soner Başer</h2>
-        <div class="role">Gayrimenkul Danışmanı · Ahi Yatırım Yetkilisi</div>
+        <div class="role">Gayrimenkul Danışmanı · İYS Ahi Group Gayrimenkul</div>
         <div class="advisor-meta">
-          <div><span>Bölge</span><strong>Serdivan / Sakarya</strong></div>
-          <div><span>Yetki Belgesi</span><strong>5401387</strong></div>
-          <div><span>Danışman Hattı</span><a href="tel:+905312291987">0531 229 19 87</a></div>
-          <div><span>Ofis Hattı</span><a href="tel:+905434045461">0543 404 54 61</a></div>
+          <div><span>Ofis</span><strong>Cadde 54 C Blok No: 3C/303</strong></div>
+          <div><span>Telefon</span><a href="tel:+905434045461">0543 404 54 61</a></div>
           <div><span>E-posta</span><a href="mailto:sonerbaserr89@gmail.com">sonerbaserr89@gmail.com</a></div>
+          <div><span>Yetki Belgesi</span><strong>5401387</strong></div>
         </div>
         <div class="advisor-links">
-          <a href="https://www.emlakjet.com/danismanlar/soner-baser-2251799" target="_blank" rel="noopener" class="btn btn-gold btn-sm">Emlakjet (48 İlan) ↗</a>
-          <a href="https://www.emlakjet.com/emlak-ofisleri/ahi-group-gayrimenkul-2162454" target="_blank" rel="noopener" class="btn btn-outline-light btn-sm">Ofis Profili (57) ↗</a>
+          <a href="https://www.emlakjet.com/danismanlar/soner-baser-2251799" target="_blank" rel="noopener" class="btn btn-gold btn-sm">Emlakjet (48) ↗</a>
+          <a href="https://sakaryaahiyatirim.sahibinden.com" target="_blank" rel="noopener" class="btn btn-outline-light btn-sm">Sahibinden (11) ↗</a>
+          <a href="https://www.instagram.com/iys.ahigroupgayrimenkul/" target="_blank" rel="noopener" class="btn btn-outline-light btn-sm">Instagram ↗</a>
+          <a href="https://www.google.com/maps?q=40.77403,30.36455" target="_blank" rel="noopener" class="btn btn-outline-light btn-sm">Yol Tarifi ↗</a>
         </div>
       </aside>
     </div>
   </section>
 
+  <!-- TRUST STRIP -->
   <div class="trust-strip">
     <div class="container trust-grid">
-      <div class="trust-item"><div class="trust-dot">✓</div><div><strong>Yetki Belgeli Hizmet</strong><span>Taşınmaz Ticareti Belgesi No: 5401387</span></div></div>
-      <div class="trust-item"><div class="trust-dot">★</div><div><strong>ASRİAD Sakarya Üyesi</strong><span>Güvenilir iş ağı ve kurumsal temsil</span></div></div>
-      <div class="trust-item"><div class="trust-dot">⌂</div><div><strong>Cadde 54 Uzmanlığı</strong><span>Ofis, 1+0/1+1 rezidans ve ticari mülkler</span></div></div>
-      <div class="trust-item"><div class="trust-dot">↗</div><div><strong>Geniş Yatırım Ağı</strong><span>Serdivan, Sapanca, Hendek &amp; İstanbul Pendik</span></div></div>
+      <div class="trust-item"><div class="trust-dot">✓</div><div><strong>Resmi Yetki Belgeli Ofis</strong><span>İYS Ahi Group · Belge No: 5401387</span></div></div>
+      <div class="trust-item"><div class="trust-dot">★</div><div><strong>ASRİAD Sakarya Üyesi</strong><span>Güvenilir iş dünyası ve yatırımcı ağı</span></div></div>
+      <div class="trust-item"><div class="trust-dot">₺</div><div><strong>Canlı Yatırımcı Araçları</strong><span>₺/$/€ çevirici, ₺/m², amortisman &amp; kredi</span></div></div>
+      <div class="trust-item"><div class="trust-dot">⚖</div><div><strong>Yan Yana Karşılaştırma</strong><span>En fazla 3 ilanı tek ekranda kıyaslayın</span></div></div>
     </div>
   </div>
 
+  <!-- PORTFOLIO -->
   <section id="portfoy">
     <div class="container">
       <div class="section-head">
         <div>
-          <span class="kicker">Öne Çıkan Güncel İlanlar</span>
-          <h2>Soner Başer Portföyünden Seçmeler</h2>
-          <p>Aşağıdaki 12 ilan, Emlakjet'teki 48 aktif ilandan seçilmiş gerçek kayıtlardır. İncelemek veya doğrudan sormak için WhatsApp ya da Emlakjet butonlarını kullanabilirsiniz.</p>
+          <span class="kicker">Seçkin Portföy · 21 Aralık 2026 Güncel</span>
+          <h2>Soner Başer Portföyünden Öne Çıkanlar</h2>
+          <p>Emlakjet'teki 48 aktif ilandan seçilmiş gerçek kayıtlar. Kartlarda <strong>₺/m² birim fiyatını</strong> görün, favoriye alın (♥) veya en fazla 3 ilanı yan yana karşılaştırın (⚖).</p>
         </div>
         <span id="resultCount" style="font-weight:800;font-size:13.5px;color:var(--gold-dark);">12 ilan gösteriliyor</span>
       </div>
 
-      <div class="tabs" role="tablist" aria-label="Kategori sekmeleri">
+      <div class="tabs" role="tablist" aria-label="Kategori filtreleri">
         <button type="button" class="tab active" data-cat="all">Tümü (12)</button>
         <button type="button" class="tab" data-cat="cadde54">Cadde 54 / Ofis</button>
         <button type="button" class="tab" data-cat="satilik_konut">Satılık Konut &amp; Villa</button>
         <button type="button" class="tab" data-cat="kiralik">Kiralık</button>
         <button type="button" class="tab" data-cat="arsa">Arsa &amp; Yatırım</button>
+        <button type="button" class="tab" data-cat="favs">Favorilerim (0)</button>
       </div>
 
       <div class="filter-bar">
-        <input type="search" id="fSearch" placeholder="İlan, mahalle veya özellik ara (ör. Cadde 54, Villa, Sapanca)...">
-        <select id="fDistrict" aria-label="İlçe filtresi">
-          <option value="all">Tüm İlçeler</option>
+        <input type="search" id="fSearch" placeholder="İlan, mahalle, ilan no ara (ör. Cadde 54, Villa, Sapanca)...">
+        <select id="fDistrict" aria-label="İlçe">
+          <option value="all">Tüm Bölgeler</option>
           <option value="Serdivan">Serdivan</option>
           <option value="Adapazarı">Adapazarı</option>
           <option value="Sapanca">Sapanca</option>
           <option value="Hendek">Hendek</option>
           <option value="Pendik">İstanbul · Pendik</option>
         </select>
+        <select id="fBudget" aria-label="Bütçe">
+          <option value="all">Tüm Fiyatlar</option>
+          <option value="rent">Kiralık (₺/ay)</option>
+          <option value="0-6m">Satılık: 0 – 6 Milyon ₺</option>
+          <option value="6-15m">Satılık: 6 – 15 Milyon ₺</option>
+          <option value="15m+">Satılık: 15 Milyon ₺ +</option>
+        </select>
         <select id="fSort" aria-label="Sıralama">
           <option value="default">Öne Çıkan Sıra</option>
-          <option value="price-desc">Fiyat: Yüksekten Düşüğe</option>
-          <option value="price-asc">Fiyat: Düşükten Yükseğe</option>
-          <option value="area-desc">Alan (m²): Büyükten Küçüğe</option>
+          <option value="price-desc">Fiyat: Yüksek → Düşük</option>
+          <option value="price-asc">Fiyat: Düşük → Yüksek</option>
+          <option value="area-desc">Alan: Büyük → Küçük</option>
+          <option value="unit-asc">m² Birim: Uygun → Yüksek</option>
         </select>
         <button type="button" class="btn btn-outline btn-sm" id="fReset">Sıfırla</button>
       </div>
@@ -517,36 +666,228 @@
 
       <div class="more-banner">
         <div>
-          <strong>Diğer 36 aktif ilanı da görmek ister misiniz?</strong>
-          <span>Soner Başer'in Emlakjet sayfasındaki 48 aktif ilanın tamamına tek tıkla ulaşabilir, canlı site onaylanınca hepsini buraya aktarabiliriz.</span>
+          <strong>Tüm Portföy: 48 Emlakjet · 11 Sahibinden İlanı</strong>
+          <span>Canlı site kendi alan adınıza taşındığında tüm ilanlar filigransız orijinal fotoğraflarıyla burada yer alır.</span>
         </div>
-        <a href="https://www.emlakjet.com/danismanlar/soner-baser-2251799" target="_blank" rel="noopener" class="btn btn-gold">Tüm 48 İlanı Gör (Emlakjet) ↗</a>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a href="https://www.emlakjet.com/danismanlar/soner-baser-2251799" target="_blank" rel="noopener" class="btn btn-gold btn-sm">Emlakjet (48 İlan) ↗</a>
+          <a href="https://sakaryaahiyatirim.sahibinden.com" target="_blank" rel="noopener" class="btn btn-outline-light btn-sm">Sahibinden (11 İlan) ↗</a>
+        </div>
       </div>
     </div>
   </section>
 
+  <!-- INTERACTIVE REGION MAP & OFFICE -->
+  <section id="harita" class="map-section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="kicker">Bölgesel Uzmanlık &amp; Ofis Konumu</span>
+          <h2>Sakarya'dan İstanbul Pendik'e <em>Aktif Portföy Haritası</em></h2>
+          <p>Haritadaki bölge noktalarına tıklayarak aşağıdaki ilanları doğrudan o ilçeye göre filtreleyebilirsiniz.</p>
+        </div>
+      </div>
+      <div class="map-grid">
+        <div class="map-canvas">
+          <svg viewBox="0 0 640 310" role="img" aria-label="Pendik, Sapanca, Serdivan, Adapazarı ve Hendek portföy haritası">
+            <defs>
+              <linearGradient id="lakeG" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#194a59"/><stop offset="100%" stop-color="#0f2c36"/>
+              </linearGradient>
+            </defs>
+            <!-- Grid lines -->
+            <g stroke="rgba(236,196,91,.09)" stroke-width="1">
+              <line x1="0" y1="75" x2="640" y2="75"/><line x1="0" y1="155" x2="640" y2="155"/>
+              <line x1="0" y1="235" x2="640" y2="235"/><line x1="160" y1="0" x2="160" y2="310"/>
+              <line x1="320" y1="0" x2="320" y2="310"/><line x1="480" y1="0" x2="480" y2="310"/>
+            </g>
+            <!-- TEM/E80 Highway stylized path -->
+            <path d="M 55 155 Q 190 190 250 185 T 370 150 T 555 110" fill="none" stroke="rgba(236,196,91,.36)" stroke-width="3" stroke-dasharray="8 6"/>
+            <text x="150" y="210" fill="#8d877a" font-size="11" font-family="sans-serif">TEM Otoyolu / Yatırımcı Aksı</text>
+            <!-- Sapanca Lake -->
+            <ellipse cx="235" cy="176" rx="46" ry="18" fill="url(#lakeG)" stroke="rgba(120,200,220,.4)" stroke-width="1.5"/>
+            <text x="206" y="180" fill="#9fd6e3" font-size="10" font-family="sans-serif">Sapanca Gölü</text>
+
+            <!-- Pins -->
+            <g class="map-pin" data-district="Pendik" transform="translate(88,150)">
+              <circle r="24" fill="rgba(236,196,91,.16)"/>
+              <circle class="pin-dot" r="10" fill="#ecc45b" stroke="#121414" stroke-width="2.5"/>
+              <text y="-28" text-anchor="middle" fill="#fff" font-size="12" font-weight="700" font-family="sans-serif">İstanbul · Pendik</text>
+              <text y="34" text-anchor="middle" fill="#ecc45b" font-size="10.5" font-weight="700" font-family="sans-serif">İmarlı Arsa (15M ₺)</text>
+            </g>
+            <g class="map-pin" data-district="Sapanca" transform="translate(238,142)">
+              <circle r="22" fill="rgba(236,196,91,.16)"/>
+              <circle class="pin-dot" r="9.5" fill="#ecc45b" stroke="#121414" stroke-width="2.5"/>
+              <text y="-26" text-anchor="middle" fill="#fff" font-size="12" font-weight="700" font-family="sans-serif">Sapanca</text>
+              <text y="-13" text-anchor="middle" fill="#ecc45b" font-size="10" font-weight="700" font-family="sans-serif">Göl Manzaralı</text>
+            </g>
+            <g class="map-pin" data-district="Serdivan" transform="translate(362,150)">
+              <circle r="30" fill="rgba(236,196,91,.22)"/>
+              <circle class="pin-dot" r="13" fill="#c99622" stroke="#fff" stroke-width="2.5"/>
+              <text y="-34" text-anchor="middle" fill="#ecc45b" font-size="13" font-weight="800" font-family="sans-serif">★ Serdivan / Cadde 54</text>
+              <text y="34" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700" font-family="sans-serif">Merkez Ofis · 11+ İlan</text>
+            </g>
+            <g class="map-pin" data-district="Adapazarı" transform="translate(425,112)">
+              <circle r="20" fill="rgba(236,196,91,.14)"/>
+              <circle class="pin-dot" r="8.5" fill="#ecc45b" stroke="#121414" stroke-width="2"/>
+              <text y="-22" text-anchor="middle" fill="#fff" font-size="12" font-weight="700" font-family="sans-serif">Adapazarı</text>
+              <text y="26" text-anchor="middle" fill="#d0c8b8" font-size="10" font-family="sans-serif">Çarşı &amp; Merkez</text>
+            </g>
+            <g class="map-pin" data-district="Hendek" transform="translate(540,108)">
+              <circle r="26" fill="rgba(236,196,91,.18)"/>
+              <circle class="pin-dot" r="11" fill="#ecc45b" stroke="#121414" stroke-width="2.5"/>
+              <text y="-29" text-anchor="middle" fill="#fff" font-size="12" font-weight="700" font-family="sans-serif">Hendek</text>
+              <text y="32" text-anchor="middle" fill="#ecc45b" font-size="10.5" font-weight="700" font-family="sans-serif">15+ Arazi &amp; Arsa</text>
+            </g>
+          </svg>
+        </div>
+
+        <aside class="office-card">
+          <div>
+            <h3>Merkez Ofis — Cadde 54</h3>
+            <p style="font-size:13px;color:#c7bfb0;margin:0 0 14px;">İYS Ahi Group Gayrimenkul İnşaat Ticaret ve Limited Şirketi</p>
+            <div class="office-detail">
+              <div><strong>Adres:</strong> Arabacıalanı Mah. 54. Cad. C Blok No: 3C İç Kapı No: 303, Serdivan / Sakarya</div>
+              <div><strong>Koordinat:</strong> 40.77403, 30.36455 (Cadde 54 AVM / Hampton by Hilton yanı)</div>
+              <div><strong>Soner Başer:</strong> <a href="tel:+905434045461">0543 404 54 61</a></div>
+              <div><strong>E-posta:</strong> <a href="mailto:sonerbaserr89@gmail.com">sonerbaserr89@gmail.com</a></div>
+              <div><strong>Yetki Belgesi:</strong> 5401387</div>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;">
+            <a href="https://www.google.com/maps?q=40.77403,30.36455" target="_blank" rel="noopener" class="btn btn-gold btn-sm">Haritada Yol Tarifi ↗</a>
+            <a href="https://wa.me/905434045461?text=Merhaba%20Soner%20Bey%2C%20Cadde%2054%20ofisinizde%20g%C3%B6r%C3%BC%C5%9Fmek%20i%C3%A7in%20randevu%20alabilir%20miyim%3F" target="_blank" rel="noopener" class="btn btn-wa btn-sm">Ofis Randevusu</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- INVESTOR & FINANCE SUITE -->
+  <section id="hesaplayici">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="kicker">Türkiye Pazarına Özel Akıllı Araçlar</span>
+          <h2>Yatırım Getirisi (Amortisman) &amp; Kredi Hesaplayıcı</h2>
+          <p>İlanlardan tek tıkla veri çekerek geri dönüş süresini, yıllık brüt kira getirisini, aylık kredi taksitini ve %4 tapu harcını anında görün.</p>
+        </div>
+      </div>
+      <div class="calc-card">
+        <div class="calc-tabs" role="tablist">
+          <button type="button" class="calc-tab active" data-ctab="roi">Kira Getirisi &amp; Amortisman</button>
+          <button type="button" class="calc-tab" data-ctab="loan">Konut Kredisi &amp; Tapu Harcı</button>
+        </div>
+
+        <!-- Tab 1: ROI -->
+        <div class="calc-body" id="ctab-roi">
+          <div>
+            <div class="form-grid">
+              <div class="field full">
+                <label for="roiPick">İlandan Hızlı Seç (Opsiyonel)</label>
+                <select id="roiPick"><option value="">— Özel değer gireceğim —</option></select>
+              </div>
+              <div class="field">
+                <label for="roiPrice">Mülk Satış Fiyatı (₺)</label>
+                <input id="roiPrice" type="number" min="100000" step="50000" value="5250000">
+              </div>
+              <div class="field">
+                <label for="roiRent">Tahmini Aylık Kira (₺)</label>
+                <input id="roiRent" type="number" min="1000" step="500" value="32000">
+              </div>
+              <div class="field">
+                <label for="roiArea">Alan (m²)</label>
+                <input id="roiArea" type="number" min="1" step="1" value="65">
+              </div>
+              <div class="field">
+                <label for="roiExpense">Yıllık Aidat / Bakım Payı (%)</label>
+                <input id="roiExpense" type="number" min="0" max="50" step="1" value="8">
+              </div>
+            </div>
+          </div>
+          <div class="result-panel">
+            <div class="res-main">
+              <span>Tahmini Amortisman Süresi</span>
+              <strong id="roiYears">13,7 Yıl</strong>
+            </div>
+            <div class="res-grid">
+              <div class="res-item"><span>Brüt Yıllık Getiri</span><strong id="roiGrossPct">%7,3</strong></div>
+              <div class="res-item"><span>Net Yıllık Getiri</span><strong id="roiNetPct">%6,7</strong></div>
+              <div class="res-item"><span>m² Birim Fiyatı</span><strong id="roiUnit">80.769 ₺/m²</strong></div>
+              <div class="res-item"><span>Kira Çarpanı</span><strong id="roiMonths">164 Ay</strong></div>
+            </div>
+            <p class="calc-note">* Bilgilendirme amaçlı yaklaşık hesaptır; güncel emsal kira ve tapu bilgileri için Soner Başer'e danışabilirsiniz.</p>
+          </div>
+        </div>
+
+        <!-- Tab 2: Loan & Tapu -->
+        <div class="calc-body" id="ctab-loan" hidden>
+          <div>
+            <div class="form-grid">
+              <div class="field">
+                <label for="lnPrice">Mülk Fiyatı (₺)</label>
+                <input id="lnPrice" type="number" min="100000" step="50000" value="5250000">
+              </div>
+              <div class="field">
+                <label for="lnDown">Peşinat (₺)</label>
+                <input id="lnDown" type="number" min="0" step="50000" value="2250000">
+              </div>
+              <div class="field">
+                <label for="lnRate">Aylık Faiz Oranı (%)</label>
+                <input id="lnRate" type="number" min="0.1" max="10" step="0.05" value="2.89">
+              </div>
+              <div class="field">
+                <label for="lnTerm">Vade (Ay)</label>
+                <select id="lnTerm">
+                  <option value="24">24 Ay (2 Yıl)</option>
+                  <option value="36">36 Ay (3 Yıl)</option>
+                  <option value="60">60 Ay (5 Yıl)</option>
+                  <option value="84">84 Ay (7 Yıl)</option>
+                  <option value="120" selected>120 Ay (10 Yıl)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="result-panel">
+            <div class="res-main">
+              <span>Tahmini Aylık Taksit</span>
+              <strong id="lnMonthly">89.640 ₺</strong>
+            </div>
+            <div class="res-grid">
+              <div class="res-item"><span>Kredi Tutarı</span><strong id="lnPrincipal">3.000.000 ₺</strong></div>
+              <div class="res-item"><span>Toplam Geri Ödeme</span><strong id="lnTotal">—</strong></div>
+              <div class="res-item"><span>Alıcı Tapu Harcı (%2)</span><strong id="lnTapuBuyer">105.000 ₺</strong></div>
+              <div class="res-item"><span>Toplam Tapu Harcı (%4)</span><strong id="lnTapuTotal">210.000 ₺</strong></div>
+            </div>
+            <p class="calc-note">* Banka dosya masrafı, sigorta ve güncel BDDK kredi limitleri hariç yaklaşık hesaptır.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEAD / VALUATION -->
   <section id="degerleme" class="lead-section">
     <div class="container">
       <div class="section-head">
         <div>
-          <span class="kicker">Ücretsiz Ön Görüşme &amp; Değerleme</span>
-          <h2>Mülkünüzü Satın, Kiralayın ya da Yatırım Fırsatı İsteyin</h2>
-          <p>Formu doldurup tek tıkla doğrudan WhatsApp'tan Soner Başer'e gönderebilir ya da ofis randevusu talep edebilirsiniz.</p>
+          <span class="kicker">Ücretsiz Ön Değerleme &amp; Randevu</span>
+          <h2>Satmak, Kiralamak ya da Yatırım Yapmak İçin Yazın</h2>
+          <p>Formu doldurup tek tıkla doğrudan Soner Başer'in WhatsApp hattına iletebilirsiniz.</p>
         </div>
       </div>
-
       <div class="lead-grid">
         <aside class="info-panel">
-          <h3>Doğru alıcıyla hızlı buluşma</h3>
-          <p>Rastgele telefon trafiği yerine; bölge, bütçe ve mülk tipine göre net ön eleme yapıp hem mülk sahibinin hem alıcının zamanını koruyoruz.</p>
-          <div class="step"><span class="step-num">1</span><span><strong>Hızlı Ön Talep:</strong> Bölge, bütçe veya mülk bilgisini paylaşın.</span></div>
-          <div class="step"><span class="step-num">2</span><span><strong>Gerçekçi Değerleme:</strong> Serdivan, Cadde 54 ve çevre ilçelerin güncel emsallerine göre fiyat bandı çıkarılır.</span></div>
-          <div class="step"><span class="step-num">3</span><span><strong>Randevulu Görüşme:</strong> Ofiste veya mülk başında planlı buluşmayla süreci güvenle tamamlarız.</span></div>
+          <h3>Doğrudan Soner Başer ile İletişim</h3>
+          <p>Bölge, bütçe ve mülk tipini baştan netleştirerek hem mülk sahibinin hem alıcının zamanını koruyoruz.</p>
+          <div class="step"><span class="step-num">1</span><span><strong>Hızlı Ön Talep:</strong> Satış, kiralama veya ekspertiz isteğinizi iletin.</span></div>
+          <div class="step"><span class="step-num">2</span><span><strong>Gerçek Emsal Raporu:</strong> Cadde 54, Serdivan ve çevre ilçeler için güncel değerleme.</span></div>
+          <div class="step"><span class="step-num">3</span><span><strong>Randevulu Görüşme:</strong> C Blok No: 3C/303 ofisimizde veya mülk başında buluşma.</span></div>
           <div class="contact-box">
-            <div><strong>Soner Başer:</strong> <a href="tel:+905312291987">0531 229 19 87</a></div>
-            <div><strong>Ofis Hattı:</strong> <a href="tel:+905434045461">0543 404 54 61</a></div>
+            <div><strong>Soner Başer:</strong> <a href="tel:+905434045461">0543 404 54 61</a></div>
             <div><strong>E-posta:</strong> <a href="mailto:sonerbaserr89@gmail.com">sonerbaserr89@gmail.com</a></div>
-            <div><strong>Yetki Belgesi:</strong> 5401387 · Serdivan / Sakarya</div>
+            <div><strong>Adres:</strong> Arabacıalanı Mah. 54. Cad. C Blok No: 3C/303</div>
+            <div><strong>Yetki Belgesi:</strong> 5401387 · ASRİAD Sakarya</div>
           </div>
         </aside>
 
@@ -565,15 +906,17 @@
               </div>
               <div class="field">
                 <label for="ldName">Ad Soyad *</label>
-                <input id="ldName" type="text" required placeholder="Adınız ve soyadınız">
+                <input id="ldName" type="text" required minlength="2" autocomplete="name" placeholder="Adınız ve soyadınız" data-error="err-name">
+                <span id="err-name" class="err-msg">Lütfen ad soyad girin (en az 2 karakter).</span>
               </div>
               <div class="field">
                 <label for="ldPhone">Telefon *</label>
-                <input id="ldPhone" type="tel" required placeholder="05XX XXX XX XX">
+                <input id="ldPhone" type="tel" required minlength="10" autocomplete="tel" placeholder="05XX XXX XX XX" data-error="err-phone">
+                <span id="err-phone" class="err-msg">Lütfen geçerli bir telefon numarası girin.</span>
               </div>
               <div class="field">
                 <label for="ldArea">Bölge / İlçe *</label>
-                <select id="ldArea" required>
+                <select id="ldArea" required data-error="err-area">
                   <option value="">Seçiniz</option>
                   <option>Serdivan (Cadde 54 / Arabacıalanı)</option>
                   <option>Serdivan (Diğer)</option>
@@ -583,6 +926,7 @@
                   <option>İstanbul · Pendik</option>
                   <option>Diğer</option>
                 </select>
+                <span id="err-area" class="err-msg">Lütfen ilgilendiğiniz bölgeyi seçin.</span>
               </div>
               <div class="field">
                 <label for="ldBudget">Yaklaşık Bütçe / Değer</label>
@@ -605,12 +949,13 @@
               </div>
             </div>
             <label class="consent">
-              <input type="checkbox" id="ldConsent" required>
-              <span>Bu önizlemede form kayıtları yalnızca bu cihazda deneme olarak tutulur; dilerseniz aşağıdaki butonla doğrudan WhatsApp'tan iletebilirsiniz.</span>
+              <input type="checkbox" id="ldConsent" required data-error="err-consent">
+              <span>Bu önizlemede bilgiler yalnızca bu cihazda deneme olarak tutulur; dilerseniz WhatsApp butonuyla doğrudan Soner Başer'e iletebilirsiniz.</span>
             </label>
-            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <div id="err-consent" class="err-msg" style="margin-bottom:10px;">Devam etmek için onay kutusunu işaretleyin.</div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;">
               <button type="submit" class="btn btn-gold">Talebi Kaydet &amp; WhatsApp Hazırla</button>
-              <a id="directWaForm" href="https://wa.me/905312291987?text=Merhaba%20Soner%20Bey%2C%20randevu%20ve%20de%C4%9Ferleme%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener" class="btn btn-wa">Doğrudan WhatsApp'ta Aç</a>
+              <a id="directWaForm" href="https://wa.me/905434045461?text=Merhaba%20Soner%20Bey%2C%20de%C4%9Ferleme%20ve%20randevu%20i%C3%A7in%20ula%C5%9F%C4%B1yorum." target="_blank" rel="noopener" class="btn btn-wa">WhatsApp'ta Gönder</a>
             </div>
             <div id="formFeedback" class="feedback" role="status"></div>
           </form>
@@ -619,7 +964,7 @@
 
       <div class="saved-box">
         <div class="saved-head">
-          <h3>Gelen Talepler (Örnek Takip Listesi) — <span id="savedCount">0</span> kayıt</h3>
+          <h3>Örnek Talep Listesi — <span id="savedCount">0</span> kayıt</h3>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button type="button" class="btn btn-outline btn-sm" id="btnExport">Excel Listesi İndir</button>
             <button type="button" class="btn btn-outline btn-sm" id="btnClear">Temizle</button>
@@ -628,38 +973,39 @@
         <div class="table-wrap">
           <table>
             <thead><tr><th>Tarih</th><th>Talep</th><th>Ad Soyad</th><th>Telefon</th><th>Bölge</th><th>Bütçe / İlan</th></tr></thead>
-            <tbody id="savedBody"><tr><td colspan="6" style="color:var(--muted);text-align:center;padding:16px;">Henüz örnek kayıt yok. Formu doldurarak deneyebilirsiniz.</td></tr></tbody>
+            <tbody id="savedBody"><tr><td colspan="6" style="color:var(--muted);text-align:center;padding:15px;">Henüz kayıt yok. Formu doldurarak deneyebilirsiniz.</td></tr></tbody>
           </table>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="avantaj">
+  <!-- FAQ -->
+  <section id="sss">
     <div class="container">
       <div class="section-head">
         <div>
-          <span class="kicker">Dijital Müşteri Sistemi</span>
-          <h2>Bu Site Neden Portal İlanlarından Daha Güçlü?</h2>
-          <p>İlan sitelerinde ziyaretçi rakip ilanlara kayar; kendi sitenizde ise tüm odak yalnızca Ahi Group Gayrimenkul ve sizin portföyünüzdedir.</p>
+          <span class="kicker">Merak Edilenler</span>
+          <h2>Sıkça Sorulan Sorular</h2>
         </div>
       </div>
-      <div class="why-grid">
-        <article class="why-card">
-          <div class="num">01 · TEK MARKA, SIFIR RAKİP</div>
-          <h3>Güven Veren Kurumsal Vitrin</h3>
-          <p>Siyah-altın logonuz, Yetki Belge Numaranız (5401387) ve ASRİAD üyeliğinizle alıcılar ilk saniyede kurumsal bir ofisle karşılaştığını görür.</p>
-        </article>
-        <article class="why-card">
-          <div class="num">02 · REKLAMDAN RANDEVUYA</div>
-          <h3>Doğrudan Alıcı ve Yatırımcı Akışı</h3>
-          <p>Instagram ve Facebook reklamlarından gelen Sakarya, Kocaeli ve İstanbul yatırımcıları doğrudan ilgili ilana ve WhatsApp hattınıza ulaşır.</p>
-        </article>
-        <article class="why-card">
-          <div class="num">03 · DÜZENLİ TAKİP</div>
-          <h3>Hiçbir Talep Kaybolmaz</h3>
-          <p>Formdan ve reklamlardan gelen her talep düzenli takip listesinde toplanır; ciddi alıcı ve satıcılara hızlı dönüşle satış süreci hızlanır.</p>
-        </article>
+      <div class="faq-list">
+        <details>
+          <summary>Cadde 54 ofisinize nasıl gelebilirim?</summary>
+          <p>Ofisimiz Arabacıalanı Mah. 54. Cad. C Blok No: 3C İç Kapı No: 303, Serdivan / Sakarya adresindedir (Cadde 54 AVM / Hampton by Hilton yanı). Gelmeden önce 0543 404 54 61 hattından randevu almanız yeterlidir.</p>
+        </details>
+        <details>
+          <summary>Tapu harcı ve ekspertiz sürecinde destek veriyor musunuz?</summary>
+          <p>Evet. Alım-satım sürecinde emsal fiyat çalışması, kredi uygunluğu yönlendirmesi ve tapu randevusuna kadar tüm adımlarda şeffaf danışmanlık sunuyoruz. Yukarıdaki hesaplayıcıdan tahmini %4 tapu harcını önceden görebilirsiniz.</p>
+        </details>
+        <details>
+          <summary>Şehir dışından (İstanbul / Kocaeli / Yurt Dışı) yatırım yapabilir miyim?</summary>
+          <p>Sapanca, Hendek ve Pendik arazilerimiz ile Cadde 54 kiralık/satılık ofislerimiz için WhatsApp görüntülü tur ve yaklaşık $/€ fiyat gösterimiyle uzaktan ön inceleme yapabilir, karar aşamasında ofiste buluşabilirsiniz.</p>
+        </details>
+        <details>
+          <summary>Kendi mülkümü satmak veya kiralamak için ne yapmalıyım?</summary>
+          <p>Yukarıdaki formdan "Ücretsiz Mülk Değerleme" seçip bölge ve kısa bilgiyi bırakabilir ya da doğrudan 0543 404 54 61 numaralı telefondan / WhatsApp'tan ulaşabilirsiniz.</p>
+        </details>
       </div>
     </div>
   </section>
@@ -669,56 +1015,78 @@
   <div class="container">
     <div class="footer-grid">
       <div>
-        <h4>Ahi Group Gayrimenkul · Ahi Yatırım</h4>
-        <p style="font-size:13px;margin:0 0 8px;">Serdivan / Cadde 54 merkezli; konut, ofis, villa ve yatırım arazisi danışmanlığı.</p>
+        <h4>İYS Ahi Group Gayrimenkul · Ahi Yatırım</h4>
+        <p style="font-size:13px;margin:0 0 8px;">İYS Ahi Group Gayrimenkul İnşaat Ticaret ve Limited Şirketi · Kuruluş: 14 Temmuz 2025</p>
         <p style="font-size:12px;color:var(--gold-light);margin:0;">Taşınmaz Ticareti Yetki Belgesi: 5401387 · ASRİAD Sakarya Üyesi</p>
       </div>
       <div>
-        <h4>İletişim</h4>
+        <h4>İletişim &amp; Adres</h4>
         <ul>
-          <li>Soner Başer: <a href="tel:+905312291987">0531 229 19 87</a></li>
-          <li>Ofis Hattı: <a href="tel:+905434045461">0543 404 54 61</a></li>
+          <li>Soner Başer: <a href="tel:+905434045461">0543 404 54 61</a></li>
           <li>E-posta: <a href="mailto:sonerbaserr89@gmail.com">sonerbaserr89@gmail.com</a></li>
-          <li>Konum: İstiklal / Cadde 54, Serdivan / Sakarya</li>
+          <li>Arabacıalanı Mah. 54. Cad. C Blok No: 3C İç Kapı No: 303, Serdivan / Sakarya</li>
+          <li><a href="https://www.google.com/maps?q=40.77403,30.36455" target="_blank" rel="noopener">Google Haritalar Yol Tarifi ↗</a></li>
         </ul>
       </div>
       <div>
-        <h4>Bağlantılar</h4>
+        <h4>Tüm Kanallar</h4>
         <ul>
           <li><a href="https://www.emlakjet.com/danismanlar/soner-baser-2251799" target="_blank" rel="noopener">Emlakjet — Soner Başer (48 İlan) ↗</a></li>
-          <li><a href="https://www.emlakjet.com/emlak-ofisleri/ahi-group-gayrimenkul-2162454" target="_blank" rel="noopener">Emlakjet — Ahi Group Ofis (57 İlan) ↗</a></li>
+          <li><a href="https://www.emlakjet.com/emlak-ofisleri/ahi-group-gayrimenkul-2162454" target="_blank" rel="noopener">Emlakjet — Ofis Profili (57 İlan) ↗</a></li>
+          <li><a href="https://sakaryaahiyatirim.sahibinden.com" target="_blank" rel="noopener">Sahibinden Mağaza (11 İlan) ↗</a></li>
+          <li><a href="https://www.instagram.com/iys.ahigroupgayrimenkul/" target="_blank" rel="noopener">Instagram — @iys.ahigroupgayrimenkul ↗</a></li>
           <li><a href="https://asriadsakarya.org.tr/ahi-yatirim/" target="_blank" rel="noopener">ASRİAD Sakarya Üye Sayfası ↗</a></li>
-          <li><a href="./sunum.html">Dijital Yol Haritası Sunumu →</a></li>
+          <li><a href="./sunum.html">Dijital Büyüme Yol Haritası →</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>Ahi Group Gayrimenkul / Ahi Yatırım · Soner Başer — Örnek Canlı Site Önizlemesi</span>
-      <span>İlan bilgileri ve fiyatlar 21 Aralık 2026 tarihli halka açık Emlakjet kayıtlarından alınmıştır.</span>
+      <span>İYS Ahi Group Gayrimenkul · Soner Başer — Örnek Canlı Site Tasarımı</span>
+      <span>İlanlar 21 Aralık 2026 tarihli halka açık Emlakjet kayıtlarından; döviz ve finans hesapları yaklaşık bilgilendirme amaçlıdır.</span>
     </div>
   </div>
 </footer>
 
-<dialog id="detailModal" aria-labelledby="modalTitle">
+<!-- Property Detail Dialog -->
+<dialog id="detailModal" closedby="any" aria-labelledby="modalTitle">
   <div class="modal-head">
     <h3 id="modalTitle">İlan Detayı</h3>
-    <button type="button" class="modal-close" id="closeModal" aria-label="Kapat">&times;</button>
+    <button type="button" class="modal-close" id="closeModal" aria-label="Pencereyi kapat">&times;</button>
   </div>
-  <img id="modalImg" class="modal-img" src="" alt="">
+  <img id="modalImg" class="modal-img" src="" alt="" fetchpriority="low">
   <div class="modal-body">
-    <div class="modal-price" id="modalPrice"></div>
+    <div class="price-row" style="margin-bottom:4px;">
+      <div class="modal-price" id="modalPrice"></div>
+      <span class="unit-price" id="modalUnit"></span>
+    </div>
     <div id="modalLoc" style="color:var(--muted);font-size:13.5px;"></div>
     <div class="modal-specs" id="modalSpecs"></div>
     <div class="modal-actions">
       <a id="modalWa" href="#" target="_blank" rel="noopener" class="btn btn-wa">WhatsApp'tan Sor</a>
       <a id="modalEj" href="#" target="_blank" rel="noopener" class="btn btn-gold">Emlakjet'te Gör ↗</a>
-      <button type="button" class="btn btn-outline" id="modalToForm">Bu İlan İçin Randevu</button>
+      <button type="button" class="btn btn-dark" id="modalToCalc">Getiri / Kredi Hesapla</button>
+      <button type="button" class="btn btn-outline" id="modalToForm">Randevu Al</button>
     </div>
   </div>
 </dialog>
 
-<a class="fab-wa" href="https://wa.me/905312291987?text=Merhaba%20Soner%20Bey%2C%20ilanlar%C4%B1n%C4%B1z%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">WhatsApp</a>
-<div class="toast" id="toast" role="status"></div>
+<!-- Side-by-Side Compare Dialog -->
+<dialog id="compareModal" closedby="any" aria-labelledby="cmpTitle">
+  <div class="modal-head">
+    <h3 id="cmpTitle">Yan Yana İlan Karşılaştırma</h3>
+    <button type="button" class="modal-close" id="closeCmp" aria-label="Kapat">&times;</button>
+  </div>
+  <div class="modal-body" id="cmpBody"></div>
+</dialog>
+
+<div class="compare-dock" id="compareDock">
+  <span id="cmpCount">0 / 3 karşılaştırma</span>
+  <button type="button" class="btn btn-gold btn-xs" id="btnOpenCmp">Kıyasla</button>
+  <button type="button" class="btn btn-outline-light btn-xs" id="btnClearCmp">Sıfırla</button>
+</div>
+
+<a class="fab-wa" href="https://wa.me/905434045461?text=Merhaba%20Soner%20Bey%2C%20ilanlar%C4%B1n%C4%B1z%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">WhatsApp</a>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 (() => {
@@ -729,12 +1097,13 @@
     "title": "Satılık 4+1 Müstakil Villa | Serdivan",
     "cat": "satilik_konut",
     "catLabel": "Satılık Konut & Villa",
+    "tx": "sale",
     "txLabel": "Satılık",
     "price": 26350000,
-    "priceText": "26.350.000 ₺",
+    "unitPrice": 58556,
     "city": "Sakarya",
     "district": "Serdivan",
-    "neighborhood": "Aralık Mahallesi",
+    "neighborhood": "Aralık",
     "locationText": "Sakarya · Serdivan / Aralık",
     "rooms": "4+1",
     "area": 450,
@@ -747,12 +1116,13 @@
     "title": "Ahi Group'tan Cadde Cepheli Satılık 4+1",
     "cat": "satilik_konut",
     "catLabel": "Satılık Konut & Villa",
+    "tx": "sale",
     "txLabel": "Satılık",
     "price": 14400000,
-    "priceText": "14.400.000 ₺",
+    "unitPrice": 91139,
     "city": "Sakarya",
     "district": "Serdivan",
-    "neighborhood": "Arabacıalanı Mahallesi",
+    "neighborhood": "Arabacıalanı",
     "locationText": "Sakarya · Serdivan / Arabacıalanı",
     "rooms": "4+1",
     "area": 158,
@@ -765,12 +1135,13 @@
     "title": "Ahi Group'tan Cadde54'de Fırsat Satılık 1+1",
     "cat": "cadde54",
     "catLabel": "Cadde 54 / Ofis",
+    "tx": "sale",
     "txLabel": "Satılık",
     "price": 5250000,
-    "priceText": "5.250.000 ₺",
+    "unitPrice": 80769,
     "city": "Sakarya",
     "district": "Serdivan",
-    "neighborhood": "Arabacıalanı Mahallesi",
+    "neighborhood": "Arabacıalanı",
     "locationText": "Sakarya · Serdivan / Arabacıalanı",
     "rooms": "1+1",
     "area": 65,
@@ -783,12 +1154,13 @@
     "title": "Ahi Group Gayrimenkul'den Cadde54 I Blokta Eşyalı Satılık Ofis",
     "cat": "cadde54",
     "catLabel": "Cadde 54 / Ofis",
+    "tx": "sale",
     "txLabel": "Satılık",
     "price": 3910000,
-    "priceText": "3.910.000 ₺",
+    "unitPrice": 73774,
     "city": "Sakarya",
     "district": "Serdivan",
-    "neighborhood": "Arabacıalanı Mahallesi",
+    "neighborhood": "Arabacıalanı",
     "locationText": "Sakarya · Serdivan / Arabacıalanı",
     "rooms": "Stüdyo",
     "area": 53,
@@ -801,12 +1173,13 @@
     "title": "Cadde54 F Blokta Cadde Cepheli, Lüks Kiralık 4+1 Ofis | 158 M²",
     "cat": "cadde54",
     "catLabel": "Cadde 54 / Ofis",
+    "tx": "rent",
     "txLabel": "Kiralık",
     "price": 72000,
-    "priceText": "72.000 ₺ / ay",
+    "unitPrice": 456,
     "city": "Sakarya",
     "district": "Serdivan",
-    "neighborhood": "Arabacıalanı Mahallesi",
+    "neighborhood": "Arabacıalanı",
     "locationText": "Sakarya · Serdivan / Arabacıalanı",
     "rooms": "4 Oda",
     "area": 158,
@@ -819,12 +1192,13 @@
     "title": "Ahi Group'tan Cadde 54'de Kiralık Lüks Eşyalı 1+1 Daire",
     "cat": "cadde54",
     "catLabel": "Cadde 54 / Ofis",
+    "tx": "rent",
     "txLabel": "Kiralık",
     "price": 50000,
-    "priceText": "50.000 ₺ / ay",
+    "unitPrice": 446,
     "city": "Sakarya",
     "district": "Serdivan",
-    "neighborhood": "Arabacıalanı Mahallesi",
+    "neighborhood": "Arabacıalanı",
     "locationText": "Sakarya · Serdivan / Arabacıalanı",
     "rooms": "1+1",
     "area": 112,
@@ -837,12 +1211,13 @@
     "title": "Cadde 54 Avmde Kiralık Lüks Eşyalı 1+0 Ofis",
     "cat": "cadde54",
     "catLabel": "Cadde 54 / Ofis",
+    "tx": "rent",
     "txLabel": "Kiralık",
     "price": 28000,
-    "priceText": "28.000 ₺ / ay",
+    "unitPrice": 483,
     "city": "Sakarya",
     "district": "Serdivan",
-    "neighborhood": "Arabacıalanı Mahallesi",
+    "neighborhood": "Arabacıalanı",
     "locationText": "Sakarya · Serdivan / Arabacıalanı",
     "rooms": "Stüdyo",
     "area": 58,
@@ -855,12 +1230,13 @@
     "title": "Serdivanda Elit Sitede 4+1 Müstakil Villa",
     "cat": "kiralik",
     "catLabel": "Kiralık",
+    "tx": "rent",
     "txLabel": "Kiralık",
     "price": 128000,
-    "priceText": "128.000 ₺ / ay",
+    "unitPrice": 284,
     "city": "Sakarya",
     "district": "Serdivan",
-    "neighborhood": "Aralık Mahallesi",
+    "neighborhood": "Aralık",
     "locationText": "Sakarya · Serdivan / Aralık",
     "rooms": "4+1",
     "area": 450,
@@ -873,12 +1249,13 @@
     "title": "Adapazarı Yahyalar Mahallesinde Kiralık 2+1 Daire",
     "cat": "kiralik",
     "catLabel": "Kiralık",
+    "tx": "rent",
     "txLabel": "Kiralık",
     "price": 21000,
-    "priceText": "21.000 ₺ / ay",
+    "unitPrice": 239,
     "city": "Sakarya",
     "district": "Adapazarı",
-    "neighborhood": "Yahyalar Mahallesi",
+    "neighborhood": "Yahyalar",
     "locationText": "Sakarya · Adapazarı / Yahyalar",
     "rooms": "2+1",
     "area": 88,
@@ -891,12 +1268,13 @@
     "title": "Sapanca Uzunkumda Göl Manzaralı 2.399 M² Satılık Tarla",
     "cat": "arsa",
     "catLabel": "Arsa & Yatırım",
+    "tx": "sale",
     "txLabel": "Satılık",
     "price": 11000000,
-    "priceText": "11.000.000 ₺",
+    "unitPrice": 4585,
     "city": "Sakarya",
     "district": "Sapanca",
-    "neighborhood": "Uzunkum Mahallesi",
+    "neighborhood": "Uzunkum",
     "locationText": "Sakarya · Sapanca / Uzunkum",
     "rooms": "",
     "area": 2399,
@@ -909,12 +1287,13 @@
     "title": "Ahi Group'tan Pendik Yayalar'da İmarlı Yatırımlık Arsa",
     "cat": "arsa",
     "catLabel": "Arsa & Yatırım",
+    "tx": "sale",
     "txLabel": "Satılık",
     "price": 15000000,
-    "priceText": "15.000.000 ₺",
+    "unitPrice": 44118,
     "city": "İstanbul",
     "district": "Pendik",
-    "neighborhood": "Yayalar Mahallesi",
+    "neighborhood": "Yayalar",
     "locationText": "İstanbul · Pendik / Yayalar",
     "rooms": "",
     "area": 340,
@@ -927,12 +1306,13 @@
     "title": "Ahi Grup'tan Hendek Yeşilyurt'ta 4.084 M² Satılık Arazi",
     "cat": "arsa",
     "catLabel": "Arsa & Yatırım",
+    "tx": "sale",
     "txLabel": "Satılık",
     "price": 12000000,
-    "priceText": "12.000.000 ₺",
+    "unitPrice": 2938,
     "city": "Sakarya",
     "district": "Hendek",
-    "neighborhood": "Yeşilyurt Mahallesi",
+    "neighborhood": "Yeşilyurt",
     "locationText": "Sakarya · Hendek / Yeşilyurt",
     "rooms": "",
     "area": 4084,
@@ -941,38 +1321,85 @@
     "img": "./assets/listings/20035170.jpg"
   }
 ];
-  const STORAGE_KEY = 'ahi_demo_talepler_v1';
+  const STORAGE_LEADS = 'ahi_v2_talepler';
+  const STORAGE_FAVS = 'ahi_v2_favs';
+  const WA_NUM = '905434045461';
+  const RATES = { TRY: 1, USD: 42, EUR: 45 }; // Yaklaşık referans gösterim kuru
 
-  const countBy = { all: LISTINGS.length, cadde54: 0, satilik_konut: 0, kiralik: 0, arsa: 0 };
-  LISTINGS.forEach(l => { if (countBy[l.cat] !== undefined) countBy[l.cat]++; });
-  const tabLabels = {
-    all: `Tümü (${countBy.all})`,
-    cadde54: `Cadde 54 / Ofis (${countBy.cadde54})`,
-    satilik_konut: `Satılık Konut & Villa (${countBy.satilik_konut})`,
-    kiralik: `Kiralık (${countBy.kiralik})`,
-    arsa: `Arsa & Yatırım (${countBy.arsa})`,
-  };
-  document.querySelectorAll('.tab').forEach(btn => {
-    const c = btn.dataset.cat;
-    if (tabLabels[c]) btn.textContent = tabLabels[c];
-  });
+  let activeCurr = 'TRY';
+  let activeCat = 'all';
+  let favs = new Set();
+  let compareIds = [];
+  try { favs = new Set(JSON.parse(window.localStorage.getItem(STORAGE_FAVS) || '[]')); } catch {}
 
   const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
-  const waUrl = msg => `https://wa.me/905312291987?text=${encodeURIComponent(msg)}`;
+  const waUrl = msg => `https://wa.me/${WA_NUM}?text=${encodeURIComponent(msg)}`;
+  const fmtTry = n => Math.round(n).toLocaleString('tr-TR') + ' ₺';
+  function fmtMoney(tryVal, isRent = false) {
+    const suffix = isRent ? ' / ay' : '';
+    if (activeCurr === 'USD') return '≈ $' + Math.round(tryVal / RATES.USD).toLocaleString('en-US') + suffix;
+    if (activeCurr === 'EUR') return '≈ €' + Math.round(tryVal / RATES.EUR).toLocaleString('de-DE') + suffix;
+    return Math.round(tryVal).toLocaleString('tr-TR') + ' ₺' + suffix;
+  }
 
-  let activeCat = 'all';
+  // Fallback for sticky header auto-hide where scroll-state isn't supported
+  if (!CSS.supports('container-type', 'scroll-state')) {
+    const bar = document.getElementById('siteHeader');
+    let lastY = window.scrollY;
+    window.addEventListener('scroll', () => {
+      const y = Math.max(0, Math.min(window.scrollY, document.documentElement.scrollHeight - window.innerHeight));
+      if (y === lastY) return;
+      if (bar) bar.classList.toggle('is-hidden', y > lastY && y > bar.offsetHeight + 40);
+      lastY = y;
+    }, { passive: true });
+  }
+
+  // Dialog light-dismiss fallback (Safari)
+  document.querySelectorAll('dialog').forEach(dlg => {
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      dlg.addEventListener('click', e => {
+        if (e.target !== dlg) return;
+        const r = dlg.getBoundingClientRect();
+        const inside = r.top <= e.clientY && e.clientY <= r.top + r.height && r.left <= e.clientX && e.clientX <= r.left + r.width;
+        if (!inside) dlg.close();
+      });
+    }
+  });
+
+  // Tab counts
+  function refreshTabCounts() {
+    const c = { all: LISTINGS.length, cadde54: 0, satilik_konut: 0, kiralik: 0, arsa: 0, favs: favs.size };
+    LISTINGS.forEach(l => { if (c[l.cat] !== undefined) c[l.cat]++; });
+    const labels = {
+      all: `Tümü (${c.all})`,
+      cadde54: `Cadde 54 / Ofis (${c.cadde54})`,
+      satilik_konut: `Satılık Konut & Villa (${c.satilik_konut})`,
+      kiralik: `Kiralık (${c.kiralik})`,
+      arsa: `Arsa & Yatırım (${c.arsa})`,
+      favs: `Favorilerim (${c.favs})`,
+    };
+    document.querySelectorAll('.tab').forEach(b => { if (labels[b.dataset.cat]) b.textContent = labels[b.dataset.cat]; });
+  }
+
   const grid = document.getElementById('listingsGrid');
   const fSearch = document.getElementById('fSearch');
   const fDistrict = document.getElementById('fDistrict');
+  const fBudget = document.getElementById('fBudget');
   const fSort = document.getElementById('fSort');
   const resultCount = document.getElementById('resultCount');
 
   function getFiltered() {
     const q = fSearch.value.trim().toLocaleLowerCase('tr-TR');
     const dist = fDistrict.value;
+    const bud = fBudget.value;
     let rows = LISTINGS.filter(l => {
-      if (activeCat !== 'all' && l.cat !== activeCat) return false;
+      if (activeCat === 'favs') { if (!favs.has(l.id)) return false; }
+      else if (activeCat !== 'all' && l.cat !== activeCat) return false;
       if (dist !== 'all' && l.district !== dist) return false;
+      if (bud === 'rent' && l.tx !== 'rent') return false;
+      if (bud === '0-6m' && (l.tx !== 'sale' || l.price > 6000000)) return false;
+      if (bud === '6-15m' && (l.tx !== 'sale' || l.price <= 6000000 || l.price > 15000000)) return false;
+      if (bud === '15m+' && (l.tx !== 'sale' || l.price <= 15000000)) return false;
       if (q) {
         const hay = `${l.title} ${l.city} ${l.district} ${l.neighborhood} ${l.rooms} ${l.catLabel} ${l.id}`.toLocaleLowerCase('tr-TR');
         if (!hay.includes(q)) return false;
@@ -983,39 +1410,53 @@
     if (sort === 'price-desc') rows.sort((a,b) => b.price - a.price);
     else if (sort === 'price-asc') rows.sort((a,b) => a.price - b.price);
     else if (sort === 'area-desc') rows.sort((a,b) => b.area - a.area);
+    else if (sort === 'unit-asc') rows.sort((a,b) => (a.unitPrice || 9e12) - (b.unitPrice || 9e12));
     return rows;
   }
 
   function render() {
+    refreshTabCounts();
     const rows = getFiltered();
-    resultCount.textContent = `${rows.length} ilan gösteriliyor`;
+    resultCount.textContent = `${rows.length} ilan gösteriliyor` + (activeCurr !== 'TRY' ? ` (${activeCurr} yaklaşık)` : '');
     if (!rows.length) {
       grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:38px;background:#fff;border:1px solid var(--line);border-radius:14px;color:var(--muted);">Bu filtreye uygun ilan bulunamadı. Filtreleri sıfırlayıp tekrar deneyebilirsiniz.</div>`;
       return;
     }
     grid.innerHTML = rows.map(l => {
+      const isRent = l.tx === 'rent';
+      const pTxt = fmtMoney(l.price, isRent);
+      const uTxt = l.unitPrice ? `${Math.round(l.unitPrice / RATES[activeCurr]).toLocaleString('tr-TR')} ${activeCurr === 'TRY' ? '₺' : activeCurr}/m²` : '';
       const specs = [];
       if (l.rooms) specs.push(`<span class="spec">${esc(l.rooms)}</span>`);
       if (l.area) specs.push(`<span class="spec">${l.area.toLocaleString('tr-TR')} m²</span>`);
       if (l.floor) specs.push(`<span class="spec">${esc(l.floor)}</span>`);
       specs.push(`<span class="spec">#${esc(l.id)}</span>`);
-      const wMsg = `Merhaba Soner Bey, "${l.title}" (${l.priceText} - İlan #${l.id}) hakkında bilgi alabilir miyim?`;
+      const isFav = favs.has(l.id);
+      const isCmp = compareIds.includes(l.id);
+      const wMsg = `Merhaba Soner Bey, "${l.title}" (${fmtTry(l.price)}${isRent ? ' / ay' : ''} - #${l.id}) hakkında bilgi alabilir miyim?`;
       return `
       <article class="card">
         <div class="card-media">
-          <img src="${esc(l.img)}" alt="${esc(l.title)}" loading="lazy">
+          <img src="${esc(l.img)}" alt="${esc(l.title)}" width="720" height="480" loading="lazy">
           <div class="card-badges">
-            <span class="pill ${l.txLabel === 'Kiralık' ? 'pill-rent' : 'pill-sale'}">${esc(l.txLabel)}</span>
+            <span class="pill ${isRent ? 'pill-rent' : 'pill-sale'}">${esc(l.txLabel)}</span>
             <span class="pill pill-cat">${esc(l.catLabel)}</span>
+          </div>
+          <div class="card-tools">
+            <button type="button" class="icon-tool fav ${isFav ? 'active' : ''}" data-fav="${esc(l.id)}" aria-label="Favoriye ekle" aria-pressed="${isFav}">${isFav ? '♥' : '♡'}</button>
+            <button type="button" class="icon-tool ${isCmp ? 'active' : ''}" data-cmp="${esc(l.id)}" aria-label="Karşılaştırmaya ekle" aria-pressed="${isCmp}">⚖</button>
           </div>
         </div>
         <div class="card-body">
-          <div class="card-price">${esc(l.priceText)}</div>
+          <div class="price-row">
+            <div class="card-price">${esc(pTxt)}</div>
+            ${uTxt ? `<span class="unit-price">${esc(uTxt)}</span>` : ''}
+          </div>
           <h3 class="card-title">${esc(l.title)}</h3>
           <div class="card-loc">${esc(l.locationText)}</div>
           <div class="card-specs">${specs.join('')}</div>
           <div class="card-actions">
-            <button type="button" class="btn btn-dark btn-sm" data-open="${esc(l.id)}">Detay İncele</button>
+            <button type="button" class="btn btn-dark btn-sm" data-open="${esc(l.id)}">Detay &amp; Hesapla</button>
             <a class="btn btn-wa btn-sm" href="${esc(waUrl(wMsg))}" target="_blank" rel="noopener">WhatsApp</a>
             <a class="btn btn-outline btn-sm full" href="${esc(l.url)}" target="_blank" rel="noopener">Emlakjet'te Gör ↗</a>
           </div>
@@ -1024,6 +1465,28 @@
     }).join('');
   }
 
+  // Toast
+  const toastEl = document.getElementById('toast');
+  let toastT = null;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastT);
+    toastT = setTimeout(() => toastEl.classList.remove('show'), 2500);
+  }
+
+  // Currency switch
+  document.querySelectorAll('.curr-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.curr-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeCurr = btn.dataset.curr;
+      render();
+      showToast(activeCurr === 'TRY' ? 'Fiyatlar ₺ olarak gösteriliyor.' : `Yaklaşık ${activeCurr} gösterimi aktif.`);
+    });
+  });
+
+  // Filters
   document.querySelectorAll('.tab').forEach(btn => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
@@ -1032,68 +1495,222 @@
       render();
     });
   });
-  fSearch.addEventListener('input', render);
-  fDistrict.addEventListener('change', render);
-  fSort.addEventListener('change', render);
+  [fSearch, fDistrict, fBudget, fSort].forEach(el => {
+    el.addEventListener(el === fSearch ? 'input' : 'change', render);
+  });
   document.getElementById('fReset').addEventListener('click', () => {
-    fSearch.value = ''; fDistrict.value = 'all'; fSort.value = 'default';
+    fSearch.value = ''; fDistrict.value = 'all'; fBudget.value = 'all'; fSort.value = 'default';
     activeCat = 'all';
     document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.cat === 'all'));
     render();
   });
 
-  const modal = document.getElementById('detailModal');
-  let activeListing = null;
-  grid.addEventListener('click', e => {
-    const btn = e.target.closest('[data-open]');
-    if (!btn) return;
-    const item = LISTINGS.find(x => x.id === btn.dataset.open);
-    if (!item) return;
-    activeListing = item;
-    document.getElementById('modalTitle').textContent = item.title;
-    document.getElementById('modalImg').src = item.img;
-    document.getElementById('modalImg').alt = item.title;
-    document.getElementById('modalPrice').textContent = item.priceText;
-    document.getElementById('modalLoc').textContent = `${item.locationText} · İlan #${item.id}`;
-    const sp = [`<span class="spec">${esc(item.txLabel)}</span>`, `<span class="spec">${esc(item.catLabel)}</span>`];
-    if (item.rooms) sp.push(`<span class="spec">${esc(item.rooms)}</span>`);
-    if (item.area) sp.push(`<span class="spec">${item.area.toLocaleString('tr-TR')} m²</span>`);
-    if (item.floor) sp.push(`<span class="spec">${esc(item.floor)}</span>`);
-    document.getElementById('modalSpecs').innerHTML = sp.join('');
-    document.getElementById('modalWa').href = waUrl(`Merhaba Soner Bey, "${item.title}" (${item.priceText} - #${item.id}) ilanını inceledim, bilgi alabilir miyim?`);
-    document.getElementById('modalEj').href = item.url;
-    if (typeof modal.showModal === 'function') modal.showModal();
-  });
-  document.getElementById('closeModal').addEventListener('click', () => modal.close());
-  modal.addEventListener('click', e => { if (e.target === modal) modal.close(); });
-  document.getElementById('modalToForm').addEventListener('click', () => {
-    if (activeListing) document.getElementById('ldRef').value = activeListing.id;
-    modal.close();
-    document.getElementById('degerleme').scrollIntoView({ behavior: 'smooth' });
+  // Interactive SVG map click -> filter district
+  document.querySelectorAll('.map-pin').forEach(pin => {
+    pin.addEventListener('click', () => {
+      fDistrict.value = pin.dataset.district;
+      activeCat = 'all';
+      document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.cat === 'all'));
+      render();
+      document.getElementById('portfoy').scrollIntoView({ behavior: 'smooth' });
+      showToast(`${pin.dataset.district} ilanları filtrelendi.`);
+    });
   });
 
-  const toastEl = document.getElementById('toast');
-  let toastT = null;
-  function showToast(msg) {
-    toastEl.textContent = msg;
-    toastEl.classList.add('show');
-    clearTimeout(toastT);
-    toastT = setTimeout(() => toastEl.classList.remove('show'), 2600);
+  // Compare dock update
+  function updateCompareDock() {
+    const dock = document.getElementById('compareDock');
+    dock.classList.toggle('show', compareIds.length > 0);
+    document.getElementById('cmpCount').textContent = `${compareIds.length} / 3 karşılaştırma`;
   }
 
-  const loadLeads = () => {
-    try { return JSON.parse(window.localStorage.getItem(STORAGE_KEY) || '[]'); }
-    catch { return []; }
+  // Card clicks (Fav, Compare, Detail Modal)
+  const detailModal = document.getElementById('detailModal');
+  let activeListing = null;
+  grid.addEventListener('click', e => {
+    const favBtn = e.target.closest('[data-fav]');
+    if (favBtn) {
+      const id = favBtn.dataset.fav;
+      if (favs.has(id)) { favs.delete(id); showToast('Favorilerden çıkarıldı.'); }
+      else { favs.add(id); showToast('Favorilere eklendi.'); }
+      try { window.localStorage.setItem(STORAGE_FAVS, JSON.stringify([...favs])); } catch {}
+      render();
+      return;
+    }
+    const cmpBtn = e.target.closest('[data-cmp]');
+    if (cmpBtn) {
+      const id = cmpBtn.dataset.cmp;
+      if (compareIds.includes(id)) compareIds = compareIds.filter(x => x !== id);
+      else if (compareIds.length >= 3) { showToast('En fazla 3 ilan karşılaştırabilirsiniz.'); return; }
+      else { compareIds.push(id); showToast('Karşılaştırma listesine eklendi.'); }
+      updateCompareDock();
+      render();
+      return;
+    }
+    const openBtn = e.target.closest('[data-open]');
+    if (openBtn) {
+      const item = LISTINGS.find(x => x.id === openBtn.dataset.open);
+      if (!item) return;
+      activeListing = item;
+      const isRent = item.tx === 'rent';
+      document.getElementById('modalTitle').textContent = item.title;
+      document.getElementById('modalImg').src = item.img;
+      document.getElementById('modalImg').alt = item.title;
+      document.getElementById('modalPrice').textContent = fmtMoney(item.price, isRent);
+      document.getElementById('modalUnit').textContent = item.unitPrice ? `${item.unitPrice.toLocaleString('tr-TR')} ₺/m²` : '';
+      document.getElementById('modalLoc').textContent = `${item.locationText} · İlan #${item.id}`;
+      const sp = [`<span class="spec">${esc(item.txLabel)}</span>`, `<span class="spec">${esc(item.catLabel)}</span>`];
+      if (item.rooms) sp.push(`<span class="spec">${esc(item.rooms)}</span>`);
+      if (item.area) sp.push(`<span class="spec">${item.area.toLocaleString('tr-TR')} m²</span>`);
+      if (item.floor) sp.push(`<span class="spec">${esc(item.floor)}</span>`);
+      document.getElementById('modalSpecs').innerHTML = sp.join('');
+      document.getElementById('modalWa').href = waUrl(`Merhaba Soner Bey, "${item.title}" (${fmtTry(item.price)}${isRent ? '/ay' : ''} - #${item.id}) hakkında bilgi alabilir miyim?`);
+      document.getElementById('modalEj').href = item.url;
+      detailModal.showModal();
+    }
+  });
+  document.getElementById('closeModal').addEventListener('click', () => detailModal.close());
+  document.getElementById('modalToForm').addEventListener('click', () => {
+    if (activeListing) document.getElementById('ldRef').value = activeListing.id;
+    detailModal.close();
+    document.getElementById('degerleme').scrollIntoView({ behavior: 'smooth' });
+  });
+  document.getElementById('modalToCalc').addEventListener('click', () => {
+    if (activeListing) {
+      if (activeListing.tx === 'sale') {
+        document.getElementById('roiPrice').value = activeListing.price;
+        document.getElementById('roiArea').value = activeListing.area || 1;
+        document.getElementById('roiRent').value = Math.round(activeListing.price / 165 / 500) * 500;
+        document.getElementById('lnPrice').value = activeListing.price;
+        document.getElementById('lnDown').value = Math.round(activeListing.price * 0.45 / 50000) * 50000;
+      } else {
+        document.getElementById('roiRent').value = activeListing.price;
+        document.getElementById('roiArea').value = activeListing.area || 1;
+      }
+      calcROI(); calcLoan();
+    }
+    detailModal.close();
+    document.getElementById('hesaplayici').scrollIntoView({ behavior: 'smooth' });
+  });
+
+  // Compare Dialog
+  const cmpModal = document.getElementById('compareModal');
+  document.getElementById('btnOpenCmp').addEventListener('click', () => {
+    const chosen = compareIds.map(id => LISTINGS.find(l => l.id === id)).filter(Boolean);
+    if (!chosen.length) return;
+    const wText = 'Merhaba Soner Bey, şu ilanları karşılaştırdım, hangisini önerirsiniz?\n' + chosen.map(c => `- ${c.title} (${fmtTry(c.price)} · #${c.id})`).join('\n');
+    document.getElementById('cmpBody').innerHTML = `
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Özellik</th>${chosen.map(c => `<th>${esc(c.title.slice(0,28))}...</th>`).join('')}</tr></thead>
+          <tbody>
+            <tr><td><strong>Fiyat</strong></td>${chosen.map(c => `<td><strong>${esc(fmtMoney(c.price, c.tx==='rent'))}</strong></td>`).join('')}</tr>
+            <tr><td><strong>m² Birim</strong></td>${chosen.map(c => `<td>${c.unitPrice ? c.unitPrice.toLocaleString('tr-TR') + ' ₺/m²' : '—'}</td>`).join('')}</tr>
+            <tr><td><strong>Alan</strong></td>${chosen.map(c => `<td>${c.area ? c.area.toLocaleString('tr-TR') + ' m²' : '—'}</td>`).join('')}</tr>
+            <tr><td><strong>Bölge</strong></td>${chosen.map(c => `<td>${esc(c.district)} / ${esc(c.neighborhood)}</td>`).join('')}</tr>
+            <tr><td><strong>Oda / Tip</strong></td>${chosen.map(c => `<td>${esc(c.rooms || c.catLabel)}</td>`).join('')}</tr>
+            <tr><td><strong>İlan No</strong></td>${chosen.map(c => `<td>#${esc(c.id)}</td>`).join('')}</tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">
+        <a href="${esc(waUrl(wText))}" target="_blank" rel="noopener" class="btn btn-wa">Bu İlanları WhatsApp'tan Sor</a>
+      </div>`;
+    cmpModal.showModal();
+  });
+  document.getElementById('closeCmp').addEventListener('click', () => cmpModal.close());
+  document.getElementById('btnClearCmp').addEventListener('click', () => {
+    compareIds = []; updateCompareDock(); render();
+  });
+
+  // Investor Calculator
+  const roiPick = document.getElementById('roiPick');
+  LISTINGS.filter(l => l.tx === 'sale').forEach(l => {
+    const opt = document.createElement('option');
+    opt.value = l.id;
+    opt.textContent = `${l.district} — ${l.title.slice(0,40)} (${fmtTry(l.price)})`;
+    roiPick.appendChild(opt);
+  });
+  roiPick.addEventListener('change', () => {
+    const item = LISTINGS.find(l => l.id === roiPick.value);
+    if (!item) return;
+    document.getElementById('roiPrice').value = item.price;
+    document.getElementById('roiArea').value = item.area || 1;
+    document.getElementById('roiRent').value = Math.max(10000, Math.round(item.price / 170 / 500) * 500);
+    calcROI();
+  });
+
+  function calcROI() {
+    const price = Math.max(1, Number(document.getElementById('roiPrice').value) || 0);
+    const rent = Math.max(1, Number(document.getElementById('roiRent').value) || 0);
+    const area = Math.max(1, Number(document.getElementById('roiArea').value) || 1);
+    const exp = Math.min(80, Math.max(0, Number(document.getElementById('roiExpense').value) || 0));
+    const annualGross = rent * 12;
+    const annualNet = annualGross * (1 - exp / 100);
+    const grossPct = (annualGross / price) * 100;
+    const netPct = (annualNet / price) * 100;
+    const months = price / rent;
+    const years = months / 12;
+    document.getElementById('roiYears').textContent = years.toFixed(1).replace('.', ',') + ' Yıl';
+    document.getElementById('roiGrossPct').textContent = '%' + grossPct.toFixed(1).replace('.', ',');
+    document.getElementById('roiNetPct').textContent = '%' + netPct.toFixed(1).replace('.', ',');
+    document.getElementById('roiUnit').textContent = Math.round(price / area).toLocaleString('tr-TR') + ' ₺/m²';
+    document.getElementById('roiMonths').textContent = Math.round(months) + ' Ay';
+  }
+  function calcLoan() {
+    const price = Math.max(0, Number(document.getElementById('lnPrice').value) || 0);
+    const down = Math.min(price, Math.max(0, Number(document.getElementById('lnDown').value) || 0));
+    const rate = (Number(document.getElementById('lnRate').value) || 0.1) / 100;
+    const n = Number(document.getElementById('lnTerm').value) || 120;
+    const P = Math.max(0, price - down);
+    const monthly = P > 0 ? P * (rate * Math.pow(1 + rate, n)) / (Math.pow(1 + rate, n) - 1) : 0;
+    const total = monthly * n;
+    document.getElementById('lnPrincipal').textContent = fmtTry(P);
+    document.getElementById('lnMonthly').textContent = fmtTry(monthly);
+    document.getElementById('lnTotal').textContent = fmtTry(total);
+    document.getElementById('lnTapuBuyer').textContent = fmtTry(price * 0.02);
+    document.getElementById('lnTapuTotal').textContent = fmtTry(price * 0.04);
+  }
+  ['roiPrice','roiRent','roiArea','roiExpense'].forEach(id => document.getElementById(id).addEventListener('input', calcROI));
+  ['lnPrice','lnDown','lnRate','lnTerm'].forEach(id => document.getElementById(id).addEventListener('input', calcLoan));
+  document.querySelectorAll('.calc-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.calc-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('ctab-roi').hidden = btn.dataset.ctab !== 'roi';
+      document.getElementById('ctab-loan').hidden = btn.dataset.ctab !== 'loan';
+    });
+  });
+
+  // Consistent ARIA syncing for :user-invalid (Modern Web Guidance)
+  const linkError = (el, shown) => {
+    const eid = el.dataset.error;
+    if (!eid) return;
+    const ids = (el.getAttribute('aria-describedby') || '').split(/\s+/).filter(x => x && x !== eid);
+    if (shown) ids.push(eid);
+    if (ids.length) el.setAttribute('aria-describedby', ids.join(' '));
+    else el.removeAttribute('aria-describedby');
   };
-  const saveLeads = list => {
-    try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); } catch {}
+  const syncAria = el => {
+    if (!el.matches?.('input, select, textarea') || !el.dataset.error) return;
+    const inv = el.matches(':user-invalid');
+    el.setAttribute('aria-invalid', inv ? 'true' : 'false');
+    linkError(el, inv);
   };
+  document.querySelectorAll('#leadForm input, #leadForm select, #leadForm textarea').forEach(syncAria);
+  document.getElementById('leadForm').addEventListener('blur', e => syncAria(e.target), true);
+  document.getElementById('leadForm').addEventListener('input', e => syncAria(e.target));
+  document.getElementById('leadForm').addEventListener('change', e => syncAria(e.target), true);
+
+  // Lead form
+  const loadLeads = () => { try { return JSON.parse(window.localStorage.getItem(STORAGE_LEADS) || '[]'); } catch { return []; } };
+  const saveLeads = list => { try { window.localStorage.setItem(STORAGE_LEADS, JSON.stringify(list)); } catch {} };
   function renderLeads() {
     const list = loadLeads();
     document.getElementById('savedCount').textContent = String(list.length);
     const body = document.getElementById('savedBody');
     if (!list.length) {
-      body.innerHTML = '<tr><td colspan="6" style="color:var(--muted);text-align:center;padding:16px;">Henüz örnek kayıt yok. Formu doldurarak deneyebilirsiniz.</td></tr>';
+      body.innerHTML = '<tr><td colspan="6" style="color:var(--muted);text-align:center;padding:15px;">Henüz kayıt yok. Formu doldurarak deneyebilirsiniz.</td></tr>';
       return;
     }
     body.innerHTML = list.map(r => `<tr>
@@ -1101,37 +1718,32 @@
       <td>${esc(r.phone)}</td><td>${esc(r.area)}</td><td>${esc(r.budget)}${r.ref ? ' / #' + esc(r.ref) : ''}</td>
     </tr>`).join('');
   }
-
   document.getElementById('leadForm').addEventListener('submit', e => {
     e.preventDefault();
-    const name = document.getElementById('ldName').value.trim();
-    const phone = document.getElementById('ldPhone').value.trim();
-    const area = document.getElementById('ldArea').value;
-    const consent = document.getElementById('ldConsent').checked;
-    if (!name || !phone || !area || !consent) {
-      showToast('Lütfen zorunlu alanları ve onay kutusunu doldurun.');
+    const form = e.currentTarget;
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      form.querySelectorAll('input, select, textarea').forEach(syncAria);
       return;
     }
     const rec = {
       date: new Date().toLocaleDateString('tr-TR'),
       type: document.getElementById('ldType').value,
-      name, phone, area,
+      name: document.getElementById('ldName').value.trim(),
+      phone: document.getElementById('ldPhone').value.trim(),
+      area: document.getElementById('ldArea').value,
       budget: document.getElementById('ldBudget').value,
       ref: document.getElementById('ldRef').value.trim(),
       note: document.getElementById('ldNote').value.trim(),
     };
-    const list = loadLeads();
-    list.unshift(rec);
-    saveLeads(list);
-    renderLeads();
-    const msg = `Merhaba Soner Bey, ${rec.type} talebi.\nAd: ${rec.name}\nTel: ${rec.phone}\nBölge: ${rec.area}\nBütçe: ${rec.budget}${rec.ref ? '\nİlan No: #' + rec.ref : ''}${rec.note ? '\nNot: ' + rec.note : ''}`;
+    const list = loadLeads(); list.unshift(rec); saveLeads(list); renderLeads();
+    const msg = `Merhaba Soner Bey, ${rec.type}.\nAd: ${rec.name}\nTel: ${rec.phone}\nBölge: ${rec.area}\nBütçe: ${rec.budget}${rec.ref ? '\nİlan: #' + rec.ref : ''}${rec.note ? '\nNot: ' + rec.note : ''}`;
     document.getElementById('directWaForm').href = waUrl(msg);
     const fb = document.getElementById('formFeedback');
-    fb.textContent = 'Talebiniz örnek listeye eklendi. Sağdaki "Doğrudan WhatsApp\'ta Aç" butonuyla mesajı tek tıkla gönderebilirsiniz.';
+    fb.textContent = 'Talebiniz kaydedildi. "WhatsApp\'ta Gönder" butonuyla mesajı tek tıkla Soner Başer\'e iletebilirsiniz.';
     fb.classList.add('show');
-    showToast('Talep kaydedildi.');
+    showToast('Talep hazırlandı.');
   });
-
   document.getElementById('btnExport').addEventListener('click', () => {
     const list = loadLeads();
     if (!list.length) { showToast('İndirilecek kayıt yok.'); return; }
@@ -1139,19 +1751,18 @@
     const lines = [['Tarih','Talep','Ad Soyad','Telefon','Bölge','Bütçe','İlan No','Not'].map(cell).join(';')];
     list.forEach(r => lines.push([r.date, r.type, r.name, r.phone, r.area, r.budget, r.ref, r.note].map(cell).join(';')));
     const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
     a.download = `ahi_group_talepler_${new Date().toISOString().slice(0,10)}.csv`;
-    document.body.appendChild(a); a.click(); a.remove();
-    URL.revokeObjectURL(a.href);
-    showToast('Excel uyumlu liste indirildi.');
+    document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(a.href);
+    showToast('Excel listesi indirildi.');
   });
-
   document.getElementById('btnClear').addEventListener('click', () => {
-    saveLeads([]); renderLeads(); showToast('Örnek kayıtlar temizlendi.');
+    saveLeads([]); renderLeads(); showToast('Örnek liste temizlendi.');
   });
 
   render();
+  calcROI();
+  calcLoan();
   renderLeads();
 })();
 </script>

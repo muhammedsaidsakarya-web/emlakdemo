@@ -3,137 +3,117 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ahi Group Gayrimenkul · Soner Başer — Dijital Büyüme Yol Haritası</title>
+<title>İYS Ahi Group Gayrimenkul · Soner Başer — Dijital Büyüme Yol Haritası</title>
 <style>
   :root {
-    --bg: #111313;
-    --bg-2: #191c1c;
-    --card: #1f2222;
+    --bg: #101212;
     --ink: #f7f3e8;
     --muted: #b8b0a0;
-    --gold: #d4a12a;
+    --gold: #c99622;
     --gold-light: #ecc45b;
-    --gold-dim: rgba(212,161,42,.28);
-    --green: #38b573;
-    --red: #e06a5c;
-    --line: rgba(212,161,42,.26);
+    --gold-dim: rgba(236,196,91,.3);
+    --line: rgba(236,196,91,.24);
+    --serif: Georgia, "Times New Roman", serif;
   }
   * { box-sizing: border-box; }
-  html, body { margin: 0; height: 100%; }
+  html, body { margin: 0; min-height: 100%; }
   body {
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    background: radial-gradient(900px 500px at 90% 5%, rgba(212,161,42,.12), transparent 60%), var(--bg);
-    color: var(--ink);
-    display: flex; flex-direction: column;
-    min-height: 100vh;
+    background: radial-gradient(900px 500px at 88% 4%, rgba(236,196,91,.13), transparent 60%), var(--bg);
+    color: var(--ink); display: flex; flex-direction: column; min-height: 100vh;
   }
   .topbar {
-    display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    padding: 10px 18px; background: rgba(12,14,14,.92); border-bottom: 1px solid var(--line);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 9px 18px; background: rgba(11,13,13,.94); border-bottom: 1px solid var(--line);
     position: sticky; top: 0; z-index: 20; flex-wrap: wrap;
   }
-  .topbar-brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 13.5px; color: var(--gold-light); }
-  .topbar-brand img { width: 34px; height: 34px; border-radius: 8px; object-fit: cover; border: 1px solid var(--gold-dim); }
-  .topbar-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .topbar-brand { display: flex; align-items: center; gap: 9px; font-weight: 800; font-size: 13px; color: var(--gold-light); }
+  .topbar-brand img { width: 32px; height: 32px; border-radius: 7px; object-fit: cover; border: 1px solid var(--gold-dim); }
+  .topbar-actions { display: flex; gap: 7px; flex-wrap: wrap; }
   .btn {
-    display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px;
-    border-radius: 9px; font-size: 12.5px; font-weight: 700; cursor: pointer;
-    border: 1px solid var(--line); background: #1d2020; color: var(--ink);
-    text-decoration: none; font-family: inherit; transition: .16s;
+    display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px;
+    border-radius: 9px; font-size: 12.2px; font-weight: 700; cursor: pointer;
+    border: 1px solid var(--line); background: #1c1f1f; color: var(--ink);
+    text-decoration: none; font-family: inherit; transition: .15s;
   }
   .btn:hover { border-color: var(--gold-light); color: var(--gold-light); }
-  .btn-gold { background: linear-gradient(135deg, #ecc45b, #c8941f); color: #151717; border-color: transparent; }
-  .btn-gold:hover { color: #151717; filter: brightness(1.06); }
+  .btn-gold { background: linear-gradient(135deg, #f0cd6e, #c5911d); color: #121414; border-color: transparent; }
+  .btn-gold:hover { color: #121414; filter: brightness(1.06); }
   .progress { height: 3px; background: rgba(255,255,255,.08); }
-  .progress-fill { height: 100%; background: linear-gradient(90deg, #d4a12a, #ecc45b); width: 12.5%; transition: width .25s ease; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, #c99622, #ecc45b); width: 12.5%; transition: width .24s ease; }
 
-  .stage { flex: 1; display: grid; place-items: center; padding: 24px 16px 86px; }
+  .stage { flex: 1; display: grid; place-items: center; padding: 22px 16px 86px; }
   .slide {
-    display: none; width: min(1040px, 100%);
-    background: linear-gradient(165deg, #1b1e1e 0%, #141616 100%);
-    border: 1px solid var(--line); border-radius: 20px;
-    padding: 32px 34px; box-shadow: 0 24px 64px rgba(0,0,0,.45);
+    display: none; width: min(1060px, 100%);
+    background: linear-gradient(165deg, #1a1d1d 0%, #131515 100%);
+    border: 1px solid var(--line); border-radius: 20px; padding: 30px 32px;
+    box-shadow: 0 24px 64px rgba(0,0,0,.46);
   }
-  .slide.active { display: block; animation: fadeUp .25s ease; }
+  .slide.active { display: block; animation: fade .24s ease; }
   body.show-all .stage { display: flex; flex-direction: column; gap: 22px; align-items: center; }
   body.show-all .slide { display: block; }
   body.show-all .bottom-nav { display: none; }
-  @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-  @media (max-width: 680px) { .slide { padding: 22px 18px; border-radius: 16px; } }
+  @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 680px) { .slide { padding: 20px 16px; border-radius: 16px; } }
 
   .slide-top {
     display: flex; justify-content: space-between; align-items: center; gap: 10px;
-    font-size: 11.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
-    color: var(--gold-light); margin-bottom: 14px;
+    font-size: 11px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase;
+    color: var(--gold-light); margin-bottom: 12px;
   }
-  .slide-num { background: rgba(212,161,42,.14); border: 1px solid var(--gold-dim); padding: 4px 10px; border-radius: 999px; }
-  h1 { margin: 0 0 12px; font-size: clamp(27px, 4.2vw, 42px); line-height: 1.15; }
-  h1 em, h2 em { font-style: normal; color: var(--gold-light); }
-  h2 { margin: 0 0 10px; font-size: clamp(22px, 3vw, 31px); line-height: 1.2; }
-  .subtitle { margin: 0 0 22px; color: var(--muted); font-size: 15px; max-width: 780px; }
+  .slide-num { background: rgba(236,196,91,.13); border: 1px solid var(--gold-dim); padding: 4px 10px; border-radius: 999px; }
+  h1, h2 { font-family: var(--serif); margin: 0 0 10px; line-height: 1.15; }
+  h1 { font-size: clamp(28px, 4.2vw, 42px); }
+  h2 { font-size: clamp(23px, 3.1vw, 32px); }
+  h1 em, h2 em { font-style: italic; color: var(--gold-light); }
+  .subtitle { margin: 0 0 20px; color: var(--muted); font-size: 14.5px; max-width: 820px; }
 
-  .cover-grid { display: grid; grid-template-columns: 1.3fr .7fr; gap: 28px; align-items: center; }
+  .cover-grid { display: grid; grid-template-columns: 1.3fr .7fr; gap: 26px; align-items: center; }
   @media (max-width: 780px) { .cover-grid { grid-template-columns: 1fr; text-align: center; } }
-  .cover-logo {
-    width: 210px; height: 210px; border-radius: 22px; object-fit: cover; margin: 0 auto;
-    border: 1px solid var(--gold-dim); box-shadow: 0 16px 36px rgba(0,0,0,.5);
-  }
-  .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .cover-logo { width: 200px; height: 200px; border-radius: 22px; object-fit: cover; margin: 0 auto; border: 1px solid var(--gold-dim); box-shadow: 0 16px 38px rgba(0,0,0,.5); }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
   @media (max-width: 780px) { .badges { justify-content: center; } }
-  .badge {
-    background: rgba(212,161,42,.14); border: 1px solid var(--gold-dim);
-    color: var(--gold-light); padding: 5px 11px; border-radius: 999px;
-    font-size: 12px; font-weight: 700;
-  }
+  .badge { background: rgba(236,196,91,.13); border: 1px solid var(--gold-dim); color: var(--gold-light); padding: 5px 11px; border-radius: 999px; font-size: 11.8px; font-weight: 700; }
 
-  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
   .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
   .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-  @media (max-width: 820px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } }
+  @media (max-width: 840px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } }
 
-  .box {
-    background: rgba(255,255,255,.035); border: 1px solid rgba(255,255,255,.1);
-    border-radius: 14px; padding: 16px 18px;
-  }
-  .box.gold { border-color: rgba(212,161,42,.48); background: rgba(212,161,42,.07); }
-  .box.good { border-color: rgba(56,181,115,.45); background: rgba(56,181,115,.07); }
-  .box.warn { border-color: rgba(224,106,92,.45); background: rgba(224,106,92,.07); }
-  .box h3 { margin: 0 0 8px; font-size: 16px; color: var(--gold-light); }
+  .box { background: rgba(255,255,255,.035); border: 1px solid rgba(255,255,255,.1); border-radius: 14px; padding: 15px 17px; }
+  .box.gold { border-color: rgba(236,196,91,.48); background: rgba(236,196,91,.07); }
+  .box.good { border-color: rgba(56,181,115,.44); background: rgba(56,181,115,.07); }
+  .box.warn { border-color: rgba(224,106,92,.48); background: rgba(224,106,92,.075); }
+  .box h3 { margin: 0 0 7px; font-size: 15px; color: var(--gold-light); }
   .box.good h3 { color: #7ee2ab; }
   .box.warn h3 { color: #f6a69c; }
-  .box p { margin: 0; font-size: 13.5px; color: #dcd4c4; }
-  .box ul { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 7px; font-size: 13.5px; color: #e6dfd1; }
+  .box p { margin: 0; font-size: 13.2px; color: #ddd5c5; }
+  .box ul { margin: 7px 0 0; padding-left: 17px; display: grid; gap: 6px; font-size: 13.2px; color: #e8e0d1; }
 
-  .stat-num { font-size: 28px; font-weight: 900; color: var(--gold-light); line-height: 1.1; }
+  .stat-num { font-size: 26px; font-weight: 900; color: var(--gold-light); line-height: 1.1; }
   .stat-num.red { color: #f28e82; }
-  .stat-lbl { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .stat-lbl { font-size: 11.8px; color: var(--muted); margin-top: 4px; }
 
-  .bar-list { display: grid; gap: 11px; margin-top: 10px; }
-  .bar-row { display: grid; gap: 5px; font-size: 13px; }
-  .bar-meta { display: flex; justify-content: space-between; }
-  .bar-track { height: 10px; background: rgba(255,255,255,.08); border-radius: 999px; overflow: hidden; }
-  .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #c8941f, #ecc45b); }
+  .bar-list { display: grid; gap: 9px; margin-top: 8px; }
+  .bar-meta { display: flex; justify-content: space-between; font-size: 12.6px; margin-bottom: 3px; }
+  .bar-track { height: 9px; background: rgba(255,255,255,.08); border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #c5911d, #f0cd6e); }
   .bar-fill.dim { background: #5a6060; }
 
   .slide-foot {
-    margin-top: 22px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.08);
+    margin-top: 20px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.08);
     display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap;
-    font-size: 12px; color: var(--muted);
+    font-size: 11.8px; color: var(--muted);
   }
   .action-row { margin-top: 16px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-
   .bottom-nav {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
-    background: rgba(12,14,14,.95); border-top: 1px solid var(--line);
+    background: rgba(11,13,13,.95); border-top: 1px solid var(--line);
     padding: 10px 16px; display: flex; align-items: center; justify-content: center; gap: 14px;
   }
   .dots { display: flex; gap: 7px; }
-  .dot {
-    width: 9px; height: 9px; border-radius: 50%; border: 0; cursor: pointer;
-    background: rgba(255,255,255,.22); padding: 0; transition: .18s;
-  }
+  .dot { width: 9px; height: 9px; border-radius: 50%; border: 0; cursor: pointer; background: rgba(255,255,255,.22); padding: 0; transition: .18s; }
   .dot.active { background: var(--gold-light); width: 24px; border-radius: 999px; }
-
   @media print {
     body { background: #fff !important; color: #111 !important; }
     .topbar, .bottom-nav, .progress { display: none !important; }
@@ -149,252 +129,222 @@
 
 <header class="topbar">
   <div class="topbar-brand">
-    <img src="./assets/ahi-logo.webp" alt="Ahi Yatırım logo">
-    <span>Ahi Group Gayrimenkul · Soner Başer</span>
+    <img src="./assets/ahi-logo.webp" alt="Ahi Yatırım logo" width="32" height="32" fetchpriority="high">
+    <span>İYS Ahi Group Gayrimenkul · Soner Başer</span>
   </div>
   <div class="topbar-actions">
     <button type="button" class="btn" id="btnAll">Tüm Slaytlar</button>
     <button type="button" class="btn" id="btnPrint">PDF / Yazdır</button>
-    <a href="./index.html" class="btn btn-gold">Canlı Örnek Siteyi Aç →</a>
+    <a href="./index.html" class="btn btn-gold">Yeni Örnek Siteyi Aç →</a>
   </div>
 </header>
 <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
 
 <main class="stage" id="deck">
 
+  <!-- SLIDE 1 -->
   <section class="slide active" aria-label="Kapak">
-    <div class="slide-top"><span>Kişiselleştirilmiş Dijital Büyüme Planı</span><span class="slide-num">1 / 8</span></div>
+    <div class="slide-top"><span>Kişiselleştirilmiş Dijital Röntgen &amp; Büyüme Planı</span><span class="slide-num">1 / 8</span></div>
     <div class="cover-grid">
       <div>
-        <h1>Ahi Group Gayrimenkul<br><em>Soner Başer</em> İçin Satış Hızlandırma Planı</h1>
-        <p class="subtitle">Halka açık Emlakjet ve ASRİAD Sakarya verileri incelenerek hazırlandı. Amaç: hazır olan 48 aktif portföyü daha hızlı satmak ve daha çok nitelikli alıcı / satıcı randevusu almak.</p>
+        <h1>İYS Ahi Group Gayrimenkul<br><em>Soner Başer</em> Dijital Yol Haritası</h1>
+        <p class="subtitle">Emlakjet, Sahibinden, Instagram, Google Haritalar ve resmi firma kayıtları tek tek incelenerek hazırlandı. Amaç: hazır olan yüksek değerli portföy ve drone videolarını gerçek randevu ve satışa çevirmek.</p>
         <div class="badges">
           <span class="badge">Yetki Belgesi: 5401387</span>
-          <span class="badge">ASRİAD Sakarya Üyesi</span>
-          <span class="badge">48 Aktif İlan</span>
-          <span class="badge">Serdivan / Cadde 54</span>
+          <span class="badge">Cadde 54 · C Blok No: 3C/303</span>
+          <span class="badge">48 Emlakjet · 11 Sahibinden</span>
+          <span class="badge">0543 404 54 61</span>
         </div>
         <div class="action-row">
-          <a href="./index.html" class="btn btn-gold">Örnek Siteyi Gör →</a>
+          <a href="./index.html" class="btn btn-gold">Yeni Siyah-Altın Siteyi Gör →</a>
           <button type="button" class="btn" id="startBtn">Sunuma Başla</button>
         </div>
       </div>
       <div>
-        <img src="./assets/ahi-logo.webp" alt="Ahi Yatırım İnşaat Emlak Danışmanlık" class="cover-logo">
+        <img src="./assets/ahi-logo.webp" alt="Ahi Yatırım logosu" class="cover-logo" width="200" height="200" fetchpriority="high">
       </div>
     </div>
-    <div class="slide-foot"><span>Hazırlanma tarihi: 21 Aralık 2026</span><span>Ahi Group Gayrimenkul / Ahi Yatırım</span></div>
+    <div class="slide-foot"><span>İYS Ahi Group Gayrimenkul İnşaat Tic. Ltd. Şti. (Kuruluş: 14 Temmuz 2025)</span><span>21 Aralık 2026</span></div>
   </section>
 
-  <section class="slide" aria-label="Mevcut Durum">
-    <div class="slide-top"><span>Bölüm 1 · Mevcut Durumun Gerçek Fotoğrafı</span><span class="slide-num">2 / 8</span></div>
-    <h2>Canlı Emlakjet Analizi: <em>Güçlü Portföy, Yavaş Akış</em></h2>
-    <p class="subtitle">Ahi Group Gayrimenkul ofisinin halka açık Emlakjet sayfasından çekilen gerçek rakamlar:</p>
-    <div class="grid-4" style="margin-bottom:16px;">
-      <div class="box gold"><div class="stat-num">48 / 57</div><div class="stat-lbl">Ofis ilanlarının %84'ü Soner Başer'de</div></div>
-      <div class="box"><div class="stat-num">6.016.100 ₺</div><div class="stat-lbl">Ortalama satış fiyatı (yüksek değer)</div></div>
-      <div class="box warn"><div class="stat-num red">192 gün</div><div class="stat-lbl">Ortalama pazarlama süresi (~6,5 ay!)</div></div>
-      <div class="box"><div class="stat-num">4</div><div class="stat-lbl">Ofisteki kayıtlı danışman</div></div>
-    </div>
-    <div class="grid-2">
-      <div class="box">
-        <h3>Ofis İçi İlan Dağılımı (Emlakjet)</h3>
-        <div class="bar-list">
-          <div class="bar-row"><div class="bar-meta"><strong>Soner Başer</strong><span>48 ilan (%84)</span></div><div class="bar-track"><div class="bar-fill" style="width:84%;"></div></div></div>
-          <div class="bar-row"><div class="bar-meta"><span>İsa Akyıldız</span><span>8 ilan (%14)</span></div><div class="bar-track"><div class="bar-fill dim" style="width:14%;"></div></div></div>
-          <div class="bar-row"><div class="bar-meta"><span>Tolgahan Özdil</span><span>1 ilan (%2)</span></div><div class="bar-track"><div class="bar-fill dim" style="width:3%;"></div></div></div>
-          <div class="bar-row"><div class="bar-meta"><span>Esat Ürdem</span><span>0 ilan</span></div><div class="bar-track"><div class="bar-fill dim" style="width:1%;"></div></div></div>
-        </div>
+  <!-- SLIDE 2: 6 CONCRETE AUDIT FINDINGS -->
+  <section class="slide" aria-label="Dijital Röntgen">
+    <div class="slide-top"><span>Bölüm 1 · Mevcut Durumun Gerçek Röntgeni</span><span class="slide-num">2 / 8</span></div>
+    <h2>İncelemede Ortaya Çıkan <em>6 Somut Bulgu</em></h2>
+    <p class="subtitle">İyi haber şu: portföy de video da zaten var. Asıl kayıp, bu hazır gücün dijitalde dağınık kalmasından kaynaklanıyor:</p>
+    <div class="grid-3">
+      <div class="box warn">
+        <h3>1. Kırık Web Sitesi</h3>
+        <p><strong>ahigayrimenkul.com.tr</strong> açılmıyor (<em>"Bu siteye ulaşılamıyor"</em>). Google'da ofisi arayan ciddi alıcı doğrudan boş ekrana düşüyor.</p>
       </div>
       <div class="box warn">
-        <h3>Gözden Kaçan 3 Görünürlük Eksiği</h3>
-        <ul>
-          <li><strong>Boş Logo ve Fotoğraf:</strong> Emlakjet'te ofis logosu ("AG") ve profil fotoğrafı ("SB") boş — oysa ASRİAD'da çok şık siyah-altın logonuz zaten hazır.</li>
-          <li><strong>Kendi Web Sitesi Yok:</strong> 48 ilanı Google'da arayan alıcı, rakip ilanlarla dolu portal listesine düşüyor.</li>
-          <li><strong>Sosyal Medya &amp; Reklam Yok:</strong> Google'da görünen kurumsal Instagram, Facebook veya Google Haritalar profili bulunmuyor.</li>
-        </ul>
+        <h3>2. Harita İsim Karışıklığı</h3>
+        <p>Aramalarda <strong>İstanbul Arnavutköy'de 3,1 puanlı</strong> başka bir "Ahi Gayrimenkul" çıkıyor; Cadde 54 C Blok No:303 ofisinin güçlü Google Haritalar vitrini eksik.</p>
       </div>
-    </div>
-    <div class="slide-foot"><span>Kaynak: emlakjet.com/danismanlar/soner-baser-2251799 &amp; asriadsakarya.org.tr</span><span>Ahi Group · Dijital Plan</span></div>
-  </section>
-
-  <section class="slide" aria-label="Fırsat">
-    <div class="slide-top"><span>Bölüm 2 · Neden Büyük Fırsat Var?</span><span class="slide-num">3 / 8</span></div>
-    <h2>Sıfırdan Başlamıyorsunuz — <em>Hazır Bir Altın Portföy Var</em></h2>
-    <p class="subtitle">Çoğu emlak ofisi reklam çıkacak mülk bulamaz. Sizin elinizde hem Sakarya yerel alıcısına hem de İstanbul/Kocaeli yatırımcısına hitap eden çok güçlü ürünler zaten hazır:</p>
-    <div class="grid-3">
-      <div class="box gold">
-        <h3>Cadde 54 Merkez Portföy</h3>
-        <ul>
-          <li>F Blok cadde cepheli 4+1 lüks ofis (158 m²)</li>
-          <li>Satılık / kiralık eşyalı 1+0 ve 1+1 ofis &amp; rezidanslar</li>
-          <li>Arabacıalanı'nda 11+ aktif ilan</li>
-        </ul>
+      <div class="box warn">
+        <h3>3. 192 Gün Bekleme Süresi</h3>
+        <p>Emlakjet'teki <strong>48/57 (%84)</strong> ilan Soner Başer'de, ort. satış fiyatı <strong>6.016.100 ₺</strong>; ancak ortalama pazarlama süresi <strong>192 gün (~6,5 ay)</strong>.</p>
+      </div>
+      <div class="box warn">
+        <h3>4. Bölünmüş Instagram</h3>
+        <p>Aktif <strong>@iys.ahigroupgayrimenkul</strong> (35 gönderi, hazır drone videoları) yalnızca <strong>81 takipçide</strong>; biyografide <em>"PROFOSYONEL"</em> yazım hatası var. Eski <strong>@ahi.yatrm</strong> (30 takipçi, Mart 2024) ayrı duruyor.</p>
       </div>
       <div class="box">
-        <h3>Villa &amp; Konut</h3>
-        <ul>
-          <li>Serdivan elit sitede 4+1 müstakil villa (satılık 26,35M ₺ / kiralık 128K ₺)</li>
-          <li>Adapazarı Çarşı, Yahyalar, Yağcılar ve Erenler daireleri</li>
-          <li>Kiralık &amp; satılık dengeli portföy</li>
-        </ul>
+        <h3>5. Portalda Eksik Marka</h3>
+        <p>Emlakjet'te <strong>57</strong>, Sahibinden'de <strong>11</strong> ilan (31,5M ₺ Sapanca kupon arsa dahil) var ama Emlakjet'te ofis logosu (<strong>AG</strong>) ve profil fotoğrafı (<strong>SB</strong>) boş.</p>
+      </div>
+      <div class="box">
+        <h3>6. Gruplarda Kaybolan Videolar</h3>
+        <p>Kaliteli drone ve villa çekimleri hedefli yatırımcı reklamı yerine Facebook ikinci el / alım-satım gruplarında paylaşılarak etkisini kaybediyor.</p>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Veri kaynakları: Emlakjet, Sahibinden, Instagram, ASRİAD Sakarya ve firma kayıtları</span><span>İYS Ahi Group · Plan</span></div>
+  </section>
+
+  <!-- SLIDE 3: READY GOLDMINE -->
+  <section class="slide" aria-label="Hazır Güç">
+    <div class="slide-top"><span>Bölüm 2 · Neden Çok Hızlı Sonuç Alınabilir?</span><span class="slide-num">3 / 8</span></div>
+    <h2>Sıfırdan Başlamıyorsunuz: <em>Drone Videoları ve Portföy Hazır</em></h2>
+    <div class="grid-2" style="margin-bottom:14px;">
+      <div class="box gold">
+        <h3>Ofis İçi Emlakjet Dağılımı (57 İlan)</h3>
+        <div class="bar-list">
+          <div><div class="bar-meta"><strong>Soner Başer</strong><span>48 ilan (%84)</span></div><div class="bar-track"><div class="bar-fill" style="width:84%;"></div></div></div>
+          <div><div class="bar-meta"><span>İsa Akyıldız</span><span>8 ilan (%14)</span></div><div class="bar-track"><div class="bar-fill dim" style="width:14%;"></div></div></div>
+          <div><div class="bar-meta"><span>Tolgahan Özdil</span><span>1 ilan (%2)</span></div><div class="bar-track"><div class="bar-fill dim" style="width:3%;"></div></div></div>
+          <div><div class="bar-meta"><span>Esat Ürdem</span><span>0 ilan</span></div><div class="bar-track"><div class="bar-fill dim" style="width:1%;"></div></div></div>
+        </div>
       </div>
       <div class="box good">
-        <h3>Yatırım Arazileri</h3>
+        <h3>Hazır Elimizdeki 3 Büyük Koz</h3>
         <ul>
-          <li>İstanbul Pendik Yayalar imarlı arsa (15M ₺)</li>
-          <li>Sapanca Uzunkum göl manzaralı 2.399 m² (11M ₺)</li>
-          <li>Hendek Yeşilyurt / Sivritepe / Kurtköy 15+ arazi &amp; arsa</li>
+          <li><strong>Sıfır Çekim Masrafıyla Başlangıç:</strong> Instagram'daki mevcut drone/villa videoları ilk 14 günlük reklam testinde hemen kullanılabilir.</li>
+          <li><strong>Yüksek Değerli Yatırım Portföyü:</strong> Sapanca 31,5M ₺ kupon arsa, Pendik 15M ₺ imarlı arsa, Serdivan 26,35M ₺ havuzlu villa, Hendek arazileri.</li>
+          <li><strong>Cadde 54 Avantajı:</strong> Sakarya'nın en prestijli adresinde (C Blok No: 3C/303) ofis + 11+ hazır ofis/rezidans ilanı.</li>
         </ul>
       </div>
     </div>
-    <div class="box" style="margin-top:16px;">
-      <p><strong>Asıl kazanç nerede?</strong> Ortalama satış fiyatı <strong>6 Milyon ₺</strong> olan portföyün <strong>192 gün</strong> portalda beklemesi yerine; hedefli reklam ve kendi vitrininizle doğru yatırımcının önüne çıkması hem satış hızını artırır hem de yeni mülk sahiplerini size çeker.</p>
-    </div>
-    <div class="slide-foot"><span>Mevcut 48 ilanın bölge çeşitliliği: Serdivan, Adapazarı, Hendek, Sapanca, Arifiye, Pamukova, Kartepe, Pendik</span><span>Ahi Group · Dijital Plan</span></div>
+    <div class="box"><p><strong>Özet:</strong> Çoğu emlakçının aylarca uğraşıp üretemediği portföy ve drone çekimleri sizde zaten mevcut — eksik olan tek şey bunları tek bir prestijli vitrinde toplayıp doğru bütçeli alıcının önüne çıkarmak.</p></div>
+    <div class="slide-foot"><span>Ort. satış fiyatı: 6.016.100 ₺ · Hedef: 192 günlük bekleme süresini aşağı çekmek</span><span>İYS Ahi Group · Plan</span></div>
   </section>
 
-  <section class="slide" aria-label="Web Sitesi">
-    <div class="slide-top"><span>Bölüm 3 · Adım 1 — Kurumsal Vitrin</span><span class="slide-num">4 / 8</span></div>
-    <h2>Kendi <em>Siyah-Altın</em> Web Siteniz &amp; Randevu Sistemi</h2>
-    <p class="subtitle">Mevcut logonuza birebir uyumlu örnek siteyi bugün 12 gerçek ilanınızla canlı olarak hazırladık:</p>
-    <div class="grid-2">
-      <div class="box gold">
-        <h3>Ziyaretçi Ne Görür?</h3>
-        <ul>
-          <li><strong>Marka Güveni:</strong> Resmi Ahi Yatırım logosu, Yetki Belgesi <strong>5401387</strong> ve ASRİAD üyeliği.</li>
-          <li><strong>Rakipsiz Vitrin:</strong> Yalnızca sizin ilanlarınız (kategori, ilçe, fiyat filtreleriyle).</li>
-          <li><strong>Tek Tık WhatsApp:</strong> Her ilandan ilan adı ve fiyatı hazır yazılı mesaj gider.</li>
-          <li><strong>Hızlı Mobil Deneyim:</strong> Telefondan saniyede açılır, sade ve prestijli.</li>
-        </ul>
-      </div>
-      <div class="box">
-        <h3>Canlı Yayına Geçince Neler Eklenir?</h3>
-        <ul>
-          <li>48 aktif ilanın tamamı — <strong>filigransız orijinal fotoğraflarla</strong>.</li>
-          <li>Kendi alan adınız (ör. <em>ahigroupgayrimenkul.com</em> veya <em>ahiyatirim.com.tr</em>).</li>
-          <li>Ücretsiz değerleme &amp; ofis randevu formu doğrudan WhatsApp ve takip tablosuna bağlanır.</li>
-          <li>Instagram / Facebook reklamlarının tamamı bu siteye ve formlara yönlenir.</li>
-        </ul>
-      </div>
+  <!-- SLIDE 4: NEW LUXURY SITE -->
+  <section class="slide" aria-label="Yeni Web Sitesi">
+    <div class="slide-top"><span>Bölüm 3 · Adım 1 — Amiral Gemisi Web Sitesi</span><span class="slide-num">4 / 8</span></div>
+    <h2>Sıradan Değil, <em>En İyi Emlak Siteleri</em> Standardında Vitrin</h2>
+    <p class="subtitle">Hazırladığımız yeni siyah-altın örnek sitede yalnızca ilan listesi değil, yatırımcının karar vermesini hızlandıran araçlar var:</p>
+    <div class="grid-3">
+      <div class="box gold"><h3>₺ / $ / € &amp; m² Birim Fiyat</h3><p>İstanbul ve yurt dışındaki yatırımcılar için anlık döviz çevirici ve her ilanda otomatik <strong>₺/m²</strong> birim fiyat rozeti.</p></div>
+      <div class="box"><h3>Favori &amp; Yan Yana Kıyaslama</h3><p>Alıcı beğendiği 2–3 ilanı seçip fiyat, m², bölge bazında yan yana kıyaslar ve tek tıkla WhatsApp'tan <strong>"hangisini önerirsiniz?"</strong> diye yazar.</p></div>
+      <div class="box good"><h3>Amortisman &amp; Kredi Aracı</h3><p>Site içinde kira getirisi, geri dönüş süresi (yıl/ay), aylık konut kredisi taksiti ve <strong>%4 tapu harcı</strong> anında hesaplanır.</p></div>
+      <div class="box"><h3>İnteraktif Bölge Haritası</h3><p>Pendik, Sapanca, Serdivan, Adapazarı ve Hendek pinlerine tıklayınca ilanlar filtrelenir; Cadde 54 C Blok No:303 yol tarifi tek tıkta açılır.</p></div>
+      <div class="box gold"><h3>Doğrudan 0543 404 54 61</h3><p>Her ilanın kendi hazır mesajlı WhatsApp linki vardır; ilan adı, fiyatı ve numarası mesaja otomatik düşer.</p></div>
+      <div class="box"><h3>Hızlı &amp; Şık Mobil Deneyim</h3><p>Telefondan saniyede açılan, aşağı kayarken sadeleşen üst menü ve resmi siyah-altın marka tasarımı.</p></div>
     </div>
-    <div class="action-row">
-      <a href="./index.html" class="btn btn-gold">Hazırladığımız Örnek Siteyi Aç →</a>
-    </div>
-    <div class="slide-foot"><span>Gerçek 12 ilan, gerçek fiyatlar ve gerçek fotoğraflarla önizleme hazır</span><span>Ahi Group · Dijital Plan</span></div>
+    <div class="action-row"><a href="./index.html" class="btn btn-gold">Tüm Özellikleri Canlı Sitede Dene →</a></div>
+    <div class="slide-foot"><span>Canlıya alınırken 48+11 ilanın tamamı filigransız orijinal fotoğraflarla yüklenir</span><span>İYS Ahi Group · Plan</span></div>
   </section>
 
-  <section class="slide" aria-label="Reklam ve Videolar">
-    <div class="slide-top"><span>Bölüm 4 · Adım 2 — Reklam &amp; Kısa Video Motoru</span><span class="slide-num">5 / 8</span></div>
-    <h2>Instagram &amp; Facebook İle <em>Doğru Alıcıyı</em> Kendimiz Bulalım</h2>
-    <p class="subtitle">192 günlük bekleme süresini kısaltmanın en hızlı yolu, mülkü aramayan ama bütçesi hazır olan yatırımcıların karşısına doğru videoyla çıkmaktır.</p>
+  <!-- SLIDE 5: ADS & REELS -->
+  <section class="slide" aria-label="Reklam ve Video">
+    <div class="slide-top"><span>Bölüm 4 · Adım 2 — Hedefli Reklam Motoru</span><span class="slide-num">5 / 8</span></div>
+    <h2>Instagram &amp; Facebook'ta <em>Doğru Alıcıyı</em> Yakalama</h2>
     <div class="grid-3">
       <div class="box gold">
-        <h3>1) Cadde 54 &amp; Villa Reels</h3>
-        <p>Telefondan 30–40 sn yürüyüş turları: F Blok 158 m² ofis, eşyalı 1+1'ler ve Serdivan havuzlu 4+1 villa. İlk 3 saniyede net fiyat/bölge/avantaj kancası.</p>
+        <h3>1) Hazır Drone Videoları</h3>
+        <p><strong>@iys.ahigroupgayrimenkul</strong> hesabındaki hazır villa ve arsa drone videolarını <em>ilk 3 saniye fiyat/bölge kancasıyla</em> yeniden kurgulayıp İstanbul &amp; Kocaeli yatırımcısına çıkalım.</p>
       </div>
       <div class="box">
-        <h3>2) Yatırımcı Arsa Kampanyası</h3>
-        <p>İstanbul ve Kocaeli hedeflemeli <strong>Pendik Yayalar</strong>, <strong>Sapanca göl manzaralı</strong> ve <strong>Hendek arazi</strong> reklamları. Doğrudan ön eleme formuna düşer.</p>
+        <h3>2) Cadde 54 Ofis &amp; Daire</h3>
+        <p>Sakarya ve çevre ilçelerdeki işletme sahipleri, doktorlar ve avukatlar için F Blok 158 m² ofis ve eşyalı 1+1'lere yönelik kısa yürüyüş videoları.</p>
       </div>
       <div class="box good">
         <h3>3) Satıcı Portföy Reklamı</h3>
-        <p><em>"Serdivan'da evinizin veya Cadde 54 ofisinizin güncel değerini ücretsiz öğrenin."</em> Yeni ve kaliteli satılık portföyleri ofise çeker.</p>
+        <p><em>"Serdivan'da evinizin veya Cadde 54 ofisinizin güncel değerini ücretsiz öğrenin."</em> Yeni ve kaliteli portföyleri doğrudan ofise çeker.</p>
       </div>
     </div>
     <div class="box" style="margin-top:14px;">
-      <p><strong>Düşük Riskli Başlangıç Testi:</strong> Büyük bütçelerle değil, günlük <strong>250–500 ₺</strong> test bütçesiyle 14 günlük ölçüm yaparız. Hangi ilan ve video gerçek WhatsApp/randevu getiriyorsa bütçeyi yalnızca ona veririz.</p>
+      <p><strong>Düşük Riskli 14 Günlük Test:</strong> Günlük <strong>250–500 ₺</strong> bütçeyle ölçerek başlıyoruz. Hangi ilan ve video gerçek randevu getiriyorsa bütçeyi yalnızca ona veriyoruz; boş tıklama alan reklamlar kapatılıyor.</p>
     </div>
-    <div class="slide-foot"><span>Reklam harcaması doğrudan sizin Meta hesabınızdan şeffaf biçimde yönetilir</span><span>Ahi Group · Dijital Plan</span></div>
+    <div class="slide-foot"><span>Reklam hesabı doğrudan sizin üzerinizde şeffaf biçimde yönetilir</span><span>İYS Ahi Group · Plan</span></div>
   </section>
 
-  <section class="slide" aria-label="İlk Hafta Kazanımları">
-    <div class="slide-top"><span>Bölüm 5 · Adım 3 — İlk Haftada Hızlı Güven Artışı</span><span class="slide-num">6 / 8</span></div>
-    <h2>Reklama Para Harcamadan Önce <em>4 Hızlı Düzeltme</em></h2>
-    <p class="subtitle">Mevcut dış gözlemde yakaladığımız, ilk hafta hemen düzeltip fark yaratacak küçük ama etkili adımlar:</p>
+  <!-- SLIDE 6: FIRST WEEK 5 FREE WINS -->
+  <section class="slide" aria-label="İlk Hafta">
+    <div class="slide-top"><span>Bölüm 5 · Adım 3 — İlk Hafta 5 Hızlı Düzeltme</span><span class="slide-num">6 / 8</span></div>
+    <h2>Reklama Para Harcamadan Önce <em>Hemen Düzelecek 5 Şey</em></h2>
     <div class="grid-2">
-      <div class="box gold">
-        <h3>1. Emlakjet Marka Görünürlüğü</h3>
-        <p>Boş duran <strong>"AG"</strong> ve <strong>"SB"</strong> simgelerinin yerine hazır siyah-altın Ahi Yatırım logosunu ve temiz bir danışman fotoğrafını eklemek tıklanma ve güveni anında artırır.</p>
-      </div>
-      <div class="box">
-        <h3>2. Başlık ve İsim Birliği</h3>
-        <p>İlanlarda <em>"Ahi Group" / "Ahi Grup"</em> karışıklığını tek stile çekmek, küçük yazım hatalarını (ör. <em>"Villa Projelri"</em>) düzeltmek ve filigransız orijinal fotoğrafları sitede kullanmak.</p>
-      </div>
-      <div class="box good">
-        <h3>3. Google Haritalar (Cadde 54)</h3>
-        <p>Cadde 54 ofis konumunu, telefonunu, çalışma saatlerini ve ofis fotoğraflarını Google Haritalar'a eksiksiz ekleyip eski müşterilerden nazikçe yorum toplamak.</p>
-      </div>
-      <div class="box">
-        <h3>4. WhatsApp Hızlı Ön Eleme</h3>
-        <p>Reklam veya ilandan gelen mesaja ilk <strong>5–15 dk</strong> içinde bütçe, bölge ve randevu saatini soran hazır kısa yanıtlarla boş sohbeti eleyip ciddi görüşmeye geçmek.</p>
-      </div>
+      <div class="box gold"><h3>1. Instagram Birleştirme &amp; Yazım</h3><p>Biyografideki <em>"PROFOSYONEL"</em> → <strong>"PROFESYONEL"</strong> düzeltilir; eski pasif <strong>@ahi.yatrm</strong> (Çark Cad. adresi) yeni aktif hesaba ve Cadde 54'e yönlendirilir.</p></div>
+      <div class="box"><h3>2. Emlakjet Logo &amp; Fotoğraf</h3><p>Boş <strong>"AG"</strong> ve <strong>"SB"</strong> simgelerinin yerine hazır siyah-altın logo ve temiz danışman fotoğrafı eklenir; <em>"Ahi Grup/Group"</em> ve <em>"Villa Projelri"</em> gibi başlıklar temizlenir.</p></div>
+      <div class="box good"><h3>3. Google Haritalar Cadde 54</h3><p><strong>Arabacıalanı Mah. 54. Cad. C Blok No: 3C/303</strong> doğrulanır — böylece aramalarda İstanbul Arnavutköy'deki ilgisiz ofis yerine sizin ofisiniz ve yorumlarınız çıkar.</p></div>
+      <div class="box"><h3>4. Çalışan Yeni Web Sitesi</h3><p>Kırık <strong>ahigayrimenkul.com.tr</strong> sorunu çözülür; tek şık alan adıyla tüm portföy ve WhatsApp hattı (0543 404 54 61) canlıya alınır.</p></div>
     </div>
-    <div class="slide-foot"><span>Hepsi ücretsiz veya çok düşük emekle ilk 7 günde tamamlanır</span><span>Ahi Group · Dijital Plan</span></div>
+    <div class="box" style="margin-top:14px;"><p><strong>5. WhatsApp Hızlı Ön Eleme:</strong> Gelen her mesaja ilk <strong>5–15 dk</strong> içinde bütçe, bölge ve randevu saatini soran hazır kısa yanıtlarla boş sohbet elenir, ciddi alıcı ofise taşınır.</p></div>
+    <div class="slide-foot"><span>Bu 5 adım ilk 7 günde tamamlanıp güveni anında yukarı taşır</span><span>İYS Ahi Group · Plan</span></div>
   </section>
 
-  <section class="slide" aria-label="Yol Haritası">
-    <div class="slide-top"><span>Bölüm 6 · Adım Adım Uygulama Takvimi</span><span class="slide-num">7 / 8</span></div>
-    <h2>30 / 60 / 90 Gün <em>Yol Haritası</em></h2>
-    <p class="subtitle">Her şeyi bir günde değiştirmek yerine; önce sağlam temel, sonra küçük test, ardından çalışanı büyütme.</p>
+  <!-- SLIDE 7: ROADMAP -->
+  <section class="slide" aria-label="Takvim">
+    <div class="slide-top"><span>Bölüm 6 · Adım Adım Takvim</span><span class="slide-num">7 / 8</span></div>
+    <h2>30 / 60 / 90 Gün <em>Uygulama Planı</em></h2>
     <div class="grid-3">
       <div class="box gold">
-        <h3>GÜN 1–30 · Altyapı &amp; İlk Test</h3>
+        <h3>GÜN 1–30 · Temel &amp; İlk Test</h3>
         <ul>
-          <li>Gerçek bilgilerle web sitesini kendi alan adında yayına alma.</li>
-          <li>Emlakjet logo/fotoğraf + Google Haritalar + WhatsApp Business kurulumu.</li>
-          <li>İlk 5–6 kısa ilan videosu ve 14 günlük düşük bütçeli reklam testi.</li>
+          <li>İlk hafta 5 hızlı düzeltmenin tamamlanması.</li>
+          <li>Siyah-altın sitenin kendi alan adında yayına girmesi.</li>
+          <li>Hazır drone videolarıyla 14 günlük reklam testi.</li>
         </ul>
       </div>
       <div class="box">
         <h3>GÜN 31–60 · İyileştirme</h3>
         <ul>
-          <li>En çok talep getiren video ve ilanları büyütüp zayıf olanları kapatma.</li>
-          <li>Siteye giren veya videoyu izleyenlere özel hatırlatma reklamları.</li>
-          <li>Satıcı "Ücretsiz Değerleme" kampanyasını devreye alma.</li>
+          <li>En çok talep getiren ilanları büyütüp zayıf reklamları durdurma.</li>
+          <li>Siteye giren veya videoyu izleyenlere hatırlatma reklamı.</li>
+          <li>Satıcı "Ücretsiz Değerleme" kampanyası.</li>
         </ul>
       </div>
       <div class="box good">
         <h3>GÜN 61–90 · Büyüme &amp; Düzen</h3>
         <ul>
-          <li>İstanbul / Kocaeli yatırımcı aksında düzenli Sapanca, Hendek &amp; Pendik reklamları.</li>
-          <li>Aylık şeffaf rapor: harcanan bütçe, gelen talep, alınan randevu.</li>
-          <li>Ofis ekibinin rahatça kullanacağı kalıcı haftalık rutin.</li>
+          <li>İstanbul / Kocaeli yatırımcılarına düzenli Sapanca, Pendik &amp; Hendek akışı.</li>
+          <li>Aylık şeffaf rapor: bütçe, talep, randevu sayısı.</li>
+          <li>Ofis ekibinin rahatça sürdüreceği haftalık sistem.</li>
         </ul>
       </div>
     </div>
-    <div class="slide-foot"><span>Süreç şeffaftır; satış/ciro garantisi değil, ölçülebilir sistem kurulur</span><span>Ahi Group · Dijital Plan</span></div>
+    <div class="slide-foot"><span>Ölçülebilir sistem kurulur; kesin satış veya ciro garantisi verilmez</span><span>İYS Ahi Group · Plan</span></div>
   </section>
 
+  <!-- SLIDE 8: ONLY 3 SMALL THINGS LEFT -->
   <section class="slide" aria-label="Sonraki Adım">
-    <div class="slide-top"><span>Bölüm 7 · Gerçek Site İçin Eksik Kalanlar</span><span class="slide-num">8 / 8</span></div>
-    <h2>Hazır Olan Çok Şey Var — <em>Yalnızca 4 Küçük Bilgi</em> Lazım</h2>
-    <p class="subtitle">Logo, yetki belgesi (5401387), telefon ve Emlakjet ilanlarınızı zaten çıkardım. Siteyi tamamen gerçek ve size özel hâle getirmem için şunları göndermeniz yeterli:</p>
+    <div class="slide-top"><span>Bölüm 7 · Gerçek Siteye Geçiş</span><span class="slide-num">8 / 8</span></div>
+    <h2>Bilgilerin %90'ı Hazır — <em>Yalnızca 3 Küçük Tercih</em> Kaldı</h2>
+    <p class="subtitle">Adres (C Blok No: 3C/303), telefon (0543 404 54 61), yetki belgesi (5401387), logo, Emlakjet, Sahibinden ve Instagram hesaplarını zaten ekledik. Sadece şunları netleştirmeniz yeterli:</p>
     <div class="grid-2">
       <div class="box gold">
-        <h3>Sadece Bu 4 Bilgi Yeter</h3>
+        <h3>Gerçek Yayına Almak İçin 3 Şey</h3>
         <ul>
-          <li><strong>1. Cadde 54 tam ofis adresi</strong> (blok, kat, kapı no) ve çalışma saatleri.</li>
-          <li><strong>2. Sitede hangi isim önde olsun?</strong> <em>Ahi Group Gayrimenkul</em> mü, <em>Ahi Yatırım</em> mı?</li>
-          <li><strong>3. Varsa sosyal medya hesapları</strong> (Instagram, Facebook, Sahibinden mağaza linki).</li>
-          <li><strong>4. Danışman fotoğrafınız</strong> ve sitede ilk sırada görünmesini istediğiniz 5–6 öncelikli ilan (+ varsa filigransız ham fotoğrafları).</li>
+          <li><strong>1. Çalışma saatleri:</strong> Hafta içi ve Cumartesi açık olduğunuz saatler.</li>
+          <li><strong>2. Ana isim &amp; alan adı:</strong> Kırık <em>ahigayrimenkul.com.tr</em> mi kurtarılsın, yoksa <em>iysahigroup.com / ahiyatirim.com.tr</em> mi alınsın?</li>
+          <li><strong>3. Görseller:</strong> Sizin profil fotoğrafınız ve öne çıkmasını istediğiniz ilanların filigransız ham fotoğrafları (+ varsa ortak/ekip sayfaları).</li>
         </ul>
       </div>
       <div class="box good">
-        <h3>Sonraki Buluşmada Ne Yaparız?</h3>
+        <h3>Ofiste 1 Oturumda Yapacaklarımız</h3>
         <ul>
-          <li>Örnek site ve sunum üstünden 10 dk birlikte geçeriz.</li>
-          <li>Eksik bilgileri ekleyip gerçek alan adını seçeriz.</li>
-          <li>Google Haritalar + WhatsApp Business ayarlarını tek oturuşta tamamlarız.</li>
-          <li>İsterseniz ilk 3 kısa video çekimini ofis ve Cadde 54'te beraber planlarız.</li>
+          <li>Yeni site ve hesaplayıcıları birlikte kontrol ederiz.</li>
+          <li>Google Haritalar Cadde 54 konumunu ve Emlakjet logosunu hemen açarız.</li>
+          <li>Instagram yazım &amp; yönlendirme düzeltmelerini bitiririz.</li>
+          <li>Hazır drone videolarından ilk reklam testini planlarız.</li>
         </ul>
       </div>
     </div>
     <div class="action-row">
-      <a href="./index.html" class="btn btn-gold">Canlı Örnek Siteyi Tekrar Aç →</a>
-      <a href="https://wa.me/905312291987" target="_blank" rel="noopener" class="btn">WhatsApp İletişim</a>
+      <a href="./index.html" class="btn btn-gold">Yeni Siyah-Altın Siteyi Aç →</a>
+      <a href="https://wa.me/905434045461" target="_blank" rel="noopener" class="btn">Soner Başer WhatsApp</a>
     </div>
-    <div class="slide-foot"><span>Ahi Group Gayrimenkul / Ahi Yatırım · Soner Başer</span><span>Yetki Belgesi: 5401387</span></div>
+    <div class="slide-foot"><span>İYS Ahi Group Gayrimenkul · Soner Başer · 0543 404 54 61</span><span>Yetki Belgesi: 5401387</span></div>
   </section>
 
 </main>
@@ -412,16 +362,13 @@
   const dotsWrap = document.getElementById('dots');
   const fill = document.getElementById('progressFill');
   let idx = 0;
-
   slides.forEach((_, i) => {
     const d = document.createElement('button');
-    d.type = 'button';
-    d.className = 'dot' + (i === 0 ? ' active' : '');
+    d.type = 'button'; d.className = 'dot' + (i === 0 ? ' active' : '');
     d.setAttribute('aria-label', `Slayt ${i + 1}`);
     d.addEventListener('click', () => go(i));
     dotsWrap.appendChild(d);
   });
-
   function go(n) {
     idx = (n + slides.length) % slides.length;
     slides.forEach((s, i) => s.classList.toggle('active', i === idx));
@@ -429,18 +376,15 @@
     fill.style.width = (((idx + 1) / slides.length) * 100) + '%';
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
-
   document.getElementById('btnPrev').addEventListener('click', () => go(idx - 1));
   document.getElementById('btnNext').addEventListener('click', () => go(idx + 1));
   const startBtn = document.getElementById('startBtn');
   if (startBtn) startBtn.addEventListener('click', () => go(1));
-
-  document.getElementById('btnAll').addEventListener('click', (e) => {
+  document.getElementById('btnAll').addEventListener('click', e => {
     document.body.classList.toggle('show-all');
     e.currentTarget.textContent = document.body.classList.contains('show-all') ? 'Tek Slayt Modu' : 'Tüm Slaytlar';
   });
   document.getElementById('btnPrint').addEventListener('click', () => window.print());
-
   document.addEventListener('keydown', e => {
     if (document.body.classList.contains('show-all')) return;
     if (e.key === 'ArrowRight') go(idx + 1);
@@ -448,7 +392,6 @@
     else if (e.key === 'Home') go(0);
     else if (e.key === 'End') go(slides.length - 1);
   });
-
   let sx = 0;
   document.addEventListener('touchstart', e => { sx = e.changedTouches[0].clientX; }, { passive: true });
   document.addEventListener('touchend', e => {
